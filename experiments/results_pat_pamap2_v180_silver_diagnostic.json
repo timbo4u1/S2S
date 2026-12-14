@@ -1,0 +1,438 @@
+{
+  "tier_stats": {
+    "BRONZE": {
+      "count": 892,
+      "errors": 212,
+      "correct": 680,
+      "error_rate": 0.23766816143497757,
+      "accuracy": 0.7623318385650224,
+      "ci_low": 0.7333108367953952,
+      "ci_high": 0.7891030293992837
+    },
+    "REJECTED": {
+      "count": 1009,
+      "errors": 282,
+      "correct": 727,
+      "error_rate": 0.2794846382556987,
+      "accuracy": 0.7205153617443013,
+      "ci_low": 0.6920301725838058,
+      "ci_high": 0.7473278297220411
+    },
+    "SILVER": {
+      "count": 1864,
+      "errors": 599,
+      "correct": 1265,
+      "error_rate": 0.32135193133047213,
+      "accuracy": 0.6786480686695279,
+      "ci_low": 0.6570991808035563,
+      "ci_high": 0.699462130572675
+    }
+  },
+  "activity_tier_comparison": {
+    "CYCLING": {
+      "BRONZE": {
+        "count": 284,
+        "errors": 24,
+        "error_rate": 0.08450704225352113,
+        "mean_confidence": 0.9468797085677618,
+        "mean_entropy": 0.14368939956372873
+      },
+      "REJECTED": {
+        "count": 16,
+        "errors": 5,
+        "error_rate": 0.3125,
+        "mean_confidence": 0.8579841887075093,
+        "mean_entropy": 0.364367344594864
+      },
+      "SILVER": {
+        "count": 237,
+        "errors": 22,
+        "error_rate": 0.09282700421940929,
+        "mean_confidence": 0.9465005339814998,
+        "mean_entropy": 0.14484933343116663
+      }
+    },
+    "LYING": {
+      "BRONZE": {
+        "count": 99,
+        "errors": 32,
+        "error_rate": 0.32323232323232326,
+        "mean_confidence": 0.8365623305216215,
+        "mean_entropy": 0.43858398066208376
+      },
+      "REJECTED": {
+        "count": 523,
+        "errors": 190,
+        "error_rate": 0.3632887189292543,
+        "mean_confidence": 0.8764444983215216,
+        "mean_entropy": 0.3576979340665597
+      },
+      "SILVER": {
+        "count": 119,
+        "errors": 74,
+        "error_rate": 0.6218487394957983,
+        "mean_confidence": 0.7978531043881996,
+        "mean_entropy": 0.5196185088510402
+      }
+    },
+    "NORDIC_WALK": {
+      "BRONZE": {
+        "count": 4,
+        "errors": 2,
+        "error_rate": 0.5,
+        "mean_confidence": 0.6763532791176525,
+        "mean_entropy": 0.7121678696557429
+      },
+      "REJECTED": {
+        "count": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "mean_confidence": 0.9999999845349503,
+        "mean_entropy": 2.958260936571874e-07
+      },
+      "SILVER": {
+        "count": 342,
+        "errors": 77,
+        "error_rate": 0.22514619883040934,
+        "mean_confidence": 0.9546918335051583,
+        "mean_entropy": 0.12769571743841537
+      }
+    },
+    "RUNNING": {
+      "BRONZE": {
+        "count": 7,
+        "errors": 6,
+        "error_rate": 0.8571428571428571,
+        "mean_confidence": 0.7276285758193193,
+        "mean_entropy": 0.6166001928494278
+      },
+      "REJECTED": {
+        "count": 2,
+        "errors": 2,
+        "error_rate": 1.0,
+        "mean_confidence": 0.7283058215928636,
+        "mean_entropy": 0.7718763605323771
+      },
+      "SILVER": {
+        "count": 124,
+        "errors": 33,
+        "error_rate": 0.2661290322580645,
+        "mean_confidence": 0.9175342559422185,
+        "mean_entropy": 0.21693753020962453
+      }
+    },
+    "SITTING": {
+      "BRONZE": {
+        "count": 184,
+        "errors": 36,
+        "error_rate": 0.1956521739130435,
+        "mean_confidence": 0.8784996965818936,
+        "mean_entropy": 0.345856198768648
+      },
+      "REJECTED": {
+        "count": 285,
+        "errors": 39,
+        "error_rate": 0.1368421052631579,
+        "mean_confidence": 0.8844821994916415,
+        "mean_entropy": 0.3368853524856678
+      },
+      "SILVER": {
+        "count": 227,
+        "errors": 90,
+        "error_rate": 0.3964757709251101,
+        "mean_confidence": 0.8330173313935144,
+        "mean_entropy": 0.4587186575983097
+      }
+    },
+    "STAIRS_UP": {
+      "BRONZE": {
+        "count": 80,
+        "errors": 30,
+        "error_rate": 0.375,
+        "mean_confidence": 0.8911093068909406,
+        "mean_entropy": 0.28114819586255624
+      },
+      "REJECTED": {
+        "count": 15,
+        "errors": 7,
+        "error_rate": 0.4666666666666667,
+        "mean_confidence": 0.9425815340703448,
+        "mean_entropy": 0.1961743762474967
+      },
+      "SILVER": {
+        "count": 350,
+        "errors": 126,
+        "error_rate": 0.36,
+        "mean_confidence": 0.8739494088930834,
+        "mean_entropy": 0.3185253646153426
+      }
+    },
+    "STANDING": {
+      "BRONZE": {
+        "count": 214,
+        "errors": 69,
+        "error_rate": 0.32242990654205606,
+        "mean_confidence": 0.7970817842471247,
+        "mean_entropy": 0.5534947768768074
+      },
+      "REJECTED": {
+        "count": 165,
+        "errors": 39,
+        "error_rate": 0.23636363636363636,
+        "mean_confidence": 0.8424363417911674,
+        "mean_entropy": 0.4505782401259937
+      },
+      "SILVER": {
+        "count": 298,
+        "errors": 136,
+        "error_rate": 0.4563758389261745,
+        "mean_confidence": 0.7938183612026575,
+        "mean_entropy": 0.5412175628881944
+      }
+    },
+    "WALKING": {
+      "BRONZE": {
+        "count": 20,
+        "errors": 13,
+        "error_rate": 0.65,
+        "mean_confidence": 0.8049924930544018,
+        "mean_entropy": 0.5069221440326073
+      },
+      "REJECTED": {
+        "count": 2,
+        "errors": 0,
+        "error_rate": 0.0,
+        "mean_confidence": 0.6803106557264695,
+        "mean_entropy": 0.6818003812693713
+      },
+      "SILVER": {
+        "count": 167,
+        "errors": 41,
+        "error_rate": 0.24550898203592814,
+        "mean_confidence": 0.9104290858238773,
+        "mean_entropy": 0.22875337000706011
+      }
+    }
+  },
+  "subject_tier_stats": {
+    "subject101": {
+      "BRONZE": {
+        "count": 47,
+        "errors": 21,
+        "error_rate": 0.44680851063829785,
+        "mean_confidence": 0.863873502266901,
+        "mean_entropy": 0.38428264734532436
+      },
+      "REJECTED": {
+        "count": 150,
+        "errors": 39,
+        "error_rate": 0.26,
+        "mean_confidence": 0.8182222110565963,
+        "mean_entropy": 0.4666033209403184
+      },
+      "SILVER": {
+        "count": 130,
+        "errors": 80,
+        "error_rate": 0.6153846153846154,
+        "mean_confidence": 0.8066753990408645,
+        "mean_entropy": 0.49846501893547285
+      }
+    },
+    "subject102": {
+      "BRONZE": {
+        "count": 180,
+        "errors": 23,
+        "error_rate": 0.12777777777777777,
+        "mean_confidence": 0.8935758405089426,
+        "mean_entropy": 0.3069691631239118
+      },
+      "REJECTED": {
+        "count": 108,
+        "errors": 3,
+        "error_rate": 0.027777777777777776,
+        "mean_confidence": 0.8744714716586658,
+        "mean_entropy": 0.3719063548843362
+      },
+      "SILVER": {
+        "count": 193,
+        "errors": 71,
+        "error_rate": 0.36787564766839376,
+        "mean_confidence": 0.8747881574588834,
+        "mean_entropy": 0.31963109381858296
+      }
+    },
+    "subject103": {
+      "BRONZE": {
+        "count": 69,
+        "errors": 14,
+        "error_rate": 0.2028985507246377,
+        "mean_confidence": 0.8603182509441626,
+        "mean_entropy": 0.378970421903238
+      },
+      "REJECTED": {
+        "count": 119,
+        "errors": 23,
+        "error_rate": 0.19327731092436976,
+        "mean_confidence": 0.8189820869016964,
+        "mean_entropy": 0.4877055579166669
+      },
+      "SILVER": {
+        "count": 155,
+        "errors": 64,
+        "error_rate": 0.4129032258064516,
+        "mean_confidence": 0.8589050302817566,
+        "mean_entropy": 0.3907158146788582
+      }
+    },
+    "subject104": {
+      "BRONZE": {
+        "count": 163,
+        "errors": 23,
+        "error_rate": 0.1411042944785276,
+        "mean_confidence": 0.9293364448341941,
+        "mean_entropy": 0.2110806682001856
+      },
+      "REJECTED": {
+        "count": 105,
+        "errors": 5,
+        "error_rate": 0.047619047619047616,
+        "mean_confidence": 0.9805761370041168,
+        "mean_entropy": 0.08646458755954088
+      },
+      "SILVER": {
+        "count": 207,
+        "errors": 46,
+        "error_rate": 0.2222222222222222,
+        "mean_confidence": 0.877143368482167,
+        "mean_entropy": 0.33092184977926004
+      }
+    },
+    "subject105": {
+      "BRONZE": {
+        "count": 110,
+        "errors": 42,
+        "error_rate": 0.38181818181818183,
+        "mean_confidence": 0.8812675190247156,
+        "mean_entropy": 0.32723320983217274
+      },
+      "REJECTED": {
+        "count": 108,
+        "errors": 70,
+        "error_rate": 0.6481481481481481,
+        "mean_confidence": 0.8737098296041143,
+        "mean_entropy": 0.4243601286902206
+      },
+      "SILVER": {
+        "count": 374,
+        "errors": 113,
+        "error_rate": 0.30213903743315507,
+        "mean_confidence": 0.8941384811051745,
+        "mean_entropy": 0.28735844328839766
+      }
+    },
+    "subject106": {
+      "BRONZE": {
+        "count": 96,
+        "errors": 26,
+        "error_rate": 0.2708333333333333,
+        "mean_confidence": 0.8396365061105796,
+        "mean_entropy": 0.42312284149868845
+      },
+      "REJECTED": {
+        "count": 114,
+        "errors": 14,
+        "error_rate": 0.12280701754385964,
+        "mean_confidence": 0.9200579123016357,
+        "mean_entropy": 0.20491851137995298
+      },
+      "SILVER": {
+        "count": 339,
+        "errors": 65,
+        "error_rate": 0.19174041297935104,
+        "mean_confidence": 0.9020784563956141,
+        "mean_entropy": 0.2554721108955049
+      }
+    },
+    "subject107": {
+      "BRONZE": {
+        "count": 121,
+        "errors": 38,
+        "error_rate": 0.3140495867768595,
+        "mean_confidence": 0.7481945605423632,
+        "mean_entropy": 0.6233566975909977
+      },
+      "REJECTED": {
+        "count": 131,
+        "errors": 99,
+        "error_rate": 0.7557251908396947,
+        "mean_confidence": 0.8248571309166522,
+        "mean_entropy": 0.5535076664126835
+      },
+      "SILVER": {
+        "count": 260,
+        "errors": 52,
+        "error_rate": 0.2,
+        "mean_confidence": 0.8619588764963552,
+        "mean_entropy": 0.35357704185496247
+      }
+    },
+    "subject108": {
+      "BRONZE": {
+        "count": 106,
+        "errors": 25,
+        "error_rate": 0.2358490566037736,
+        "mean_confidence": 0.9318375687563392,
+        "mean_entropy": 0.1905259403351603
+      },
+      "REJECTED": {
+        "count": 174,
+        "errors": 29,
+        "error_rate": 0.16666666666666666,
+        "mean_confidence": 0.8979565388982388,
+        "mean_entropy": 0.28816302001358424
+      },
+      "SILVER": {
+        "count": 206,
+        "errors": 108,
+        "error_rate": 0.5242718446601942,
+        "mean_confidence": 0.9242630451768851,
+        "mean_entropy": 0.19551252958535936
+      }
+    }
+  },
+  "statistical_tests": {
+    "silver_vs_bronze": {
+      "mean_diff": 0.08942471425037427,
+      "std": 0.16105553826432314,
+      "n_pairs": 8
+    },
+    "silver_vs_rejected": {
+      "mean_diff": 0.07681448082935238,
+      "std": 0.34530916790412697,
+      "n_pairs": 8
+    },
+    "bronze_vs_rejected": {
+      "mean_diff": -0.01261023342102189,
+      "std": 0.22205672339044885,
+      "n_pairs": 8
+    }
+  },
+  "gold_analysis": {
+    "total_tokens": 3765,
+    "score_range": [
+      31,
+      72
+    ],
+    "mean_score": 52.832934926958835,
+    "tier_distribution": {
+      "SILVER": 1864,
+      "BRONZE": 892,
+      "REJECTED": 1009
+    },
+    "close_to_gold": 67
+  },
+  "subject109_analysis": {
+    "file_exists": true,
+    "windows_created": 0
+  }
+}

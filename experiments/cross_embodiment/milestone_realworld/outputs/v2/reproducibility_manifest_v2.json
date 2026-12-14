@@ -1,0 +1,41 @@
+{
+ "milestone": "7A.3-realworld-3g.2",
+ "passport_schema_version": "3g.2.0",
+ "selection_policy_version": "3g.2.selection.v3.2.2",
+ "spec_version": "3g.1.0-realworld2016",
+ "association_evidence": {
+  "status": "WARNING",
+  "measured_at_scope": "subject_session",
+  "evidence_refs": [
+   "source:per_position_csv_clocks",
+   "audit:session_window_index_alignment"
+  ],
+  "detail": "the three position streams of one activity session are separate devices with independent clocks and slightly different sample counts; windows are aligned by session window_index, not by shared timestamps; per-device true rates ~49.9-50 Hz per per-file readMe headers, not separately verified",
+  "inheritance_permitted": false
+ },
+ "engine": {
+  "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+  "file": "s2s_physics_v1_3.py",
+  "scoring_version": 2,
+  "modification": "none (read-only)"
+ },
+ "inputs": {
+  "v1_passports": "outputs/passports.jsonl.gz",
+  "v1_passports_sha256": "204187f9cd7a780af05b110f2d08a45a03b3973fa49709888c7edbf57f2c409b",
+  "v1_manifest": "outputs/reproducibility_manifest.json"
+ },
+ "outputs": {
+  "passports_v2": "v2/passports_v2.jsonl.gz",
+  "passports_v2_sha256": "f98f6a756ab7e682288031c5621a63f62dbe7ebcac48f9d37dc56bacf1741749",
+  "verifier_v1": "v2/verifier_report_v1.json",
+  "verifier_v2": "v2/verifier_report_v2.json",
+  "corpus_views_v322": "v2/corpus_views_v3_2_2.json",
+  "corpus_views_v1": "v2/corpus_views_v2.json",
+  "summary": "v2/assessment_summary_v2.json"
+ },
+ "totals": {
+  "n_passports": 69941,
+  "n_temporal_windows": 23479,
+  "n_bundles": 23479
+ }
+}

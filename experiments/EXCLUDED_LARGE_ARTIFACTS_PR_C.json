@@ -1,0 +1,47 @@
+{
+ "description": "Large artifacts excluded from preservation PR C (>50MB). Integrity via SHA-256; full copies in local backup tar and research working tree. Publish as versioned release assets on approval.",
+ "excluded": [
+  {
+   "path": "experiments/ml_selection_7a/selection_manifests.jsonl",
+   "bytes": 130065144,
+   "sha256": "5585d43a51a5b841f162b6b051957072d1a3fd4d0bd745b6a6b640d15d6d459a",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/ml_selection_7a3/selection_manifests_7a3.jsonl",
+   "bytes": 1117702370,
+   "sha256": "4919a767ab00375d2221cfb3da3b59facb6991a3c7779ea7d8402cfd0410780b",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/results_pamap2_corruption_detection_v180.json",
+   "bytes": 61031656,
+   "sha256": "45c82af5c781e02e30a067f3178a712f366360da8254a780d526bdd541a3bc5a",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/cross_embodiment/milestone_realworld/outputs/v2/corpus_views_v2.json",
+   "bytes": 121562799,
+   "sha256": "e37231161eb3c906fbddae7781cb6de4334c7e57bb41f60c02b3579c5a34b73c",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/cross_embodiment/milestone_realworld/outputs/v2/corpus_views_v3_2_2.json",
+   "bytes": 1030002089,
+   "sha256": "3822b266fd6cb612b9a7162fd624d158b69aef2c4e73157d406357ff84dc4c52",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/cross_embodiment/milestone_realworld/s2s_foundation_package_realworld/views/corpus_views_v2.json",
+   "bytes": 121562799,
+   "sha256": "e37231161eb3c906fbddae7781cb6de4334c7e57bb41f60c02b3579c5a34b73c",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  },
+  {
+   "path": "experiments/cross_embodiment/milestone_realworld/s2s_foundation_package_realworld/views/corpus_views_v3_2_2.json",
+   "bytes": 1030002089,
+   "sha256": "3822b266fd6cb612b9a7162fd624d158b69aef2c4e73157d406357ff84dc4c52",
+   "reason": "exceeds 50MB preservation-PR threshold; preserved in local backup ~/S2S_preservation_backup_20251214.tar and working tree; hash also recorded in milestone SHA256/reproducibility inventories"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "artifact": "experiments/cross_embodiment/milestone_3g/milestone_3g4/s2s_foundation_package_3g4_6/views/corpus_views_v3_2_2.json",
+ "consumer_revision": "3g.4.7-rowbounds-fix",
+ "n_coverage_records": 159255,
+ "per_use_case": {
+  "inertial_movement_pretraining": {
+   "PASS": 31851
+  },
+  "human_activity_learning": {
+   "PASS": 31851
+  },
+  "action_sequence_learning": {
+   "PASS": 31851
+  },
+  "robot_behavior_cloning": {
+   "PASS": 31851
+  },
+  "contact_aware_manipulation": {
+   "PASS": 31851
+  }
+ },
+ "state_basis_ok_valid_histogram": {
+  "('present', 'sample_count_and_row_span', True, True)": 159255
+ },
+ "coverage_basis_histogram": {
+  "sample_count_and_row_span": 159255
+ }
+}

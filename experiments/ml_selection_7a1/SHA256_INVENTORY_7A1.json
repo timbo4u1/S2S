@@ -1,0 +1,24 @@
+{
+ "note": "Milestone 7A.1 artifacts + preserved 7A/frozen hashes",
+ "files": {
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/consumer_3g4_7.py": "d5f1c18407d7399e67532e2bfb375f7eb114365cfceecd1b8c08c1ae2769eca4",
+  "tests/test_3g47_row_bounds.py": "5ed2815cbb9f0847d18f7019cb123cbdb92b3044035593a8b5b7e73ba9ee5d3a",
+  "experiments/ml_selection_7a1/retrieval_proof_7a1.py": "857f086d92821eb9d98162af60968e0ba79714563ea58f72761c0d18ad9a4141",
+  "experiments/ml_selection_7a1/retrieval_proof_7a1.json": "b9eacb4a46b5aa6f09b37916de9ef11f415fd22b814c7dec60f8bd2354db7838",
+  "experiments/ml_selection_7a/bstrat_composition_7a1.json": "10dd36d025f0622e27148c7ff18e91e9f5d8be3b291b5712770c47109e816524",
+  "docs/research/ML_SELECTION_7A1_STATISTICAL_AUDIT.md": "b5f161f3bc8e9342fd939528ea4442b3d9575f684758e379a211b5cd37c2e470",
+  "docs/research/CONSUMER_ROW_BOUNDS_AUDIT_7A1.md": "243084d6f2b9321f01ef54f93331d27d50d25bca8be5bbe8b6dad974084023cf",
+  "docs/research/S2S_DATA_FOUNDATION_BENCHMARK_7A1.md": "9b7bd7074e2983f5334daa0cfb6abf46dbfb1a541d7d8de9c31296ccfb88b825",
+  "docs/research/MILESTONE_7A1_DECISION.md": "a7357ba08532cf8f7fe3065f90608dcd8c0660514cc57a55f7540c381aa49958",
+  "experiments/ml_selection_7a/experiment_results_7a.json": "228784c63aaa516dd14e19e65440d550e979a484f74d45c270eeded7d0b56d54",
+  "experiments/ml_selection_7a/selection_manifests.jsonl": "5585d43a51a5b841f162b6b051957072d1a3fd4d0bd745b6a6b640d15d6d459a",
+  "experiments/ml_selection_7a/windows_index.jsonl": "9697b0a7e68d23db0cda43e21fa5ba6de9fe05d177a4acc9403919a4960d9aa8",
+  "docs/research/ML_SELECTION_PREREGISTRATION_7A.md": "eeb4018d69dab8b8ca4d8f6d1153ce50e4f306f794a6dfa3b306cb8495c94f9c",
+  "docs/research/ML_SELECTION_EXPERIMENT_7A_REPORT.md": "247bf5969c5055e447a6a6832016c9b370881fed0b433ccc8f4123b4e8580a58",
+  "docs/research/S2S_DATA_FOUNDATION_BENCHMARK_7A.md": "372ce1351290e29d8b84ddb80fb05b3c871104f65171bd0e93b55006454f693c",
+  "experiments/ml_selection_7a/SHA256_INVENTORY_7A.json": "15ef039dd66a49ed5dd0c697f8a56f4ecf3ec6df552a96fff193b7293ee37926",
+  "experiments/cross_embodiment/milestone_3g/selection.py": "f42cd6c95913744df27c384c254c41b590ecbed32fe5f93184773f16521c491a",
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/consumer.py": "b04d47d5414f893abc4391553df47f15a7a8599c8583760ca4b3cf5497b50354",
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/s2s_foundation_package_3g4_6/manifest.json": "f724a1dccf2eeae4e8bf1b1fa5dcc1a685b61528e80a3849cf0a8f0b00200a18"
+ }
+}

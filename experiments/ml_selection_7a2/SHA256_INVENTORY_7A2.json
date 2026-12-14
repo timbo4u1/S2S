@@ -1,0 +1,24 @@
+{
+ "milestone": "7A.2",
+ "note": "new/changed artifacts hashed; frozen references included for verification",
+ "files": {
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/consumer_3g4_7.py": "365a91204fd4e031303f221608578d3d27d4016f007fe766d2506ea0f770cc3b",
+  "experiments/ml_selection_7a1/structural_validation_3g47.py": "0e79f0fd8803fa8f47d93c02e8be89a4e9f8de2b1308781aaffe263e9137c565",
+  "experiments/ml_selection_7a1/structural_validation_3g47.json": "2b207dd04bbc499e5f04f8d6d839f8c67bc7374400dd8fe3b15f717749e43d09",
+  "experiments/ml_selection_7a1/retrieval_proof_7a1.py": "857f086d92821eb9d98162af60968e0ba79714563ea58f72761c0d18ad9a4141",
+  "experiments/ml_selection_7a1/retrieval_proof_7a1.json": "b9eacb4a46b5aa6f09b37916de9ef11f415fd22b814c7dec60f8bd2354db7838",
+  "experiments/ml_selection_7a2/run_bstrat_random_7a2.py": "7c138a018410db469aa0aafefd927dcd38fce8f87bf574369a3200b26c51aabe",
+  "experiments/ml_selection_7a2/bstrat_random_results_7a2.json": "c19c3946a08ea774cd1427905a111e065ac431570b43a625e770fc192907bc08",
+  "experiments/ml_selection_7a2/bstrat_random_manifests.jsonl": "b23d2ef2eca29306984686e91ce61dff80f0edeafbc5de1621c37f4fc2c250c5",
+  "tests/test_3g47_row_bounds.py": "fed6403bfedadb8f98d7e37f27129f9e32f4a0efce3ef2341fe6d427843ffad7",
+  "docs/research/FOUNDATION_PACKAGE_3G4_7_REPORT.md": "9ba95c41209eda91bbe1d8547439972fc0e638e99ca64cde5a2ab404192bc8b1",
+  "docs/research/ROW_BOUNDS_COMPATIBILITY_3G4_7.md": "d2d27c9b7b15a64425a4445cf80651edc663e2386c69942b2b86f3fe424435d1",
+  "docs/research/ML_SELECTION_7A2_RANDOMIZED_BSTRAT_REPORT.md": "79aee1928fcaa42644959072efc97b247e6eb8f083550ff720a95a0657d550e0",
+  "docs/research/S2S_DATA_FOUNDATION_BENCHMARK_7A2.md": "4f4833b2ccb91eb666d957c980955a9f347a1072a91e09bbfefa4ad2ff2f97e3",
+  "experiments/cross_embodiment/milestone_3g/selection.py": "f42cd6c95913744df27c384c254c41b590ecbed32fe5f93184773f16521c491a",
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/consumer.py": "b04d47d5414f893abc4391553df47f15a7a8599c8583760ca4b3cf5497b50354",
+  "experiments/cross_embodiment/milestone_3g/milestone_3g4/s2s_foundation_package_3g4_6/manifest.json": "f724a1dccf2eeae4e8bf1b1fa5dcc1a685b61528e80a3849cf0a8f0b00200a18",
+  "experiments/ml_selection_7a/experiment_results_7a.json": "228784c63aaa516dd14e19e65440d550e979a484f74d45c270eeded7d0b56d54",
+  "experiments/ml_selection_7a/run_experiment_7a.py": "279ad8971b9aa19413ea9cb7b5046298ed9658fc08678bee0a7bb4aa3f164296"
+ }
+}

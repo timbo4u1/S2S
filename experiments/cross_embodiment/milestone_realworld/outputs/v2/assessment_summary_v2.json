@@ -1,0 +1,180 @@
+{
+ "spec_version": "3g.1.0-realworld2016",
+ "n_segments": 69941,
+ "dimension_status_distribution": {
+  "provenance": {
+   "PASS": 69941
+  },
+  "temporal_integrity": {
+   "WARNING": 69420,
+   "PASS": 521
+  },
+  "physical_validity": {
+   "REJECTED": 26937,
+   "PASS": 14032,
+   "WARNING": 28972
+  },
+  "semantic_observability": {
+   "WARNING": 69941
+  },
+  "compositional_evidence": {
+   "WARNING": 69941
+  },
+  "uncertainty_missingness": {
+   "WARNING": 69941
+  }
+ },
+ "use_case_verdict_distribution": {
+  "inertial_movement_pretraining": {
+   "INADMISSIBLE": 26937,
+   "CONDITIONAL": 42892,
+   "ADMISSIBLE": 112
+  },
+  "human_activity_learning": {
+   "INADMISSIBLE": 26937,
+   "CONDITIONAL": 43004
+  },
+  "action_sequence_learning": {
+   "INADMISSIBLE": 26937,
+   "CONDITIONAL": 43004
+  },
+  "robot_behavior_cloning": {
+   "BLOCKED_NOT_ESTABLISHED": 69941
+  },
+  "contact_aware_manipulation": {
+   "BLOCKED_NOT_ESTABLISHED": 69941
+  }
+ },
+ "retention_fractions": {
+  "inertial_movement_pretraining": {
+   "INADMISSIBLE": 0.385138902789494,
+   "CONDITIONAL": 0.6132597475014655,
+   "ADMISSIBLE": 0.001601349709040477
+  },
+  "human_activity_learning": {
+   "INADMISSIBLE": 0.385138902789494,
+   "CONDITIONAL": 0.614861097210506
+  },
+  "action_sequence_learning": {
+   "INADMISSIBLE": 0.385138902789494,
+   "CONDITIONAL": 0.614861097210506
+  },
+  "robot_behavior_cloning": {
+   "BLOCKED_NOT_ESTABLISHED": 1.0
+  },
+  "contact_aware_manipulation": {
+   "BLOCKED_NOT_ESTABLISHED": 1.0
+  }
+ },
+ "per_subject_windows": {
+  "s1": 5042,
+  "s10": 4925,
+  "s11": 5153,
+  "s12": 4979,
+  "s13": 4361,
+  "s14": 3817,
+  "s15": 5203,
+  "s2": 4099,
+  "s3": 5331,
+  "s4": 3551,
+  "s5": 5750,
+  "s6": 4290,
+  "s7": 3223,
+  "s8": 4966,
+  "s9": 5251
+ },
+ "per_device_windows": {
+  "chest": 23445,
+  "forearm": 23041,
+  "shin": 23455
+ },
+ "per_activity_id_windows": {
+  "1": 9822,
+  "2": 12384,
+  "3": 9690,
+  "4": 10342,
+  "5": 11234,
+  "6": 1689,
+  "7": 7941,
+  "8": 6839
+ },
+ "engine_tier_reference_distribution": {
+  "SILVER": 58699,
+  "GOLD": 8403,
+  "REJECTED": 1748,
+  "BRONZE": 1091
+ },
+ "law_failure_counts": {
+  "imu_internal_consistency": 13143,
+  "temporal_autocorrelation": 7859,
+  "innovation_kurtosis": 7075,
+  "spectral_flatness": 3955,
+  "resonance_frequency": 2503,
+  "cross_axis_cohesion": 1818,
+  "rigid_body_kinematics": 1323,
+  "jerk_bounds": 225,
+  "sensor_freeze": 12,
+  "pointwise_jerk": 3,
+  "intra_window_splice": 1
+ },
+ "top_reason_codes": {
+  "DIM:provenance:PASS": 209823,
+  "DIM:temporal_integrity:WARNING": 208260,
+  "REASON:temporal_integrity:WARNING:": 208260,
+  "DIM:semantic_observability:WARNING": 139882,
+  "REASON:semantic_observability:WARNING:PROTOCOL_LABEL_UNVERIFIED": 139882,
+  "DIM:physical_validity:WARNING": 86916,
+  "REASON:physical_validity:WARNING:": 86916,
+  "DIM:physical_validity:REJECTED": 80811,
+  "DIM:compositional_evidence:WARNING": 69941,
+  "REASON:compositional_evidence:WARNING:activity-dedicated sessions provide ordering only; composition context does not": 69941,
+  "UC_BLOCK:robot_behavior_cloning:EMBODIMENT_SCOPE_UNSUPPORTED:human_wearable": 69941,
+  "UC:robot_behavior_cloning:BLOCKED_NOT_ESTABLISHED": 69941,
+  "UC_BLOCK:contact_aware_manipulation:EMBODIMENT_SCOPE_UNSUPPORTED:human_wearable": 69941,
+  "UC:contact_aware_manipulation:BLOCKED_NOT_ESTABLISHED": 69941,
+  "UC:human_activity_learning:CONDITIONAL": 43004,
+  "UC:action_sequence_learning:CONDITIONAL": 43004,
+  "UC:inertial_movement_pretraining:CONDITIONAL": 42892,
+  "DIM:physical_validity:PASS": 42096,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency": 27075,
+  "UC:inertial_movement_pretraining:INADMISSIBLE": 26937,
+  "UC:human_activity_learning:INADMISSIBLE": 26937,
+  "UC:action_sequence_learning:INADMISSIBLE": 26937,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis": 9549,
+  "REASON:physical_validity:REJECTED:temporal_autocorrelation": 9345,
+  "REASON:physical_validity:REJECTED:spectral_flatness,temporal_autocorrelation": 4521,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis": 3738,
+  "REASON:physical_validity:REJECTED:resonance_frequency": 3459,
+  "REASON:physical_validity:REJECTED:cross_axis_cohesion": 3021,
+  "REASON:physical_validity:REJECTED:spectral_flatness": 2091,
+  "REASON:physical_validity:REJECTED:rigid_body_kinematics": 1800,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis,temporal_autocorrelation": 1788,
+  "DIM:temporal_integrity:PASS": 1563,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,resonance_frequency": 1497,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis,spectral_flatness,temporal_autocorrelation": 1317,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,temporal_autocorrelation": 1131,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,rigid_body_kinematics": 1122,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis,spectral_flatness": 978,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis,temporal_autocorrelation": 909,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,spectral_flatness,temporal_autocorrelation": 831,
+  "REASON:physical_validity:REJECTED:cross_axis_cohesion,imu_internal_consistency": 591
+ },
+ "subjects": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9",
+  "s10",
+  "s11",
+  "s12",
+  "s13",
+  "s14",
+  "s15"
+ ],
+ "passport_schema_version": "3g.2.0"
+}

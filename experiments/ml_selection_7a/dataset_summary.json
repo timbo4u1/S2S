@@ -1,0 +1,101 @@
+{
+ "subject101": {
+  "n_parsed_rows": 223187,
+  "n_temporal_windows": 715,
+  "n_label_valid": 307,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 37,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 270
+  }
+ },
+ "subject102": {
+  "n_parsed_rows": 447000,
+  "n_temporal_windows": 956,
+  "n_label_valid": 301,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 39,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 262
+  }
+ },
+ "subject103": {
+  "n_parsed_rows": 252833,
+  "n_temporal_windows": 725,
+  "n_label_valid": 295,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 31,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 264
+  }
+ },
+ "subject104": {
+  "n_parsed_rows": 329576,
+  "n_temporal_windows": 808,
+  "n_label_valid": 373,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 48,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 325
+  }
+ },
+ "subject105": {
+  "n_parsed_rows": 374783,
+  "n_temporal_windows": 771,
+  "n_label_valid": 338,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 66,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 272
+  }
+ },
+ "subject106": {
+  "n_parsed_rows": 361817,
+  "n_temporal_windows": 857,
+  "n_label_valid": 378,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 95,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 283
+  }
+ },
+ "subject107": {
+  "n_parsed_rows": 313599,
+  "n_temporal_windows": 745,
+  "n_label_valid": 358,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 40,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 318
+  }
+ },
+ "subject108": {
+  "n_parsed_rows": 408031,
+  "n_temporal_windows": 793,
+  "n_label_valid": 331,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 35,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 296
+  }
+ },
+ "subject109": {
+  "n_parsed_rows": 8477,
+  "n_temporal_windows": 26,
+  "n_label_valid": 0,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 0,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 0
+  }
+ }
+}

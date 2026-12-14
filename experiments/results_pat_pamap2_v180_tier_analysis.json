@@ -1,0 +1,212 @@
+{
+  "tier_metrics": {
+    "SILVER": {
+      "count": 1864,
+      "errors": 599,
+      "correct": 1265,
+      "error_rate": 0.32135193133047213,
+      "accuracy": 0.6786480686695279,
+      "mean_confidence": 0.8815025520822407,
+      "mean_entropy": 0.3121425660452999,
+      "mean_nll": 2.0955993118242957,
+      "mean_brier": 0.5241748956824486
+    },
+    "BRONZE": {
+      "count": 892,
+      "errors": 212,
+      "correct": 680,
+      "error_rate": 0.23766816143497757,
+      "accuracy": 0.7623318385650224,
+      "mean_confidence": 0.8734757416080797,
+      "mean_entropy": 0.34317062529701664,
+      "mean_nll": 1.2338418307446468,
+      "mean_brier": 0.3729221577944973
+    },
+    "REJECTED": {
+      "count": 1009,
+      "errors": 282,
+      "correct": 727,
+      "error_rate": 0.2794846382556987,
+      "accuracy": 0.7205153617443013,
+      "mean_confidence": 0.8732840424602232,
+      "mean_entropy": 0.36582121063694245,
+      "mean_nll": 1.2974195076540254,
+      "mean_brier": 0.4803947137086752
+    }
+  },
+  "class_tier_metrics": {
+    "SILVER": {
+      "LYING": {
+        "count": 119,
+        "error_rate": 0.6218487394957983,
+        "accuracy": 0.37815126050420167,
+        "mean_confidence": 0.7978531043881996,
+        "mean_entropy": 0.5196185088510402
+      },
+      "SITTING": {
+        "count": 227,
+        "error_rate": 0.3964757709251101,
+        "accuracy": 0.6035242290748899,
+        "mean_confidence": 0.8330173313935144,
+        "mean_entropy": 0.4587186575983097
+      },
+      "STANDING": {
+        "count": 298,
+        "error_rate": 0.4563758389261745,
+        "accuracy": 0.5436241610738255,
+        "mean_confidence": 0.7938183612026575,
+        "mean_entropy": 0.5412175628881944
+      },
+      "STAIRS_UP": {
+        "count": 350,
+        "error_rate": 0.36,
+        "accuracy": 0.64,
+        "mean_confidence": 0.8739494088930834,
+        "mean_entropy": 0.3185253646153426
+      },
+      "WALKING": {
+        "count": 167,
+        "error_rate": 0.24550898203592814,
+        "accuracy": 0.7544910179640718,
+        "mean_confidence": 0.9104290858238773,
+        "mean_entropy": 0.22875337000706011
+      },
+      "NORDIC_WALK": {
+        "count": 342,
+        "error_rate": 0.22514619883040934,
+        "accuracy": 0.7748538011695907,
+        "mean_confidence": 0.9546918335051583,
+        "mean_entropy": 0.12769571743841537
+      },
+      "CYCLING": {
+        "count": 237,
+        "error_rate": 0.09282700421940929,
+        "accuracy": 0.9071729957805907,
+        "mean_confidence": 0.9465005339814998,
+        "mean_entropy": 0.14484933343116663
+      },
+      "RUNNING": {
+        "count": 124,
+        "error_rate": 0.2661290322580645,
+        "accuracy": 0.7338709677419355,
+        "mean_confidence": 0.9175342559422185,
+        "mean_entropy": 0.21693753020962453
+      }
+    },
+    "BRONZE": {
+      "LYING": {
+        "count": 99,
+        "error_rate": 0.32323232323232326,
+        "accuracy": 0.6767676767676767,
+        "mean_confidence": 0.8365623305216215,
+        "mean_entropy": 0.43858398066208376
+      },
+      "SITTING": {
+        "count": 184,
+        "error_rate": 0.1956521739130435,
+        "accuracy": 0.8043478260869565,
+        "mean_confidence": 0.8784996965818936,
+        "mean_entropy": 0.345856198768648
+      },
+      "STANDING": {
+        "count": 214,
+        "error_rate": 0.32242990654205606,
+        "accuracy": 0.677570093457944,
+        "mean_confidence": 0.7970817842471247,
+        "mean_entropy": 0.5534947768768074
+      },
+      "STAIRS_UP": {
+        "count": 80,
+        "error_rate": 0.375,
+        "accuracy": 0.625,
+        "mean_confidence": 0.8911093068909406,
+        "mean_entropy": 0.28114819586255624
+      },
+      "CYCLING": {
+        "count": 284,
+        "error_rate": 0.08450704225352113,
+        "accuracy": 0.9154929577464789,
+        "mean_confidence": 0.9468797085677618,
+        "mean_entropy": 0.14368939956372873
+      },
+      "WALKING": {
+        "count": 20,
+        "error_rate": 0.65,
+        "accuracy": 0.35,
+        "mean_confidence": 0.8049924930544018,
+        "mean_entropy": 0.5069221440326073
+      }
+    },
+    "REJECTED": {
+      "LYING": {
+        "count": 523,
+        "error_rate": 0.3632887189292543,
+        "accuracy": 0.6367112810707457,
+        "mean_confidence": 0.8764444983215216,
+        "mean_entropy": 0.3576979340665597
+      },
+      "SITTING": {
+        "count": 285,
+        "error_rate": 0.1368421052631579,
+        "accuracy": 0.8631578947368421,
+        "mean_confidence": 0.8844821994916415,
+        "mean_entropy": 0.3368853524856678
+      },
+      "STANDING": {
+        "count": 165,
+        "error_rate": 0.23636363636363636,
+        "accuracy": 0.7636363636363637,
+        "mean_confidence": 0.8424363417911674,
+        "mean_entropy": 0.4505782401259937
+      },
+      "STAIRS_UP": {
+        "count": 15,
+        "error_rate": 0.4666666666666667,
+        "accuracy": 0.5333333333333333,
+        "mean_confidence": 0.9425815340703448,
+        "mean_entropy": 0.1961743762474967
+      },
+      "CYCLING": {
+        "count": 16,
+        "error_rate": 0.3125,
+        "accuracy": 0.6875,
+        "mean_confidence": 0.8579841887075093,
+        "mean_entropy": 0.364367344594864
+      }
+    }
+  },
+  "subject_tier_means": {
+    "SILVER": [
+      0.6153846153846154,
+      0.36787564766839376,
+      0.4129032258064516,
+      0.2222222222222222,
+      0.30213903743315507,
+      0.19174041297935104,
+      0.2,
+      0.5242718446601942
+    ],
+    "BRONZE": [
+      0.44680851063829785,
+      0.12777777777777777,
+      0.2028985507246377,
+      0.1411042944785276,
+      0.38181818181818183,
+      0.2708333333333333,
+      0.3140495867768595,
+      0.2358490566037736
+    ],
+    "REJECTED": [
+      0.26,
+      0.027777777777777776,
+      0.19327731092436976,
+      0.047619047619047616,
+      0.6481481481481481,
+      0.12280701754385964,
+      0.7557251908396947,
+      0.16666666666666666
+    ]
+  },
+  "n_tokens_matched": 3765,
+  "n_tokens_unmatched": 0
+}

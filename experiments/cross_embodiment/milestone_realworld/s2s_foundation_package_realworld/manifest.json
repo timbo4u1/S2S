@@ -1,0 +1,96 @@
+{
+ "package_id": "realworld2016-foundation-3g4v7rw",
+ "package_contract_version": "3g.4.7-realworld",
+ "created_from": {
+  "engine": {
+   "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+   "file": "s2s_physics_v1_3.py",
+   "scoring_version": 2
+  },
+  "passport_schema": "3g.2.0",
+  "selection_input_passport_schema": "3g.2.0",
+  "selection_policy": "3g.2.selection.v3.2.2",
+  "spec_version": "3g.1.0-realworld2016",
+  "dataset_adapter": "experiments.cross_embodiment.milestone_realworld.realworld"
+ },
+ "datasets": [
+  {
+   "dataset_id": "realworld2016",
+   "n_passports": 69941,
+   "n_subjects": 15,
+   "n_streams": 326,
+   "source_pointers": "SOURCE_POINTERS.json"
+  }
+ ],
+ "semantics": {
+  "record_key_index": "3g.4.3/passport_record_index_v2 semantics reused: passport_record_index_v2 binds record_key to sanitized exported ordinal + exported_record_sha256",
+  "source_pointers": "per-stream (participant:session:device) merged acc+gyro CSV artifacts; external resolution, sha256-verified",
+  "row_maps": "per-stream parsed_row_index -> source_row_index maps over merged CSVs"
+ },
+ "consumer_contract": {
+  "enforcement": "contractual, not cryptographic",
+  "integrity": "open(verify=False) permits labelled diagnostic inspection only",
+  "member_authorization": "group-level selection never silently authorizes every member",
+  "no_universal_score": true,
+  "consumer": "consumer_realworld.RealWorldPackage (3g.4.7 row-bounds fix + per-stream source layer)"
+ },
+ "known_limitations": [
+  "RealWorld HAR human inertial evidence only",
+  "robot use cases BLOCKED_NOT_ESTABLISHED",
+  "per-position device clocks; window alignment by session ordinal",
+  "gyro units undocumented; used as recorded",
+  "semantic labels are unverified protocol annotations",
+  "merged acc+gyro CSVs are deterministic derived artifacts; provenance to distribution zips recorded in SOURCE_POINTERS.container",
+  "3g.3 sequence graphs not generated for this package"
+ ],
+ "artifacts": [
+  {
+   "path": "passports/passports_v2.jsonl.gz",
+   "sha256": "12ce4d625f7fb6fbb206d65e65cc0a98675452acbc33b3b028c3a849f7d1cef6",
+   "schema": "3g.2.0",
+   "n_records": 69941
+  },
+  {
+   "path": "views/corpus_views_v3_2_2.json",
+   "sha256": "3822b266fd6cb612b9a7162fd624d158b69aef2c4e73157d406357ff84dc4c52",
+   "schema": "3g.2.selection.v3.2.2",
+   "n_records": null
+  },
+  {
+   "path": "views/corpus_views_v2.json",
+   "sha256": "e37231161eb3c906fbddae7781cb6de4334c7e57bb41f60c02b3579c5a34b73c",
+   "schema": "3g.2.selection.v1",
+   "n_records": null
+  },
+  {
+   "path": "passports/passport_record_index_v2.jsonl.gz",
+   "sha256": "d1f3c4431a5b92274a3a93a776fa989a892cc50ad02839520b3c21ee6ed692cd",
+   "schema": "3g.4.3/passport_record_index_v2",
+   "n_records": 69941
+  },
+  {
+   "path": "SOURCE_POINTERS.json",
+   "sha256": "0f2f7cd0d141b00056bf4d942edfeb0c2bc5945396c6f1948d71f1cb0d1866f9",
+   "schema": "3g.4.7-realworld/source_pointers_v2",
+   "n_records": 326
+  },
+  {
+   "path": "provenance/source_row_maps_rw.json",
+   "sha256": "809cf1863ee5d445cbccd75166f7abd040b79135ff86b354b70380a7481d0b6c",
+   "schema": "3g.4.7-realworld/source_row_map_v1",
+   "n_records": 326
+  },
+  {
+   "path": "manifests/reproducibility_manifest_v2.json",
+   "sha256": "fb1a6a16d735aeb3263e0a5e68f95b8349fbe434f65c32677ca34e0c8a13f535",
+   "schema": "manifest_v2",
+   "n_records": null
+  },
+  {
+   "path": "reports/assessment_summary_v2.json",
+   "sha256": "fd648e8831e1c8cf17111177f6749e1df450c43c69dba2cb210e7b1b1a02c97d",
+   "schema": "report_v1",
+   "n_records": null
+  }
+ ]
+}
