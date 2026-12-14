@@ -1,0 +1,502 @@
+{
+  "evaluation": "MM-Fit w19 one-time detector evaluation",
+  "milestone": "6B",
+  "detector_revision": "6b.1",
+  "detector_version": "s2s_physics_v1_4",
+  "scoring_version": 2,
+  "detector_source_sha256": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053",
+  "data_root": "/Users/timbo/S2S_data/mmfit_3f2/mm-fit/w19",
+  "unit_basis": "author-documented m/s^2, rad/s per KDMStromback/mm-fit plotting.py; see MMFIT_W19_UNIT_VERIFICATION_6A1.md",
+  "axis_mapping_basis": "X,Y,Z columns as recorded; engine laws are axis-permutation invariant",
+  "timestamp_basis": "column 1 = Unix epoch ms -> ns",
+  "devices": {
+    "sw_l": {
+      "n_windows": 693,
+      "nominal_hz": 100.0,
+      "source_sha256": {
+        "accel": "203f557cfe2fa07b3a8fff101f1c535c0e274525d3d45d4217153d2fd1c8762b",
+        "gyro": "2f2ee05696fe197cc76909335cb8b640d7fd6af55a9bc875538fe38f422139fa"
+      },
+      "tiers": {
+        "SILVER": 627,
+        "GOLD": 60,
+        "BRONZE": 5,
+        "REJECTED": 1
+      },
+      "law_fail_counts": {
+        "timestamp_integrity": 467,
+        "pointwise_jerk": 49,
+        "innovation_kurtosis": 28,
+        "imu_internal_consistency": 32,
+        "intra_window_splice": 23,
+        "temporal_autocorrelation": 8,
+        "spectral_flatness": 5,
+        "cross_axis_cohesion": 10,
+        "rigid_body_kinematics": 3,
+        "resonance_frequency": 2
+      },
+      "law_not_assessed_counts": {
+        "inter_window_continuity": 693,
+        "newton_second_law": 693,
+        "powerline_interference": 693,
+        "intra_window_splice": 380,
+        "step_discontinuity": 515,
+        "ballistocardiography": 693,
+        "joule_heating": 693,
+        "timestamp_integrity": 226
+      },
+      "assessment_statuses": {
+        "PARTIAL": 693
+      },
+      "sample_windows": [
+        {
+          "window": 0,
+          "tier": "SILVER",
+          "score": 65,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 1,
+          "tier": "SILVER",
+          "score": 69,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 2,
+          "tier": "SILVER",
+          "score": 75,
+          "failed": [],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "timestamp_integrity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 3,
+          "tier": "SILVER",
+          "score": 72,
+          "failed": [],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "timestamp_integrity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 4,
+          "tier": "SILVER",
+          "score": 73,
+          "failed": [],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "timestamp_integrity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        }
+      ]
+    },
+    "sw_r": {
+      "n_windows": 700,
+      "nominal_hz": 100.0,
+      "source_sha256": {
+        "accel": "a85847b33156af55640e0f95c1361df494fd3b92042edb000932db97c9c7523a",
+        "gyro": "a8f858e13e8d71b20c7f2b00a3434c0a99c386529eda8583537d0b91722f5647"
+      },
+      "tiers": {
+        "SILVER": 678,
+        "BRONZE": 9,
+        "REJECTED": 5,
+        "GOLD": 8
+      },
+      "law_fail_counts": {
+        "timestamp_integrity": 675,
+        "innovation_kurtosis": 47,
+        "cross_axis_cohesion": 22,
+        "intra_window_splice": 20,
+        "imu_internal_consistency": 45,
+        "pointwise_jerk": 39,
+        "resonance_frequency": 3,
+        "spectral_flatness": 9,
+        "temporal_autocorrelation": 4,
+        "rigid_body_kinematics": 1
+      },
+      "law_not_assessed_counts": {
+        "inter_window_continuity": 700,
+        "newton_second_law": 700,
+        "powerline_interference": 700,
+        "intra_window_splice": 402,
+        "step_discontinuity": 499,
+        "ballistocardiography": 700,
+        "joule_heating": 700,
+        "timestamp_integrity": 25
+      },
+      "assessment_statuses": {
+        "PARTIAL": 700
+      },
+      "sample_windows": [
+        {
+          "window": 0,
+          "tier": "SILVER",
+          "score": 70,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 1,
+          "tier": "SILVER",
+          "score": 68,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 2,
+          "tier": "SILVER",
+          "score": 68,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 3,
+          "tier": "SILVER",
+          "score": 66,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 4,
+          "tier": "SILVER",
+          "score": 66,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        }
+      ]
+    },
+    "sp_r": {
+      "n_windows": 1428,
+      "nominal_hz": 210.0,
+      "source_sha256": {
+        "accel": "a825145d3774e533b716c889fdafef2c2da3b2af19a02768ec093ff23a41c93b",
+        "gyro": "dbd7fad75b4fcdc04bb8a4e2adde4f9de4adecc2bf528ccea6c7f79cfd4beb02"
+      },
+      "tiers": {
+        "SILVER": 1197,
+        "BRONZE": 212,
+        "REJECTED": 19
+      },
+      "law_fail_counts": {
+        "timestamp_integrity": 1423,
+        "resonance_frequency": 1012,
+        "imu_internal_consistency": 275,
+        "intra_window_splice": 36,
+        "innovation_kurtosis": 10,
+        "step_discontinuity": 4,
+        "cross_axis_cohesion": 13,
+        "spectral_flatness": 6,
+        "pointwise_jerk": 25,
+        "rigid_body_kinematics": 12
+      },
+      "law_not_assessed_counts": {
+        "inter_window_continuity": 1428,
+        "newton_second_law": 1428,
+        "jerk_bounds": 1428,
+        "intra_window_splice": 594,
+        "ballistocardiography": 1428,
+        "joule_heating": 1428,
+        "step_discontinuity": 223,
+        "timestamp_integrity": 5
+      },
+      "assessment_statuses": {
+        "PARTIAL": 1428
+      },
+      "sample_windows": [
+        {
+          "window": 0,
+          "tier": "SILVER",
+          "score": 63,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "jerk_bounds",
+            "intra_window_splice",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 1,
+          "tier": "SILVER",
+          "score": 60,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "jerk_bounds",
+            "intra_window_splice",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 2,
+          "tier": "SILVER",
+          "score": 61,
+          "failed": [
+            "resonance_frequency",
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "jerk_bounds",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 3,
+          "tier": "SILVER",
+          "score": 66,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "jerk_bounds",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 4,
+          "tier": "SILVER",
+          "score": 67,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "jerk_bounds",
+            "intra_window_splice",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        }
+      ]
+    },
+    "eb_l": {
+      "n_windows": 536,
+      "nominal_hz": 90.0,
+      "source_sha256": {
+        "accel": "19e3a32cb2ab5d582e4b479eafb4bd1fd2445b9cad03fc94026ba4b377d78df3",
+        "gyro": "90bb65fe465c3d3c8cb292a55f85e44b37ee4943bd2754f553adb09f8b7bf1ee"
+      },
+      "tiers": {
+        "SILVER": 483,
+        "BRONZE": 44,
+        "REJECTED": 9
+      },
+      "law_fail_counts": {
+        "imu_internal_consistency": 90,
+        "timestamp_integrity": 536,
+        "resonance_frequency": 173,
+        "intra_window_splice": 36,
+        "innovation_kurtosis": 75,
+        "rigid_body_kinematics": 5,
+        "step_discontinuity": 5,
+        "cross_axis_cohesion": 1
+      },
+      "law_not_assessed_counts": {
+        "inter_window_continuity": 536,
+        "newton_second_law": 536,
+        "powerline_interference": 536,
+        "step_discontinuity": 190,
+        "ballistocardiography": 536,
+        "joule_heating": 536,
+        "intra_window_splice": 335,
+        "resonance_frequency": 20
+      },
+      "assessment_statuses": {
+        "PARTIAL": 536
+      },
+      "sample_windows": [
+        {
+          "window": 0,
+          "tier": "SILVER",
+          "score": 66,
+          "failed": [
+            "imu_internal_consistency",
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 1,
+          "tier": "SILVER",
+          "score": 64,
+          "failed": [
+            "resonance_frequency",
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 2,
+          "tier": "SILVER",
+          "score": 63,
+          "failed": [
+            "resonance_frequency",
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 3,
+          "tier": "SILVER",
+          "score": 69,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "intra_window_splice",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        },
+        {
+          "window": 4,
+          "tier": "SILVER",
+          "score": 72,
+          "failed": [
+            "timestamp_integrity"
+          ],
+          "not_assessed": [
+            "inter_window_continuity",
+            "newton_second_law",
+            "powerline_interference",
+            "step_discontinuity",
+            "ballistocardiography",
+            "joule_heating"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Single-subject (w19) external test. NOT population-level generalization. Results must not be used to retune thresholds (preregistration A5)."
+}

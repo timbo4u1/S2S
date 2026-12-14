@@ -1,0 +1,287 @@
+{
+ "files": [
+  {
+   "subject": 1600,
+   "file": "wisdm_1600_walk.csv",
+   "tier": "SILVER",
+   "pass_rate": 1.0,
+   "mean_score": 71.3,
+   "total_windows": 3,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    }
+   },
+   "detected_hz": 19.9,
+   "timestamp_source": "source_column",
+   "timestamp_unit": "nanoseconds",
+   "gyro_availability": {
+    "complete": 3,
+    "partial": 0,
+    "absent": 0,
+    "invalid": 0,
+    "unit_unknown": 0
+   },
+   "error": null,
+   "engine_version": "v1.4.1"
+  },
+  {
+   "subject": 1601,
+   "file": "wisdm_1601_walk.csv",
+   "tier": "REJECTED",
+   "pass_rate": 0.0,
+   "mean_score": 48.0,
+   "total_windows": 3,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    }
+   },
+   "detected_hz": 25.1,
+   "timestamp_source": "source_column",
+   "timestamp_unit": "nanoseconds",
+   "gyro_availability": {
+    "complete": 3,
+    "partial": 0,
+    "absent": 0,
+    "invalid": 0,
+    "unit_unknown": 0
+   },
+   "error": null,
+   "engine_version": "v1.4.1"
+  },
+  {
+   "subject": 1602,
+   "file": "wisdm_1602_walk.csv",
+   "tier": "SILVER",
+   "pass_rate": 1.0,
+   "mean_score": 57.0,
+   "total_windows": 3,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "inferred_from_header",
+     "source": "column_headers",
+     "scale_to_si": 1.0
+    }
+   },
+   "detected_hz": 19.9,
+   "timestamp_source": "source_column",
+   "timestamp_unit": "nanoseconds",
+   "gyro_availability": {
+    "complete": 3,
+    "partial": 0,
+    "absent": 0,
+    "invalid": 0,
+    "unit_unknown": 0
+   },
+   "error": null,
+   "engine_version": "v1.4.1"
+  }
+ ],
+ "adversarial": {
+  "explicit_si": {
+   "tier": "SILVER",
+   "error": null,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    }
+   }
+  },
+  "explicit_g_units": {
+   "tier": "SILVER",
+   "error": null,
+   "unit_metadata": {
+    "accel": {
+     "unit": "g",
+     "original_unit": "g",
+     "canonical_unit": "g",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 9.80665
+    },
+    "gyro": {
+     "unit": "deg/s",
+     "original_unit": "deg/s",
+     "canonical_unit": "deg/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 0.017453292519943295
+    }
+   }
+  },
+  "unknown_unit": {
+   "tier": "N/A",
+   "error": "Unsupported explicit unit for: accel",
+   "unit_metadata": {
+    "accel": {
+     "unit": "unit_unknown",
+     "original_unit": "furlongs",
+     "canonical_unit": null,
+     "status": "invalid_explicit",
+     "source": "argument",
+     "scale_to_si": null
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    }
+   }
+  },
+  "missing_units_no_header_units": {
+   "tier": "N/A",
+   "error": "Accelerometer unit unknown. Pass accel_unit='m/s2', 'g', or 'milli-g', or provide the same recognized unit in all three selected acceleration column headers.",
+   "unit_metadata": {
+    "accel": {
+     "unit": "unit_unknown",
+     "original_unit": null,
+     "canonical_unit": null,
+     "status": "unit_unknown",
+     "source": null,
+     "scale_to_si": null
+    },
+    "gyro": {
+     "unit": "unit_unknown",
+     "original_unit": null,
+     "canonical_unit": null,
+     "status": "unit_unknown",
+     "source": null,
+     "scale_to_si": null
+    }
+   }
+  },
+  "conflicting_decl": {
+   "tier": "N/A",
+   "error": "Conflicting unit declarations for: accel",
+   "unit_metadata": {
+    "accel": {
+     "unit": "g",
+     "original_unit": "g",
+     "canonical_unit": "g",
+     "status": "conflicting_unit_declarations",
+     "source": "argument",
+     "scale_to_si": 9.80665,
+     "conflict": {
+      "explicit_unit": "g",
+      "header_unit": "m/s2"
+     }
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    }
+   }
+  },
+  "engine_v13": {
+   "tier": "SILVER",
+   "error": null,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    }
+   }
+  },
+  "engine_v14": {
+   "tier": "SILVER",
+   "error": null,
+   "unit_metadata": {
+    "accel": {
+     "unit": "m/s2",
+     "original_unit": "m/s2",
+     "canonical_unit": "m/s2",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    },
+    "gyro": {
+     "unit": "rad/s",
+     "original_unit": "rad/s",
+     "canonical_unit": "rad/s",
+     "status": "explicit",
+     "source": "argument",
+     "scale_to_si": 1.0
+    }
+   }
+  },
+  "bad_engine": {
+   "tier": "N/A",
+   "error": "Unsupported engine_version: v9.9",
+   "unit_metadata": null
+  },
+  "malformed_values": {
+   "tier": "N/A",
+   "error": "No complete accelerometer rows found"
+  }
+ }
+}

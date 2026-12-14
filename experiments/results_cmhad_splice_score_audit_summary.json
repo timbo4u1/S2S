@@ -1,0 +1,292 @@
+{
+  "experiment": "C-MHAD recorded splice-pair score/confidence replay audit",
+  "run_timestamp_utc": "2026-11-01T11:48:43.036502+00:00",
+  "completed_timestamp_utc": "2026-11-01T11:49:05.853228+00:00",
+  "repository_head": "3f56054429a3fac49316ac8d63bfb9e5445d1af6",
+  "protocol_commit": "1577c0cb2d449a798c022314286cff233025b2f8",
+  "frozen_engine_commit": "25453b3c47780ea502a12d23abaeaff9400e9c64",
+  "part_b_pairs_csv": "experiments/results_cmhad_part_b_pairs.csv",
+  "part_b_splice_pairs_replayed": 5299,
+  "smoke_mode": false,
+  "segment": "waist",
+  "window_samples": 256,
+  "part_b_stride_samples": 128,
+  "reconstruction": "Exact recorded Part B source/donor identifiers and splice metadata; source timestamps retained; source first half retained; donor second half replaces both accelerometer and gyroscope samples 128:256.",
+  "confidence_capture": "Captured the second element of each frozen engine law-check return tuple by temporary in-memory wrappers around module-level check functions. No engine source was modified. NOT_ASSESSED laws have null confidence.",
+  "replay_exactly_matches_part_b": true,
+  "replay_match_counts": {
+    "original_tier_match": 5299,
+    "original_law_status_match": 5299,
+    "spliced_tier_match": 5299,
+    "spliced_law_status_match": 5299
+  },
+  "score_reconciliation": "For each certification, int(mean(captured confidence over assessed laws)) was verified equal to physical_law_score.",
+  "score_original": {
+    "n": 5299,
+    "mean": 72.57784487639177,
+    "median": 73.0,
+    "p05": 65.0,
+    "p95": 79.0
+  },
+  "score_spliced": {
+    "n": 5299,
+    "mean": 76.17776939045103,
+    "median": 76.0,
+    "p05": 70.0,
+    "p95": 81.0
+  },
+  "score_delta_spliced_minus_original": {
+    "n": 5299,
+    "mean": 3.5999245140592566,
+    "median": 3.0,
+    "p05": -4.0,
+    "p95": 12.0
+  },
+  "score_delta_equal_weight_subject_bootstrap": {
+    "metric": "mean per-subject score delta",
+    "eligible_subjects": 12,
+    "equal_weight_subject_mean": 3.6050429310962016,
+    "subject_bootstrap_95pct_ci": [
+      3.2267044710542643,
+      3.9102520595084367
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261101,
+    "per_subject": {
+      "S01": 2.0755555555555554,
+      "S02": 2.617777777777778,
+      "S03": 3.6866666666666665,
+      "S04": 3.938073394495413,
+      "S05": 3.944700460829493,
+      "S06": 4.333333333333333,
+      "S07": 3.793181818181818,
+      "S08": 3.686635944700461,
+      "S09": 3.4133949191685913,
+      "S10": 4.123873873873874,
+      "S11": 3.783482142857143,
+      "S12": 3.8638392857142856
+    }
+  },
+  "tier_rank_delta_equal_weight_subject_bootstrap": {
+    "metric": "per-subject tier-upgrade proportion",
+    "eligible_subjects": 12,
+    "equal_weight_subject_mean": 0.4522397766722361,
+    "subject_bootstrap_95pct_ci": [
+      0.4151789197102217,
+      0.4883190992323351
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261101,
+    "per_subject": {
+      "S01": 0.3111111111111111,
+      "S02": 0.42,
+      "S03": 0.43333333333333335,
+      "S04": 0.5206422018348624,
+      "S05": 0.5368663594470046,
+      "S06": 0.5532407407407407,
+      "S07": 0.425,
+      "S08": 0.4147465437788018,
+      "S09": 0.38799076212471134,
+      "S10": 0.481981981981982,
+      "S11": 0.4888392857142857,
+      "S12": 0.453125
+    }
+  },
+  "tier_transition_counts": {
+    "GOLD_to_GOLD": 1373,
+    "GOLD_to_SILVER": 376,
+    "SILVER_to_GOLD": 2394,
+    "SILVER_to_SILVER": 1156
+  },
+  "tier_transition_summary": {
+    "upgrades": 2394,
+    "unchanged": 2529,
+    "downgrades": 376
+  },
+  "pairs_with_at_least_one_resolved_failure": 734,
+  "total_resolved_fail_transitions": 772,
+  "pairs_with_at_least_one_new_failure": 1014,
+  "total_new_fail_transitions": 1055,
+  "law_status_transition_counts": {
+    "ballistocardiography": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "cross_axis_cohesion": {
+      "FAIL_to_FAIL": 2,
+      "FAIL_to_PASS": 118,
+      "PASS_to_FAIL": 28,
+      "PASS_to_PASS": 5151
+    },
+    "imu_internal_consistency": {
+      "FAIL_to_FAIL": 24,
+      "FAIL_to_PASS": 191,
+      "PASS_to_FAIL": 200,
+      "PASS_to_PASS": 4884
+    },
+    "innovation_kurtosis": {
+      "FAIL_to_PASS": 29,
+      "PASS_to_PASS": 5270
+    },
+    "inter_window_continuity": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "intra_window_splice": {
+      "PASS_to_PASS": 5299
+    },
+    "jerk_bounds": {
+      "PASS_to_PASS": 5299
+    },
+    "joule_heating": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "newton_second_law": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "pointwise_jerk": {
+      "PASS_to_PASS": 5299
+    },
+    "powerline_interference": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "resonance_frequency": {
+      "NOT_ASSESSED_to_NOT_ASSESSED": 5299
+    },
+    "rigid_body_kinematics": {
+      "FAIL_to_FAIL": 139,
+      "FAIL_to_PASS": 358,
+      "PASS_to_FAIL": 790,
+      "PASS_to_PASS": 4012
+    },
+    "sensor_freeze": {
+      "PASS_to_PASS": 5299
+    },
+    "spectral_flatness": {
+      "FAIL_to_FAIL": 17,
+      "FAIL_to_PASS": 46,
+      "PASS_to_FAIL": 30,
+      "PASS_to_PASS": 5206
+    },
+    "temporal_autocorrelation": {
+      "FAIL_to_FAIL": 2,
+      "FAIL_to_PASS": 30,
+      "PASS_to_FAIL": 7,
+      "PASS_to_PASS": 5260
+    }
+  },
+  "law_confidence_delta_summary": {
+    "cross_axis_cohesion": {
+      "n": 5299,
+      "mean": 7.946027552368371,
+      "median": 5.0,
+      "p05": -15.0,
+      "p95": 31.0,
+      "increased_pairs": 3269,
+      "decreased_pairs": 1115,
+      "unchanged_pairs": 915
+    },
+    "imu_internal_consistency": {
+      "n": 5299,
+      "mean": -0.3979996225702963,
+      "median": 0.0,
+      "p05": -39.0,
+      "p95": 35.0,
+      "increased_pairs": 2413,
+      "decreased_pairs": 2464,
+      "unchanged_pairs": 422
+    },
+    "innovation_kurtosis": {
+      "n": 5299,
+      "mean": 19.971881487073034,
+      "median": 24.0,
+      "p05": -2.0,
+      "p95": 40.0,
+      "increased_pairs": 3540,
+      "decreased_pairs": 290,
+      "unchanged_pairs": 1469
+    },
+    "intra_window_splice": {
+      "n": 5299,
+      "mean": 0.0,
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 0.0,
+      "increased_pairs": 0,
+      "decreased_pairs": 0,
+      "unchanged_pairs": 5299
+    },
+    "jerk_bounds": {
+      "n": 5299,
+      "mean": -0.003208152481600302,
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 0.0,
+      "increased_pairs": 0,
+      "decreased_pairs": 1,
+      "unchanged_pairs": 5298
+    },
+    "pointwise_jerk": {
+      "n": 5299,
+      "mean": -0.7848650688809209,
+      "median": -1.0,
+      "p05": -2.0,
+      "p95": 0.0,
+      "increased_pairs": 154,
+      "decreased_pairs": 3041,
+      "unchanged_pairs": 2104
+    },
+    "rigid_body_kinematics": {
+      "n": 5299,
+      "mean": -1.8046801283260994,
+      "median": 0.0,
+      "p05": -35.0,
+      "p95": 35.0,
+      "increased_pairs": 1643,
+      "decreased_pairs": 1796,
+      "unchanged_pairs": 1860
+    },
+    "sensor_freeze": {
+      "n": 5299,
+      "mean": -1.2655217965653898,
+      "median": 0.0,
+      "p05": -8.0,
+      "p95": 6.0,
+      "increased_pairs": 725,
+      "decreased_pairs": 1949,
+      "unchanged_pairs": 2625
+    },
+    "spectral_flatness": {
+      "n": 5299,
+      "mean": 9.837516512549538,
+      "median": 6.0,
+      "p05": -19.0,
+      "p95": 49.0,
+      "increased_pairs": 3563,
+      "decreased_pairs": 1556,
+      "unchanged_pairs": 180
+    },
+    "temporal_autocorrelation": {
+      "n": 5299,
+      "mean": 2.5419890545385924,
+      "median": 0.0,
+      "p05": -4.0,
+      "p95": 15.0,
+      "increased_pairs": 2136,
+      "decreased_pairs": 612,
+      "unchanged_pairs": 2551
+    }
+  },
+  "engine_error_counts": {},
+  "notes": [
+    "This is a deterministic replay/audit of the already-recorded splice pairs, not a new donor draw or a new fault experiment.",
+    "Original and spliced sensor arrays are reconstructed in memory; raw C-MHAD trial files and Part B outputs are read-only.",
+    "A fresh PhysicsEngine instance is used for each original and spliced certification.",
+    "Confidence values are captured from the actual second return value of each law function; embedded detail confidence is not assumed complete.",
+    "The score reconciliation check confirms the captured confidence values reconstruct the engine's integer physical_law_score.",
+    "Overlapping Part B windows are correlated; subject-level bootstrap summaries are provided for aggregate score/tier changes.",
+    "The splice protocol's donor/second-half construction and existing Part B protocol-commit qualification remain unchanged."
+  ],
+  "outputs": {
+    "pairs_csv": "experiments/results_cmhad_splice_score_audit.csv",
+    "summary_json": "experiments/results_cmhad_splice_score_audit_summary.json"
+  }
+}

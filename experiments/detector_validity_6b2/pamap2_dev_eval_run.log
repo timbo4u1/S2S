@@ -1,0 +1,12 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+valid windows: pure=240 transition=120 impact=120 donors=6802
+pure {'SILVER': 73, 'GOLD': 28, 'BRONZE': 50, 'REJECTED': 89} failwin 184 topfails [('temporal_autocorrelation', 147), ('innovation_kurtosis', 128), ('spectral_flatness', 101), ('resonance_frequency', 73), ('imu_internal_consistency', 68)]
+transition {'SILVER': 78, 'GOLD': 19, 'REJECTED': 16, 'BRONZE': 7} failwin 61 topfails [('innovation_kurtosis', 40), ('imu_internal_consistency', 19), ('temporal_autocorrelation', 17), ('spectral_flatness', 15), ('cross_axis_cohesion', 13)]
+high_impact {'GOLD': 6, 'SILVER': 64, 'REJECTED': 50} failwin 71 topfails [('cross_axis_cohesion', 50), ('spectral_flatness', 50), ('temporal_autocorrelation', 50), ('pointwise_jerk', 32), ('intra_window_splice', 2)]
+step_p2_z 80 lawfail 16 tierdet 18
+step_p5_z 80 lawfail 55 tierdet 57
+step_vec5 80 lawfail 55 tierdet 55
+spike_20 80 lawfail 77 tierdet 77
+splice_midpoint 80 lawfail 71 tierdet 73
+wrote /Users/timbo/S2S/experiments/detector_validity_6b2/pamap2_dev_eval_6b2.json

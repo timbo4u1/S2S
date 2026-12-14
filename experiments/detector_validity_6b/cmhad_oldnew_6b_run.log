@@ -1,0 +1,52 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+== valid controls (original windows) ==
+  v1.3_old: tiers={'SILVER': 82, 'GOLD': 37, 'BRONZE': 1}
+  v1.4_new: tiers={'SILVER': 89, 'GOLD': 31}
+  freeze_k8                    v1.3_old: primary 8/400 targeted 0/400 tier-det 17/400 newlaw 0
+  freeze_k8                    v1.4_new: primary 9/400 targeted 0/400 tier-det 27/400 newlaw 1
+  freeze_k16                   v1.3_old: primary 175/400 targeted 168/400 tier-det 79/400 newlaw 168
+  freeze_k16                   v1.4_new: primary 400/400 targeted 400/400 tier-det 107/400 newlaw 400
+  freeze_k32                   v1.3_old: primary 400/400 targeted 400/400 tier-det 137/400 newlaw 400
+  freeze_k32                   v1.4_new: primary 400/400 targeted 400/400 tier-det 109/400 newlaw 400
+  spike_5ms2                   v1.3_old: primary 97/400 targeted 0/400 tier-det 54/400 newlaw 0
+  spike_5ms2                   v1.4_new: primary 101/400 targeted 0/400 tier-det 57/400 newlaw 4
+  spike_20ms2                  v1.3_old: primary 268/400 targeted 0/400 tier-det 180/400 newlaw 0
+  spike_20ms2                  v1.4_new: primary 395/400 targeted 394/400 tier-det 282/400 newlaw 394
+  spike_50ms2                  v1.3_old: primary 398/400 targeted 0/400 tier-det 321/400 newlaw 0
+  spike_50ms2                  v1.4_new: primary 400/400 targeted 394/400 tier-det 391/400 newlaw 394
+  gap_delete_1                 v1.3_old: primary 0/400 targeted 0/0 tier-det 1/400 newlaw 0
+  gap_delete_1                 v1.4_new: primary 0/400 targeted 0/0 tier-det 8/400 newlaw 0
+  gap_delete_3                 v1.3_old: primary 3/400 targeted 0/0 tier-det 4/400 newlaw 0
+  gap_delete_3                 v1.4_new: primary 4/400 targeted 0/0 tier-det 104/400 newlaw 1
+  gap_delete_10                v1.3_old: primary 5/400 targeted 0/0 tier-det 11/400 newlaw 0
+  gap_delete_10                v1.4_new: primary 400/400 targeted 0/0 tier-det 110/400 newlaw 400
+  scale_x1p2                   v1.3_old: primary 26/400 targeted 0/0 tier-det 30/400 newlaw 0
+  scale_x1p2                   v1.4_new: primary 35/400 targeted 0/0 tier-det 35/400 newlaw 9
+  scale_x2p0                   v1.3_old: primary 30/400 targeted 0/0 tier-det 48/400 newlaw 2
+  scale_x2p0                   v1.4_new: primary 49/400 targeted 0/0 tier-det 52/400 newlaw 20
+  scale_x9p81                  v1.3_old: primary 91/400 targeted 0/0 tier-det 99/400 newlaw 66
+  scale_x9p81                  v1.4_new: primary 249/400 targeted 0/0 tier-det 105/400 newlaw 242
+  clip_p95                     v1.3_old: primary 83/400 targeted 0/0 tier-det 57/400 newlaw 40
+  clip_p95                     v1.4_new: primary 111/400 targeted 0/0 tier-det 65/400 newlaw 75
+  clip_p90                     v1.3_old: primary 166/400 targeted 0/0 tier-det 90/400 newlaw 118
+  clip_p90                     v1.4_new: primary 284/400 targeted 0/0 tier-det 97/400 newlaw 262
+  clip_p80                     v1.3_old: primary 275/400 targeted 0/0 tier-det 123/400 newlaw 223
+  clip_p80                     v1.4_new: primary 378/400 targeted 0/0 tier-det 111/400 newlaw 368
+  jitter_sigma1ms              v1.3_old: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  jitter_sigma1ms              v1.4_new: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  jitter_sigma3ms              v1.3_old: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  jitter_sigma3ms              v1.4_new: primary 0/400 targeted 0/0 tier-det 22/400 newlaw 0
+  jitter_sigma6ms              v1.3_old: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  jitter_sigma6ms              v1.4_new: primary 4/400 targeted 0/0 tier-det 22/400 newlaw 4
+  splice_other_subject         v1.3_old: primary 79/400 targeted 0/400 tier-det 32/400 newlaw 0
+  splice_other_subject         v1.4_new: primary 173/400 targeted 62/79 tier-det 67/400 newlaw 131
+  axis_swap_joint_xz           v1.3_old: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  axis_swap_joint_xz           v1.4_new: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  axis_swap_accel_only_xz      v1.3_old: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  axis_swap_accel_only_xz      v1.4_new: primary 0/400 targeted 0/0 tier-det 0/400 newlaw 0
+  accel_divide_9p81            v1.3_old: primary 53/400 targeted 0/0 tier-det 49/400 newlaw 0
+  accel_divide_9p81            v1.4_new: primary 53/400 targeted 0/0 tier-det 39/400 newlaw 0
+  gyro_deg_s_as_rad_s          v1.3_old: primary 24/400 targeted 0/0 tier-det 34/400 newlaw 0
+  gyro_deg_s_as_rad_s          v1.4_new: primary 24/400 targeted 0/0 tier-det 34/400 newlaw 0
+wrote /Users/timbo/S2S/experiments/detector_validity_6b/cmhad_oldnew_6b.json

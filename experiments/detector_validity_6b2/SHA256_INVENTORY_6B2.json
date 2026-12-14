@@ -1,0 +1,32 @@
+{
+ "milestone": "6B.2",
+ "note": "frozen baselines + new 6b.2 artifacts + experiment outputs",
+ "sha256": {
+  "s2s_standard_v1_3/s2s_physics_v1_3.py": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+  "s2s_standard_v1_3/s2s_physics_v1_4.py": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053",
+  "s2s_standard_v1_3/s2s_physics_v1_4_1.py": "9f2465e840ddac794390d714a1d0d9c820b19221ef947bc6b0bf63fecf5eb6f1",
+  "s2s_standard_v1_3/adapters/column_detect.py": "37c39fe7651cc03419d90c36313923eeaf8bc575080d41d0578839dff90777ce",
+  "s2s_standard_v1_3/adapters/column_detect_v1_4_1.py": "f66491b6be26bb863dc4bdbe3278ce6f8b35a7ef338d3f0fb1babba64b23bab5",
+  "tests/test_physics_v14_6b.py": "f01061d894fd434dc1e5c7a4de8a266a683ec1ec2e0f709ba6cf2c4130014e34",
+  "tests/test_physics_v14_1_6b2.py": "eb541becb21f5a77794bad86ecc761de2e374e8f0bc57706738804d46fdd2c24",
+  "docs/research/DETECTOR_VALIDITY_6B2_REPORT.md": "c6906912d37dd3d912edb075a9713a71968e5d204fc81dc09546075a2ccf6084",
+  "experiments/detector_validity_6b2/c4b_pamap2_step_eval.json": "9c6fd48cb57b020f3b97862c7e0faacb89ec8e935d0dfbf236bece51078892a6",
+  "experiments/detector_validity_6b2/c6a_session_gap_eval.json": "c24da3fe0d9e128f90c091c767f81754aff2f3a67c11519cb4f44a08138aae96",
+  "experiments/detector_validity_6b2/c8_failure_attribution.json": "a59da7ff3b5f4c05aff24f14b83c906311c61b5f5a2c33b07d1e99ece4f68c92",
+  "experiments/detector_validity_6b2/c8_frr_reproduction_6b1.json": "fa0764ea66c327942043b51b4f8d4c61720d56f1b3b3463dd98180ab8833f610",
+  "experiments/detector_validity_6b2/cmhad_oldnew_6b2.json": "3228b1320bfc194a1aed4f55be88965afdee8188c9cb8062a3d23fbf8bc1227e",
+  "experiments/detector_validity_6b2/cmhad_oldnew_6b2.py": "70244d77e2b3fda24e47595b6457e4de06e2ffecc287df0934ec0fbdb5253063",
+  "experiments/detector_validity_6b2/cmhad_oldnew_6b2_run.log": "df45fcb3cfef4595218ed18da208877a617433a2af9a9d17da4abdaa481d304f",
+  "experiments/detector_validity_6b2/dilution_detail_6b1.json": "72383d402cd4e95fed7eebbca58a4bf7823f24463126ad3773749f837ef0a034",
+  "experiments/detector_validity_6b2/pamap2_dev_eval.py": "b4670cbad566efb866f961366de013d69a8ff17db4604f61d3f7ea69204b004f",
+  "experiments/detector_validity_6b2/pamap2_dev_eval_6b2.json": "36e2ec30c729bdc22e4dc4772c6b6dc039af1ec5987c8fa6ac5c03243a72e0a0",
+  "experiments/detector_validity_6b2/pamap2_dev_eval_run.log": "609ad9d48eca1a207490b44c272d27e646f6a9e5e6a5e3ee815c1d0c56b6d63d",
+  "experiments/detector_validity_6b2/pytest_full_6b2.log": "0d0cda9894ab323a88ac169f42a5ee6d9a01b55dda88093f99b6afe638b10b97",
+  "experiments/detector_validity_6b2/splice_fp_detail.json": "434ac87d7333c07d29d17b2becccf9612e938f82d2d9af73c659aae824ca0565",
+  "experiments/detector_validity_6b2/splice_synth_detail.json": "3aec5d706f1153ebb31cac2cf828cd655ca551e17a123096247075ee68cbf168",
+  "experiments/detector_validity_6b2/synthetic_battery_6b2.json": "5de3b5e87ba3f7a2972176516578cb1ce13eff9ee05c99843bdaa91d42f82a1f",
+  "experiments/detector_validity_6b2/synthetic_battery_6b2.py": "79e4f89c3b2726c44e41a9df15155875cdfb5269cddd7c18ee5f36290da81f42",
+  "experiments/detector_validity_6b2/valid_perwindow_audit_6b1.json": "0fb69af5fd686c1c82e7d9dc98a6675dbd36dda3f6e65ab52f3c73e39093f45c",
+  "experiments/detector_validity_6b2/w19_timestamp_dup_audit.json": "5d0b08923212b200680f836aa899542b75db3b0d5ed812241f4bf0c59e49c64d"
+ }
+}

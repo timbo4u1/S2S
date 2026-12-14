@@ -1,0 +1,13 @@
+{
+ "step_status": {
+  "NOT_ASSESSED": 10792
+ },
+ "tier_by_status": {
+  "NOT_ASSESSED|SILVER": 9758,
+  "NOT_ASSESSED|REJECTED": 664,
+  "NOT_ASSESSED|BRONZE": 370
+ },
+ "na_reasons": {
+  "INSUFFICIENT_DATA": 10792
+ }
+}

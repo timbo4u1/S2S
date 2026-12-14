@@ -1,0 +1,654 @@
+{
+ "n_windows": 10792,
+ "n_deteriorated": 1121,
+ "per_subject": {
+  "p1": {
+   "windows": 1349,
+   "deteriorated": 168
+  },
+  "p2": {
+   "windows": 1349,
+   "deteriorated": 162
+  },
+  "p3": {
+   "windows": 1349,
+   "deteriorated": 97
+  },
+  "p4": {
+   "windows": 1349,
+   "deteriorated": 74
+  },
+  "p5": {
+   "windows": 1349,
+   "deteriorated": 213
+  },
+  "p6": {
+   "windows": 1349,
+   "deteriorated": 119
+  },
+  "p7": {
+   "windows": 1349,
+   "deteriorated": 169
+  },
+  "p8": {
+   "windows": 1349,
+   "deteriorated": 119
+  }
+ },
+ "per_session": {
+  "p1/a01": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a02": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a03": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a04": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p1/a05": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p1/a06": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p1/a07": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p1/a08": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p1/a09": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a12": {
+   "windows": 71,
+   "deteriorated": 28
+  },
+  "p1/a13": {
+   "windows": 71,
+   "deteriorated": 23
+  },
+  "p1/a14": {
+   "windows": 71,
+   "deteriorated": 29
+  },
+  "p1/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p1/a17": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p1/a18": {
+   "windows": 71,
+   "deteriorated": 52
+  },
+  "p1/a19": {
+   "windows": 71,
+   "deteriorated": 11
+  },
+  "p2/a01": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p2/a02": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p2/a03": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a05": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a06": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p2/a07": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p2/a08": {
+   "windows": 71,
+   "deteriorated": 4
+  },
+  "p2/a09": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p2/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a12": {
+   "windows": 71,
+   "deteriorated": 25
+  },
+  "p2/a13": {
+   "windows": 71,
+   "deteriorated": 10
+  },
+  "p2/a14": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p2/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p2/a17": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p2/a18": {
+   "windows": 71,
+   "deteriorated": 66
+  },
+  "p2/a19": {
+   "windows": 71,
+   "deteriorated": 36
+  },
+  "p3/a01": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p3/a02": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a03": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p3/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a05": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p3/a06": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p3/a07": {
+   "windows": 71,
+   "deteriorated": 6
+  },
+  "p3/a08": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p3/a09": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a12": {
+   "windows": 71,
+   "deteriorated": 26
+  },
+  "p3/a13": {
+   "windows": 71,
+   "deteriorated": 6
+  },
+  "p3/a14": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p3/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p3/a16": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p3/a17": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p3/a18": {
+   "windows": 71,
+   "deteriorated": 31
+  },
+  "p3/a19": {
+   "windows": 71,
+   "deteriorated": 13
+  },
+  "p4/a01": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a02": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a03": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a05": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p4/a06": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p4/a07": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p4/a08": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p4/a09": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a12": {
+   "windows": 71,
+   "deteriorated": 33
+  },
+  "p4/a13": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p4/a14": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a15": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p4/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a17": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p4/a18": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p4/a19": {
+   "windows": 71,
+   "deteriorated": 22
+  },
+  "p5/a01": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a02": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a03": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p5/a04": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p5/a05": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a06": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p5/a07": {
+   "windows": 71,
+   "deteriorated": 4
+  },
+  "p5/a08": {
+   "windows": 71,
+   "deteriorated": 11
+  },
+  "p5/a09": {
+   "windows": 71,
+   "deteriorated": 27
+  },
+  "p5/a10": {
+   "windows": 71,
+   "deteriorated": 54
+  },
+  "p5/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a12": {
+   "windows": 71,
+   "deteriorated": 16
+  },
+  "p5/a13": {
+   "windows": 71,
+   "deteriorated": 17
+  },
+  "p5/a14": {
+   "windows": 71,
+   "deteriorated": 13
+  },
+  "p5/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p5/a17": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p5/a18": {
+   "windows": 71,
+   "deteriorated": 48
+  },
+  "p5/a19": {
+   "windows": 71,
+   "deteriorated": 17
+  },
+  "p6/a01": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p6/a02": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p6/a03": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p6/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a05": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p6/a06": {
+   "windows": 71,
+   "deteriorated": 4
+  },
+  "p6/a07": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p6/a08": {
+   "windows": 71,
+   "deteriorated": 6
+  },
+  "p6/a09": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a12": {
+   "windows": 71,
+   "deteriorated": 26
+  },
+  "p6/a13": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p6/a14": {
+   "windows": 71,
+   "deteriorated": 20
+  },
+  "p6/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p6/a17": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p6/a18": {
+   "windows": 71,
+   "deteriorated": 27
+  },
+  "p6/a19": {
+   "windows": 71,
+   "deteriorated": 13
+  },
+  "p7/a01": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a02": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p7/a03": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p7/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a05": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a06": {
+   "windows": 71,
+   "deteriorated": 10
+  },
+  "p7/a07": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p7/a08": {
+   "windows": 71,
+   "deteriorated": 3
+  },
+  "p7/a09": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a10": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a11": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p7/a12": {
+   "windows": 71,
+   "deteriorated": 43
+  },
+  "p7/a13": {
+   "windows": 71,
+   "deteriorated": 5
+  },
+  "p7/a14": {
+   "windows": 71,
+   "deteriorated": 42
+  },
+  "p7/a15": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a16": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p7/a17": {
+   "windows": 71,
+   "deteriorated": 6
+  },
+  "p7/a18": {
+   "windows": 71,
+   "deteriorated": 39
+  },
+  "p7/a19": {
+   "windows": 71,
+   "deteriorated": 10
+  },
+  "p8/a01": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a02": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p8/a03": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p8/a04": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p8/a05": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p8/a06": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p8/a07": {
+   "windows": 71,
+   "deteriorated": 10
+  },
+  "p8/a08": {
+   "windows": 71,
+   "deteriorated": 8
+  },
+  "p8/a09": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a10": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a11": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p8/a12": {
+   "windows": 71,
+   "deteriorated": 17
+  },
+  "p8/a13": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a14": {
+   "windows": 71,
+   "deteriorated": 37
+  },
+  "p8/a15": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a16": {
+   "windows": 71,
+   "deteriorated": 1
+  },
+  "p8/a17": {
+   "windows": 71,
+   "deteriorated": 0
+  },
+  "p8/a18": {
+   "windows": 71,
+   "deteriorated": 2
+  },
+  "p8/a19": {
+   "windows": 71,
+   "deteriorated": 35
+  }
+ },
+ "subject_mean_frr": 0.10387323943661972,
+ "ci95": [
+  0.08237583395107487,
+  0.12601927353595255
+ ],
+ "elapsed_s": 37.92363715171814
+}

@@ -1,0 +1,23 @@
+{
+ "step_p2": {
+  "fail": 3,
+  "na": 54,
+  "pass": 3,
+  "eligible": 6,
+  "recall": 0.5
+ },
+ "step_p5": {
+  "fail": 54,
+  "na": 5,
+  "pass": 1,
+  "eligible": 55,
+  "recall": 0.982
+ },
+ "step_vec5": {
+  "fail": 53,
+  "na": 7,
+  "pass": 0,
+  "eligible": 53,
+  "recall": 1.0
+ }
+}

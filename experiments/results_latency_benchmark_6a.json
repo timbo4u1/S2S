@@ -1,0 +1,55 @@
+{
+ "benchmark": "physics_engine_certify_latency",
+ "budget_ms": 5.0,
+ "note": "Warmed repeated benchmark; median and P95 reported. Budget retained at 5 ms/window \u2014 measurement only, PhysicsEngine unchanged.",
+ "runs": [
+  {
+   "warmup_iterations": 30,
+   "measured_iterations": 300,
+   "median_ms": 2.2699,
+   "p95_ms": 2.7109,
+   "mean_ms": 2.3885,
+   "min_ms": 2.2002,
+   "max_ms": 15.2877,
+   "budget_ms": 5.0,
+   "budget_pass_median": true,
+   "budget_pass_p95": true,
+   "python": "3.9.6",
+   "platform": "macOS-27.2.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2"
+  },
+  {
+   "warmup_iterations": 30,
+   "measured_iterations": 300,
+   "median_ms": 2.2445,
+   "p95_ms": 2.6581,
+   "mean_ms": 2.3006,
+   "min_ms": 2.1845,
+   "max_ms": 2.8529,
+   "budget_ms": 5.0,
+   "budget_pass_median": true,
+   "budget_pass_p95": true,
+   "python": "3.9.6",
+   "platform": "macOS-27.2.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2"
+  },
+  {
+   "warmup_iterations": 30,
+   "measured_iterations": 300,
+   "median_ms": 2.2374,
+   "p95_ms": 2.6297,
+   "mean_ms": 2.2927,
+   "min_ms": 2.1817,
+   "max_ms": 2.7854,
+   "budget_ms": 5.0,
+   "budget_pass_median": true,
+   "budget_pass_p95": true,
+   "python": "3.9.6",
+   "platform": "macOS-27.2.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2"
+  }
+ ]
+}

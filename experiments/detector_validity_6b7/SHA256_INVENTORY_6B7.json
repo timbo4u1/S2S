@@ -1,0 +1,17 @@
+{
+ "milestone": "6B.7",
+ "detector": "s2s_physics_v1_4_4",
+ "detector_revision": "6b.5",
+ "engine_version": "v1.4.4",
+ "candidate_6b7": {
+  "s2s_physics_v1_4_4.py": "184b07eb0922bdd9cd241e284effc08cdd264382c6e4b2d812aa5d9f4b815eb2",
+  "adapters/column_detect_v1_4_4.py": "1b1cdb41b040c05b6603b5c470966ff2844d758b64372efa728e5546c0ee39a9",
+  "tests/test_physics_v14_4_6b7.py": "27cea1ebbdd516ea5959defc04c8a816510f1094ca98109e6f45ea8c934168a0",
+  "dsads_dev_eval_6b7.py": "3d19489a287587cd57a585ddad9b13c4d8e8ba1308e243667552e11f963d2fa4",
+  "splice_battery_6b7.py": "ef0c89830b7e3cdf994876e229172d2ef7f10d91056d3778d2e0521086d4b130",
+  "jerk_battery_6b7.py": "17b6e71bc728b9632671cccdb6d446d8d9eabfe2e4314b777ce695b1038faab6",
+  "realdisp_holdout_eval_6b7.py": "b02709070ce62ad07f7cd02db77d27acfef6af2c0ff57d8ae518392033e4015a"
+ },
+ "frozen_baselines_reverified": "SHA256_INVENTORY_6B5+6B6 all OK",
+ "note": "eval outputs + reports hashed at freeze; REALDISP pending"
+}

@@ -1,0 +1,76 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+== valid controls ==
+  v1.3_old {'SILVER': 82, 'GOLD': 37, 'BRONZE': 1}
+  6b.3 {'SILVER': 86, 'GOLD': 34}
+  6b.4 {'SILVER': 86, 'GOLD': 34}
+  freeze_k8                  v1.3_old: prim 8/400 targ 0/400 tierdet 17/400
+  freeze_k8                  6b.3: prim 8/400 targ 0/400 tierdet 25/400
+  freeze_k8                  6b.4: prim 8/400 targ 0/400 tierdet 25/400
+  freeze_k16                 v1.3_old: prim 175/400 targ 168/400 tierdet 79/400
+  freeze_k16                 6b.3: prim 400/400 targ 400/400 tierdet 113/400
+  freeze_k16                 6b.4: prim 400/400 targ 400/400 tierdet 115/400
+  freeze_k32                 v1.3_old: prim 400/400 targ 400/400 tierdet 137/400
+  freeze_k32                 6b.3: prim 400/400 targ 400/400 tierdet 114/400
+  freeze_k32                 6b.4: prim 400/400 targ 400/400 tierdet 115/400
+  spike_5ms2                 v1.3_old: prim 97/400 targ 0/400 tierdet 54/400
+  spike_5ms2                 6b.3: prim 100/400 targ 0/400 tierdet 55/400
+  spike_5ms2                 6b.4: prim 100/400 targ 0/400 tierdet 55/400
+  spike_20ms2                v1.3_old: prim 268/400 targ 0/400 tierdet 180/400
+  spike_20ms2                6b.3: prim 395/400 targ 394/400 tierdet 286/400
+  spike_20ms2                6b.4: prim 395/400 targ 394/400 tierdet 288/400
+  spike_50ms2                v1.3_old: prim 398/400 targ 0/400 tierdet 321/400
+  spike_50ms2                6b.3: prim 400/400 targ 392/400 tierdet 387/400
+  spike_50ms2                6b.4: prim 400/400 targ 392/400 tierdet 387/400
+  gap_delete_1               v1.3_old: prim 0/400 targ 0/0 tierdet 1/400
+  gap_delete_1               6b.3: prim 0/400 targ 0/0 tierdet 6/400
+  gap_delete_1               6b.4: prim 0/400 targ 0/0 tierdet 5/400
+  gap_delete_3               v1.3_old: prim 3/400 targ 0/0 tierdet 4/400
+  gap_delete_3               6b.3: prim 4/400 targ 0/0 tierdet 110/400
+  gap_delete_3               6b.4: prim 3/400 targ 0/0 tierdet 112/400
+  gap_delete_10              v1.3_old: prim 5/400 targ 0/0 tierdet 11/400
+  gap_delete_10              6b.3: prim 400/400 targ 0/0 tierdet 115/400
+  gap_delete_10              6b.4: prim 400/400 targ 0/0 tierdet 119/400
+  scale_x1p2                 v1.3_old: prim 26/400 targ 0/0 tierdet 30/400
+  scale_x1p2                 6b.3: prim 29/400 targ 0/0 tierdet 33/400
+  scale_x1p2                 6b.4: prim 29/400 targ 0/0 tierdet 34/400
+  scale_x2p0                 v1.3_old: prim 30/400 targ 0/0 tierdet 48/400
+  scale_x2p0                 6b.3: prim 33/400 targ 0/0 tierdet 47/400
+  scale_x2p0                 6b.4: prim 33/400 targ 0/0 tierdet 48/400
+  scale_x9p81                v1.3_old: prim 91/400 targ 0/0 tierdet 99/400
+  scale_x9p81                6b.3: prim 106/400 targ 0/0 tierdet 77/400
+  scale_x9p81                6b.4: prim 106/400 targ 0/0 tierdet 79/400
+  clip_p95                   v1.3_old: prim 83/400 targ 0/0 tierdet 57/400
+  clip_p95                   6b.3: prim 112/400 targ 0/0 tierdet 68/400
+  clip_p95                   6b.4: prim 112/400 targ 0/0 tierdet 68/400
+  clip_p90                   v1.3_old: prim 166/400 targ 0/0 tierdet 90/400
+  clip_p90                   6b.3: prim 285/400 targ 0/0 tierdet 101/400
+  clip_p90                   6b.4: prim 284/400 targ 0/0 tierdet 103/400
+  clip_p80                   v1.3_old: prim 275/400 targ 0/0 tierdet 123/400
+  clip_p80                   6b.3: prim 379/400 targ 0/0 tierdet 116/400
+  clip_p80                   6b.4: prim 379/400 targ 0/0 tierdet 118/400
+  jitter_sigma1ms            v1.3_old: prim 0/400 targ 0/0 tierdet 0/400
+  jitter_sigma1ms            6b.3: prim 0/400 targ 0/0 tierdet 0/400
+  jitter_sigma1ms            6b.4: prim 0/400 targ 0/0 tierdet 0/400
+  jitter_sigma3ms            v1.3_old: prim 0/400 targ 0/0 tierdet 0/400
+  jitter_sigma3ms            6b.3: prim 0/400 targ 0/0 tierdet 21/400
+  jitter_sigma3ms            6b.4: prim 0/400 targ 0/0 tierdet 21/400
+  jitter_sigma6ms            v1.3_old: prim 0/400 targ 0/0 tierdet 0/400
+  jitter_sigma6ms            6b.3: prim 4/400 targ 0/0 tierdet 21/400
+  jitter_sigma6ms            6b.4: prim 4/400 targ 0/0 tierdet 21/400
+  splice_other_subject       v1.3_old: prim 79/400 targ 0/400 tierdet 32/400
+  splice_other_subject       6b.3: prim 162/400 targ 43/60 tierdet 68/400
+  splice_other_subject       6b.4: prim 162/400 targ 43/60 tierdet 70/400
+  axis_swap_joint_xz         v1.3_old: prim 0/400 targ 0/0 tierdet 0/400
+  axis_swap_joint_xz         6b.3: prim 0/400 targ 0/0 tierdet 0/400
+  axis_swap_joint_xz         6b.4: prim 0/400 targ 0/0 tierdet 0/400
+  axis_swap_accel_only_xz    v1.3_old: prim 0/400 targ 0/0 tierdet 0/400
+  axis_swap_accel_only_xz    6b.3: prim 0/400 targ 0/0 tierdet 0/400
+  axis_swap_accel_only_xz    6b.4: prim 0/400 targ 0/0 tierdet 0/400
+  accel_divide_9p81          v1.3_old: prim 53/400 targ 0/0 tierdet 49/400
+  accel_divide_9p81          6b.3: prim 53/400 targ 0/0 tierdet 44/400
+  accel_divide_9p81          6b.4: prim 53/400 targ 0/0 tierdet 46/400
+  gyro_deg_s_as_rad_s        v1.3_old: prim 24/400 targ 0/0 tierdet 34/400
+  gyro_deg_s_as_rad_s        6b.3: prim 24/400 targ 0/0 tierdet 36/400
+  gyro_deg_s_as_rad_s        6b.4: prim 24/400 targ 0/0 tierdet 37/400
+wrote experiments/detector_validity_6b5/cmhad_oldnew_6b5.json

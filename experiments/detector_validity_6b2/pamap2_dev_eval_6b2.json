@@ -1,0 +1,205 @@
+{
+ "engine": "s2s_physics_v1_4_1 (6b.2)",
+ "data": "PAMAP2 hand IMU acc16g+gyro, 100Hz nominal, permitted development source",
+ "window": 256,
+ "stride": 256,
+ "subjects": [
+  "subject101",
+  "subject102",
+  "subject103",
+  "subject104",
+  "subject105",
+  "subject106",
+  "subject107",
+  "subject108",
+  "subject109"
+ ],
+ "valid_audit": {
+  "pure": {
+   "n": 240,
+   "tiers": {
+    "SILVER": 73,
+    "GOLD": 28,
+    "BRONZE": 50,
+    "REJECTED": 89
+   },
+   "windows_with_any_law_fail": 184,
+   "law_fail_counts": {
+    "innovation_kurtosis": 128,
+    "spectral_flatness": 101,
+    "temporal_autocorrelation": 147,
+    "resonance_frequency": 73,
+    "imu_internal_consistency": 68,
+    "cross_axis_cohesion": 21,
+    "intra_window_splice": 2,
+    "step_discontinuity": 1
+   },
+   "law_not_assessed_counts": {
+    "inter_window_continuity": 240,
+    "newton_second_law": 240,
+    "powerline_interference": 240,
+    "step_discontinuity": 29,
+    "ballistocardiography": 240,
+    "joule_heating": 240,
+    "intra_window_splice": 134
+   }
+  },
+  "transition": {
+   "n": 120,
+   "tiers": {
+    "SILVER": 78,
+    "GOLD": 19,
+    "REJECTED": 16,
+    "BRONZE": 7
+   },
+   "windows_with_any_law_fail": 61,
+   "law_fail_counts": {
+    "cross_axis_cohesion": 13,
+    "spectral_flatness": 15,
+    "temporal_autocorrelation": 17,
+    "resonance_frequency": 8,
+    "imu_internal_consistency": 19,
+    "innovation_kurtosis": 40,
+    "pointwise_jerk": 3,
+    "intra_window_splice": 1
+   },
+   "law_not_assessed_counts": {
+    "inter_window_continuity": 120,
+    "newton_second_law": 120,
+    "powerline_interference": 120,
+    "intra_window_splice": 73,
+    "step_discontinuity": 39,
+    "ballistocardiography": 120,
+    "joule_heating": 120
+   }
+  },
+  "high_impact": {
+   "n": 120,
+   "tiers": {
+    "GOLD": 6,
+    "SILVER": 64,
+    "REJECTED": 50
+   },
+   "windows_with_any_law_fail": 71,
+   "law_fail_counts": {
+    "cross_axis_cohesion": 50,
+    "spectral_flatness": 50,
+    "temporal_autocorrelation": 50,
+    "pointwise_jerk": 32,
+    "step_discontinuity": 1,
+    "intra_window_splice": 2
+   },
+   "law_not_assessed_counts": {
+    "inter_window_continuity": 120,
+    "newton_second_law": 120,
+    "powerline_interference": 120,
+    "intra_window_splice": 64,
+    "ballistocardiography": 120,
+    "joule_heating": 120,
+    "step_discontinuity": 112
+   }
+  }
+ },
+ "fault_injection": [
+  {
+   "n": 80,
+   "law_fail": 16,
+   "tier_deteriorated": 18,
+   "orig_tiers": {
+    "BRONZE": 13,
+    "REJECTED": 35,
+    "GOLD": 12,
+    "SILVER": 20
+   },
+   "fail_tiers": {
+    "SILVER": 52,
+    "GOLD": 14,
+    "REJECTED": 14
+   },
+   "name": "step_p2_z"
+  },
+  {
+   "n": 80,
+   "law_fail": 55,
+   "tier_deteriorated": 57,
+   "orig_tiers": {
+    "BRONZE": 13,
+    "REJECTED": 35,
+    "GOLD": 12,
+    "SILVER": 20
+   },
+   "fail_tiers": {
+    "SILVER": 61,
+    "REJECTED": 14,
+    "GOLD": 5
+   },
+   "name": "step_p5_z"
+  },
+  {
+   "n": 80,
+   "law_fail": 55,
+   "tier_deteriorated": 55,
+   "orig_tiers": {
+    "BRONZE": 13,
+    "REJECTED": 35,
+    "GOLD": 12,
+    "SILVER": 20
+   },
+   "fail_tiers": {
+    "SILVER": 57,
+    "REJECTED": 14,
+    "GOLD": 9
+   },
+   "name": "step_vec5"
+  },
+  {
+   "n": 80,
+   "law_fail": 77,
+   "tier_deteriorated": 77,
+   "orig_tiers": {
+    "BRONZE": 13,
+    "REJECTED": 35,
+    "GOLD": 12,
+    "SILVER": 20
+   },
+   "fail_tiers": {
+    "REJECTED": 59,
+    "BRONZE": 10,
+    "SILVER": 11
+   },
+   "name": "spike_20"
+  },
+  {
+   "n": 80,
+   "law_fail": 71,
+   "tier_deteriorated": 73,
+   "orig_tiers": {
+    "BRONZE": 13,
+    "REJECTED": 35,
+    "GOLD": 12,
+    "SILVER": 20
+   },
+   "fail_tiers": {
+    "SILVER": 53,
+    "REJECTED": 24,
+    "GOLD": 3
+   },
+   "name": "splice_midpoint"
+  }
+ ],
+ "activity_ids": {
+  "0": "transient",
+  "1": "lying",
+  "2": "sitting",
+  "3": "standing",
+  "4": "walking",
+  "5": "running",
+  "6": "cycling",
+  "7": "nordic_walking",
+  "8": "ascending_stairs",
+  "9": "descending_stairs",
+  "10": "vacuum_cleaning",
+  "11": "rope_jumping",
+  "12": "brushing_teeth"
+ }
+}

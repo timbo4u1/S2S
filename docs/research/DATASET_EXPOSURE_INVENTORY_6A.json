@@ -1,0 +1,86 @@
+{
+  "inventory_version": "6a.1",
+  "generated_for": "Milestone 6A detector-validity baseline",
+  "repo_head": "07bf577fade79a94757ec174fa145ac6bb444f3c",
+  "note": "Exposure = any use that could inform detector thresholds, rules, algorithm selection, or validity claims. 'Blind' requires none of the detector-exposure fields true.",
+  "datasets": [
+    {
+      "dataset": "PAMAP2",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": true,
+      "physics_engine_executed": true,
+      "detector_outputs_examined": true,
+      "thresholds_or_rules_tuned": true,
+      "fault_injection_performed": false,
+      "results_used_for_implementation_decisions": true,
+      "can_serve_as_blind_detector_validation": false,
+      "exposure_detail": "LOSO classifier evaluation, fusion experiments, Law 16 calibration (6,547 windows, 3 subjects), chain-filtering analysis. Deeply exposed; development dataset."
+    },
+    {
+      "dataset": "NinaPro DB5",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": true,
+      "physics_engine_executed": true,
+      "detector_outputs_examined": true,
+      "thresholds_or_rules_tuned": true,
+      "fault_injection_performed": false,
+      "results_used_for_implementation_decisions": true,
+      "can_serve_as_blind_detector_validation": false,
+      "exposure_detail": "EMG/IMU certifier validated (Law 1 EMG 78%), demo pipeline, latency benchmarks. Exposed."
+    },
+    {
+      "dataset": "C-MHAD",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": true,
+      "physics_engine_executed": true,
+      "detector_outputs_examined": true,
+      "thresholds_or_rules_tuned": true,
+      "fault_injection_performed": true,
+      "results_used_for_implementation_decisions": true,
+      "can_serve_as_blind_detector_validation": false,
+      "exposure_detail": "Part A/B paired fault-injection protocol (5,299 pairs/condition, 12 subjects, waist segment), sensor_freeze and splice laws tuned against it, OU step-adversarial analysis. PREVIOUSLY EXPOSED — may only be used for old-vs-new detector comparison under the identical locked protocol, never as pristine holdout."
+    },
+    {
+      "dataset": "MM-Fit",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": true,
+      "physics_engine_executed": false,
+      "detector_outputs_examined": false,
+      "thresholds_or_rules_tuned": false,
+      "fault_injection_performed": false,
+      "results_used_for_implementation_decisions": false,
+      "can_serve_as_blind_detector_validation": true,
+      "exposure_detail": "3F.2B work examined synchronization and metadata only (adapter exists); PhysicsEngine scoring and physics-tier assignment were never run; no detector outputs examined; no thresholds tuned; no fault injection; no algorithm selection. CANDIDATE blind holdout — subject w19 bounded subset in scope for v1. PREREQUISITE: document axis-unit verification inside the preregistration before certification; if units cannot be verified, declare blind evaluation unavailable."
+    },
+    {
+      "dataset": "RoboTurk / Open-X",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": true,
+      "physics_engine_executed": true,
+      "detector_outputs_examined": true,
+      "thresholds_or_rules_tuned": false,
+      "fault_injection_performed": false,
+      "results_used_for_implementation_decisions": true,
+      "can_serve_as_blind_detector_validation": false,
+      "exposure_detail": "97.7% pass rate reported (v1.7.9, 216 episodes/1,143 windows); pass-rate result used in README positioning. Exposed as evaluation data, though not for threshold tuning."
+    },
+    {
+      "dataset": "OU synthetic (generator)",
+      "raw_data_inspected": true,
+      "s2s_adapter_implemented": false,
+      "physics_engine_executed": true,
+      "detector_outputs_examined": true,
+      "thresholds_or_rules_tuned": true,
+      "fault_injection_performed": true,
+      "results_used_for_implementation_decisions": true,
+      "can_serve_as_blind_detector_validation": false,
+      "exposure_detail": "Law 16 calibration and step-adversarial experiments; synthetic testbed, not a blind-validation candidate."
+    }
+  ],
+  "blind_holdout_decision": {
+    "selected": "MM-Fit (subject w19 bounded subset)",
+    "status": "candidate — conditional on axis-unit verification documented in DETECTOR_VALIDITY_PREREGISTRATION_V1.md",
+    "fallback": "If MM-Fit units cannot be verified, NO blind detector-validation dataset is currently available; report explicitly rather than manufacture one.",
+    "evaluation_gate": "Blind evaluation runs ONCE, after corrected-detector implementation, under the identical locked protocol. It must not have been used for threshold tuning, rule selection, performance evaluation, or algorithm selection."
+  }
+}

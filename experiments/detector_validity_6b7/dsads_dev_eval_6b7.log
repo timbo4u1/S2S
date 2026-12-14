@@ -1,0 +1,312 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+loaded 152 sessions
+p1/a01: 71 windows
+p1/a02: 71 windows
+p1/a03: 71 windows
+p1/a04: 71 windows
+p1/a05: 71 windows
+p1/a06: 71 windows
+p1/a07: 71 windows
+p1/a08: 71 windows
+p1/a09: 71 windows
+p1/a10: 71 windows
+p1/a11: 71 windows
+p1/a12: 71 windows
+p1/a13: 71 windows
+p1/a14: 71 windows
+p1/a15: 71 windows
+p1/a16: 71 windows
+p1/a17: 71 windows
+p1/a18: 71 windows
+p1/a19: 71 windows
+p2/a01: 71 windows
+p2/a02: 71 windows
+p2/a03: 71 windows
+p2/a04: 71 windows
+p2/a05: 71 windows
+p2/a06: 71 windows
+p2/a07: 71 windows
+p2/a08: 71 windows
+p2/a09: 71 windows
+p2/a10: 71 windows
+p2/a11: 71 windows
+p2/a12: 71 windows
+p2/a13: 71 windows
+p2/a14: 71 windows
+p2/a15: 71 windows
+p2/a16: 71 windows
+p2/a17: 71 windows
+p2/a18: 71 windows
+p2/a19: 71 windows
+p3/a01: 71 windows
+p3/a02: 71 windows
+p3/a03: 71 windows
+p3/a04: 71 windows
+p3/a05: 71 windows
+p3/a06: 71 windows
+p3/a07: 71 windows
+p3/a08: 71 windows
+p3/a09: 71 windows
+p3/a10: 71 windows
+p3/a11: 71 windows
+p3/a12: 71 windows
+p3/a13: 71 windows
+p3/a14: 71 windows
+p3/a15: 71 windows
+p3/a16: 71 windows
+p3/a17: 71 windows
+p3/a18: 71 windows
+p3/a19: 71 windows
+p4/a01: 71 windows
+p4/a02: 71 windows
+p4/a03: 71 windows
+p4/a04: 71 windows
+p4/a05: 71 windows
+p4/a06: 71 windows
+p4/a07: 71 windows
+p4/a08: 71 windows
+p4/a09: 71 windows
+p4/a10: 71 windows
+p4/a11: 71 windows
+p4/a12: 71 windows
+p4/a13: 71 windows
+p4/a14: 71 windows
+p4/a15: 71 windows
+p4/a16: 71 windows
+p4/a17: 71 windows
+p4/a18: 71 windows
+p4/a19: 71 windows
+p5/a01: 71 windows
+p5/a02: 71 windows
+p5/a03: 71 windows
+p5/a04: 71 windows
+p5/a05: 71 windows
+p5/a06: 71 windows
+p5/a07: 71 windows
+p5/a08: 71 windows
+p5/a09: 71 windows
+p5/a10: 71 windows
+p5/a11: 71 windows
+p5/a12: 71 windows
+p5/a13: 71 windows
+p5/a14: 71 windows
+p5/a15: 71 windows
+p5/a16: 71 windows
+p5/a17: 71 windows
+p5/a18: 71 windows
+p5/a19: 71 windows
+p6/a01: 71 windows
+p6/a02: 71 windows
+p6/a03: 71 windows
+p6/a04: 71 windows
+p6/a05: 71 windows
+p6/a06: 71 windows
+p6/a07: 71 windows
+p6/a08: 71 windows
+p6/a09: 71 windows
+p6/a10: 71 windows
+p6/a11: 71 windows
+p6/a12: 71 windows
+p6/a13: 71 windows
+p6/a14: 71 windows
+p6/a15: 71 windows
+p6/a16: 71 windows
+p6/a17: 71 windows
+p6/a18: 71 windows
+p6/a19: 71 windows
+p7/a01: 71 windows
+p7/a02: 71 windows
+p7/a03: 71 windows
+p7/a04: 71 windows
+p7/a05: 71 windows
+p7/a06: 71 windows
+p7/a07: 71 windows
+p7/a08: 71 windows
+p7/a09: 71 windows
+p7/a10: 71 windows
+p7/a11: 71 windows
+p7/a12: 71 windows
+p7/a13: 71 windows
+p7/a14: 71 windows
+p7/a15: 71 windows
+p7/a16: 71 windows
+p7/a17: 71 windows
+p7/a18: 71 windows
+p7/a19: 71 windows
+p8/a01: 71 windows
+p8/a02: 71 windows
+p8/a03: 71 windows
+p8/a04: 71 windows
+p8/a05: 71 windows
+p8/a06: 71 windows
+p8/a07: 71 windows
+p8/a08: 71 windows
+p8/a09: 71 windows
+p8/a10: 71 windows
+p8/a11: 71 windows
+p8/a12: 71 windows
+p8/a13: 71 windows
+p8/a14: 71 windows
+p8/a15: 71 windows
+p8/a16: 71 windows
+p8/a17: 71 windows
+p8/a18: 71 windows
+p8/a19: 71 windows
+donor pool: 528
+faults p1/a01 done (11 windows)
+faults p1/a02 done (5 windows)
+faults p1/a03 done (4 windows)
+faults p1/a04 done (0 windows)
+faults p1/a05 done (8 windows)
+faults p1/a06 done (11 windows)
+faults p1/a07 done (12 windows)
+faults p1/a08 done (12 windows)
+faults p1/a09 done (12 windows)
+faults p1/a10 done (12 windows)
+faults p1/a11 done (12 windows)
+faults p1/a12 done (12 windows)
+faults p1/a13 done (12 windows)
+faults p1/a14 done (12 windows)
+faults p1/a15 done (12 windows)
+faults p1/a16 done (12 windows)
+faults p1/a17 done (12 windows)
+faults p1/a18 done (12 windows)
+faults p1/a19 done (12 windows)
+faults p2/a01 done (6 windows)
+faults p2/a02 done (0 windows)
+faults p2/a03 done (3 windows)
+faults p2/a04 done (2 windows)
+faults p2/a05 done (12 windows)
+faults p2/a06 done (12 windows)
+faults p2/a07 done (12 windows)
+faults p2/a08 done (12 windows)
+faults p2/a09 done (12 windows)
+faults p2/a10 done (12 windows)
+faults p2/a11 done (2 windows)
+faults p2/a12 done (12 windows)
+faults p2/a13 done (12 windows)
+faults p2/a14 done (12 windows)
+faults p2/a15 done (3 windows)
+faults p2/a16 done (12 windows)
+faults p2/a17 done (12 windows)
+faults p2/a18 done (12 windows)
+faults p2/a19 done (12 windows)
+faults p3/a01 done (5 windows)
+faults p3/a02 done (5 windows)
+faults p3/a03 done (3 windows)
+faults p3/a04 done (0 windows)
+faults p3/a05 done (12 windows)
+faults p3/a06 done (12 windows)
+faults p3/a07 done (12 windows)
+faults p3/a08 done (12 windows)
+faults p3/a09 done (12 windows)
+faults p3/a10 done (11 windows)
+faults p3/a11 done (12 windows)
+faults p3/a12 done (12 windows)
+faults p3/a13 done (12 windows)
+faults p3/a14 done (12 windows)
+faults p3/a15 done (12 windows)
+faults p3/a16 done (12 windows)
+faults p3/a17 done (12 windows)
+faults p3/a18 done (12 windows)
+faults p3/a19 done (12 windows)
+faults p4/a01 done (3 windows)
+faults p4/a02 done (0 windows)
+faults p4/a03 done (0 windows)
+faults p4/a04 done (0 windows)
+faults p4/a05 done (12 windows)
+faults p4/a06 done (12 windows)
+faults p4/a07 done (12 windows)
+faults p4/a08 done (12 windows)
+faults p4/a09 done (12 windows)
+faults p4/a10 done (8 windows)
+faults p4/a11 done (12 windows)
+faults p4/a12 done (12 windows)
+faults p4/a13 done (12 windows)
+faults p4/a14 done (5 windows)
+faults p4/a15 done (12 windows)
+faults p4/a16 done (12 windows)
+faults p4/a17 done (12 windows)
+faults p4/a18 done (12 windows)
+faults p4/a19 done (12 windows)
+faults p5/a01 done (4 windows)
+faults p5/a02 done (0 windows)
+faults p5/a03 done (1 windows)
+faults p5/a04 done (0 windows)
+faults p5/a05 done (12 windows)
+faults p5/a06 done (12 windows)
+faults p5/a07 done (12 windows)
+faults p5/a08 done (12 windows)
+faults p5/a09 done (12 windows)
+faults p5/a10 done (12 windows)
+faults p5/a11 done (3 windows)
+faults p5/a12 done (12 windows)
+faults p5/a13 done (12 windows)
+faults p5/a14 done (12 windows)
+faults p5/a15 done (12 windows)
+faults p5/a16 done (12 windows)
+faults p5/a17 done (12 windows)
+faults p5/a18 done (12 windows)
+faults p5/a19 done (12 windows)
+faults p6/a01 done (1 windows)
+faults p6/a02 done (7 windows)
+faults p6/a03 done (0 windows)
+faults p6/a04 done (0 windows)
+faults p6/a05 done (9 windows)
+faults p6/a06 done (8 windows)
+faults p6/a07 done (12 windows)
+faults p6/a08 done (12 windows)
+faults p6/a09 done (12 windows)
+faults p6/a10 done (12 windows)
+faults p6/a11 done (0 windows)
+faults p6/a12 done (12 windows)
+faults p6/a13 done (12 windows)
+faults p6/a14 done (12 windows)
+faults p6/a15 done (12 windows)
+faults p6/a16 done (12 windows)
+faults p6/a17 done (12 windows)
+faults p6/a18 done (12 windows)
+faults p6/a19 done (12 windows)
+faults p7/a01 done (4 windows)
+faults p7/a02 done (4 windows)
+faults p7/a03 done (0 windows)
+faults p7/a04 done (0 windows)
+faults p7/a05 done (12 windows)
+faults p7/a06 done (12 windows)
+faults p7/a07 done (12 windows)
+faults p7/a08 done (12 windows)
+faults p7/a09 done (12 windows)
+faults p7/a10 done (12 windows)
+faults p7/a11 done (12 windows)
+faults p7/a12 done (12 windows)
+faults p7/a13 done (12 windows)
+faults p7/a14 done (12 windows)
+faults p7/a15 done (12 windows)
+faults p7/a16 done (12 windows)
+faults p7/a17 done (12 windows)
+faults p7/a18 done (12 windows)
+faults p7/a19 done (12 windows)
+faults p8/a01 done (11 windows)
+faults p8/a02 done (12 windows)
+faults p8/a03 done (12 windows)
+faults p8/a04 done (0 windows)
+faults p8/a05 done (12 windows)
+faults p8/a06 done (12 windows)
+faults p8/a07 done (12 windows)
+faults p8/a08 done (12 windows)
+faults p8/a09 done (12 windows)
+faults p8/a10 done (5 windows)
+faults p8/a11 done (0 windows)
+faults p8/a12 done (12 windows)
+faults p8/a13 done (12 windows)
+faults p8/a14 done (12 windows)
+faults p8/a15 done (12 windows)
+faults p8/a16 done (12 windows)
+faults p8/a17 done (12 windows)
+faults p8/a18 done (12 windows)
+faults p8/a19 done (12 windows)
+subject-mean FRR v144: {'mean': 0.09127131208302447, 'ci95': [0.06931060044477391, 0.11564121571534469], 'n_subjects': 8}
+subject-mean FRR v143: {'mean': 0.10387323943661972, 'ci95': [0.08237583395107487, 0.12601927353595255], 'n_subjects': 8}
+law statuses: {'pointwise_jerk': {'PASS': 10690, 'FAIL': 85, 'NOT_ASSESSED': 17}, 'intra_window_splice': {'NOT_ASSESSED': 5546, 'PASS': 5243, 'FAIL': 3}}
+C11 identical: True (134s)

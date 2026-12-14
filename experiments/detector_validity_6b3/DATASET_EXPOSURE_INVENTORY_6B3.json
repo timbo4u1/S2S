@@ -1,0 +1,222 @@
+{
+ "inventory_version": "6b.3",
+ "generated_for": "Milestone 6B.3 detector freeze + independent holdout qualification",
+ "detector_under_test": {
+  "module": "s2s_standard_v1_3/s2s_physics_v1_4_1.py",
+  "sha256": "9f2465e840ddac794390d714a1d0d9c820b19221ef947bc6b0bf63fecf5eb6f1",
+  "detector_revision": "6b.2",
+  "adapter": "s2s_standard_v1_3/adapters/column_detect_v1_4_1.py",
+  "adapter_sha256": "f66491b6be26bb863dc4bdbe3278ce6f8b35a7ef338d3f0fb1babba64b23bab5"
+ },
+ "exposure_definition": "Any use that could inform detector features, thresholds, rules, scoring, or validity claims (per DATASET_EXPOSURE_INVENTORY_6A).",
+ "datasets": [
+  {
+   "dataset": "PAMAP2",
+   "class": "development-exposed",
+   "detail": "LOSO classifier eval, Law16 calibration, 6B.2 dev eval (pamap2_dev_eval). thresholds/features iterated here.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "NinaPro DB5",
+   "class": "development-exposed",
+   "detail": "EMG/IMU certifier, demo pipeline, latency benchmarks.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "C-MHAD",
+   "class": "development-exposed",
+   "detail": "6A/6B/6B.1/6B.2 fault-injection harness; splice/step/freeze laws tuned against it. Exposed comparison only.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "MM-Fit w19",
+   "class": "previously-evaluated",
+   "detail": "One-time blind evaluation executed in 6B.1 (3357 windows). Cannot be re-used or re-evaluated. Only w19 exists locally.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "OU synthetic generator",
+   "class": "development-exposed",
+   "detail": "Law16 calibration, step-adversarial experiments.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "RoboTurk/Open-X",
+   "class": "development-exposed",
+   "detail": "97.7% pass-rate reported v1.7.9; used in positioning.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "UCI HAR",
+   "class": "exposed-non-detector",
+   "detail": "v1.3 PhysicsEngine executed for s2s_dataset certification (72,582 records); physics tiers used in classifier curriculum experiments (experiment_uci_har_curriculum.py, results_uci_har_v179.json). NOT used for v1.4/6B detector-law or threshold development, and no detector-validity evaluation. Residual caveat: tier outputs examined for algorithm selection -> fails strict 'no detector-output examination' reading; excluded conservatively.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "WISDM Smartphone+Smartwatch",
+   "class": "conditionally-eligible",
+   "detail": "51 subjects x 18 activities x 3min, phone accel+gyro ~20-50Hz (per-device), Unix-ns timestamps, documented units (accel m/s^2, gyro rad/s per WISDM-dataset-description.pdf). Prior use: classifier benchmarks only, with a bespoke 4-rule 'simple_certify' scorer (wisdm_adapter.py) that is NOT the PhysicsEngine and shares no laws/thresholds; level3 Kalman filtering experiments. PhysicsEngine NEVER executed on WISDM; no detector law, threshold, scoring or validity work. Subject IDs 1600-1650 disjoint from all dev subjects. CAVEAT: simple_certify tier labels were examined for benchmark conditions -> documented residual exposure; does not touch the detector under test.",
+   "holdout_eligible": true,
+   "selected": true
+  },
+  {
+   "dataset": "Opportunity UCIDataset",
+   "class": "potentially-eligible-not-selected",
+   "detail": "4 subjects (S1-S4), .dat format, IMU+other modalities, ms timestamps, milli-unit encoding requiring domain conversion. No experiment ever loaded it (feasibility audit mentions only). Not selected: only 4 subjects and bespoke binary format; WISDM preferred for subject count and format clarity. Remains a possible secondary case study.",
+   "holdout_eligible": "limited"
+  },
+  {
+   "dataset": "WEAR (wear_dataset)",
+   "class": "ineligible",
+   "detail": "~18 subjects, accelerometer ONLY (no gyroscope), no timestamps, unclear units (values ~+-1 normalized), 10/12/60fps variants. Fails modality and unit-metadata requirements.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "HuGaDB",
+   "class": "ineligible",
+   "detail": "Archive present (hugadb-human-gait-database.zip) but corrupt/unreadable (no central directory). Cannot qualify.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "MM-Fit other subjects",
+   "class": "unavailable",
+   "detail": "Only w19 subset exists locally; no other MM-Fit subjects acquired.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "PTT-PPG / physionet pulse-transit-time",
+   "class": "ineligible",
+   "detail": "PPG/ATR waveforms, no IMU.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "DROID / ALOHA",
+   "class": "excluded-by-restriction",
+   "detail": "Robot datasets; milestone forbids ALOHA/DROID training; tfrecord format unsuitable for IMU-window laws.",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "EMG_Gestures / EMG_Amputee / NinaproDB1 / VibroTact",
+   "class": "ineligible",
+   "detail": "EMG or tactile modalities; no accelerometer+gyroscope streams (NinaproDB1 already dev-exposed anyway).",
+   "holdout_eligible": false
+  },
+  {
+   "dataset": "hangtime_data / droid_data extras",
+   "class": "empty-or-unsuitable",
+   "detail": "hangtime_data empty; droid tfrecords unsuitable.",
+   "holdout_eligible": false
+  }
+ ],
+ "selection": {
+  "dataset": "WISDM Smartphone and Smartwatch Activity and Biometrics Dataset (raw phone accel+gyro)",
+  "version": "raw/ distribution as downloaded (README.txt + WISDM-dataset-description.pdf present)",
+  "subjects": "all 51 (IDs 1600-1650)",
+  "modalities": "phone accelerometer + gyroscope",
+  "source_file_sha256": {
+   "raw/phone/accel/data_1600_accel_phone.txt": "40b7f60880b495ccb3c345b9ab11216dfa6bbb2bb887bcb45fb55020278fc22f",
+   "raw/phone/accel/data_1601_accel_phone.txt": "cafe0c35079ce96909ad6a42b8a65af7349cd416350fe4d0aa78354bb68b20ff",
+   "raw/phone/accel/data_1602_accel_phone.txt": "c815ae4099014aaf34a720cd5f56d604f3f84cf667fbdd31d18acd921f4049da",
+   "raw/phone/accel/data_1603_accel_phone.txt": "f14d2c19560fcf545fccad756602e0b4b1c13650fd04f32e491927674d0706d8",
+   "raw/phone/accel/data_1604_accel_phone.txt": "d048ca31d99304552a54cc9937dc63f3c6de5d3c3f0d80247e4d28bde9db9edb",
+   "raw/phone/accel/data_1605_accel_phone.txt": "63b44e13555a4dff0efc240bc6e84ba3b633e6ae85a29fb08926a11133ece1ae",
+   "raw/phone/accel/data_1606_accel_phone.txt": "8462d90df8a888a8146ff5f8545b7321303737e41ff7d1e8049b431ec5824e29",
+   "raw/phone/accel/data_1607_accel_phone.txt": "48a3266aca41524a57b83f64385b6dca19793efaeda9c0702e918c8f76842f68",
+   "raw/phone/accel/data_1608_accel_phone.txt": "f5c6ad46a4f89c9be303e2ad96a8ac07b5de2c53b4cf8f423583e508fd640219",
+   "raw/phone/accel/data_1609_accel_phone.txt": "856282d51cf4376d1e4842cd91eb715edeedd77622b459a359165d6c2b1af069",
+   "raw/phone/accel/data_1610_accel_phone.txt": "b23787c1c7b373f1e8b8ce5b7f08fd11d80699ac87bab5e7d1e37954637ab848",
+   "raw/phone/accel/data_1611_accel_phone.txt": "387238a6d6570158d9e9de6529bcb0a8c30e51c075d24e3f40310eedd6a2f60b",
+   "raw/phone/accel/data_1612_accel_phone.txt": "d598b04b01b5b09e73fc4b45fbdf5c9df548bb2a99ed240912f654940ee8f47b",
+   "raw/phone/accel/data_1613_accel_phone.txt": "75aad59b057c4cfe3d5ba19df3f0156f934273132e4fe57661da923a48b1e8a6",
+   "raw/phone/accel/data_1614_accel_phone.txt": "d000ad32a0fa318aa2690e2d6d89db590af9c87d7fb5e961f44401bba6e71208",
+   "raw/phone/accel/data_1615_accel_phone.txt": "93abaf48e0afdc6f22c30e46c09c35ccb8cb373a6e3f8c46c532136e0fed0200",
+   "raw/phone/accel/data_1616_accel_phone.txt": "07784fbbcdfd8dedad13372635b249d317bffb02e37a399704c0ee34e8eb590d",
+   "raw/phone/accel/data_1617_accel_phone.txt": "a4f63fca35ed0c2b30c51c05fed74cbd1b5c4d5b8f009dc83a108cf824bc458a",
+   "raw/phone/accel/data_1618_accel_phone.txt": "e72077011679c9f590b891852e7f5e8e561d2f8a6cf550405530d88ac9194073",
+   "raw/phone/accel/data_1619_accel_phone.txt": "a44654560966f4902affaa2aff9421cfb73241d7ff7f61292d45ea98c37ee9a7",
+   "raw/phone/accel/data_1620_accel_phone.txt": "802fd0ad492920fddabadb058f0bfff3e233087fc4ceca55e82c8b5e5a7add01",
+   "raw/phone/accel/data_1621_accel_phone.txt": "22d8a367510ab5fe9ff5512c69941f0925e697cd3ee4b732c487b5ac2d4fb79f",
+   "raw/phone/accel/data_1622_accel_phone.txt": "e009fedae69bfab32207d4d4003c69fe06ae3700b18e0311df227b6deb5da34c",
+   "raw/phone/accel/data_1623_accel_phone.txt": "f66b61e0cdabdcccb2063329bde95bdcfa75f4bd481f7b46cf737ffedd4372f6",
+   "raw/phone/accel/data_1624_accel_phone.txt": "4c87ef1924acc7f2cd544dad4e968dac4adcbd3d011996b9cfe06580b4447c8e",
+   "raw/phone/accel/data_1625_accel_phone.txt": "15af737c6452022082e4546455d467752c800ec6f6bbca5c22d44bbccd56b4f4",
+   "raw/phone/accel/data_1626_accel_phone.txt": "811cc73b3cac53b411a3f4d5e19aab7767ea16118602618257c81087b0d53a14",
+   "raw/phone/accel/data_1627_accel_phone.txt": "fa4d59df1d6adbccdf8d704e4a3658e6f59b74b0ffbfd3efcb364aafd3e3f55d",
+   "raw/phone/accel/data_1628_accel_phone.txt": "52c598016ff178a48593234063677308126da58210677b820334f369987ebed8",
+   "raw/phone/accel/data_1629_accel_phone.txt": "d8a61205951c5a5c9b22c984d6231358993a50840b47ded2cdaaf007ed66ee5c",
+   "raw/phone/accel/data_1630_accel_phone.txt": "0cf52b81e421827d55574ebce4f2af7be8770df19becf2cf879e3eb92362284e",
+   "raw/phone/accel/data_1631_accel_phone.txt": "2ba0da7bbffc3a893fc5c67f2ed874535d83104e6a6ae7630db8947563e421b1",
+   "raw/phone/accel/data_1632_accel_phone.txt": "d72515b6aeac6b5195fff3446600c91b95aec3a0eb2962973cdac2a2bb8e3d82",
+   "raw/phone/accel/data_1633_accel_phone.txt": "cba8f8398847a18d06b33044ab3acdfdc312e8a958990ba7e50efcee1c5f6847",
+   "raw/phone/accel/data_1634_accel_phone.txt": "b9adafcaada6400c71db756f669456c6f65ce7fa6f9b9c0401ae926e480d4eef",
+   "raw/phone/accel/data_1635_accel_phone.txt": "ba8bf184f1122ddfdf6d177d440e797d2cdba46b3ce4e7d9967d2721e9f1edc8",
+   "raw/phone/accel/data_1636_accel_phone.txt": "afc5bcfd7691308b2b62672f8c1ce0ee31dc0edf8d7b156a8f3bbd9fe267f963",
+   "raw/phone/accel/data_1637_accel_phone.txt": "11d94f39ef27104ab6f24702b1e9e5785c9a318820629e1746d3caab3ea4afa0",
+   "raw/phone/accel/data_1638_accel_phone.txt": "b700efc3d9712d13cad75931fba00d7323ff78334fc68c6b62cceb638928cb18",
+   "raw/phone/accel/data_1639_accel_phone.txt": "e3e77402818999a21ad142fb0f746316441abb0346f64869e4084a058c2ee4d0",
+   "raw/phone/accel/data_1640_accel_phone.txt": "82c167f28cbb9aa4e12e3d6d481f2475daf7015e6bb2ecec51bc21f31d9a4ea8",
+   "raw/phone/accel/data_1641_accel_phone.txt": "9d6687265bde2b24d546d4862b757b9ae915c85bba8d23c389400cd668e79af1",
+   "raw/phone/accel/data_1642_accel_phone.txt": "4ea9e6f699e7f749b94eaea09af98ed808e91ea58e543c602e5f39588cbfeb37",
+   "raw/phone/accel/data_1643_accel_phone.txt": "e380dbf20710880703ed276b8a9bd1a3ed720e0583c10695dad4cb6582d30cda",
+   "raw/phone/accel/data_1644_accel_phone.txt": "ea1c28ef83a22179bcc21ce744272a47e2c821c337d7d080e9a7d59021dd589a",
+   "raw/phone/accel/data_1645_accel_phone.txt": "b910277c4dbd0e005a58676c67f3aa36b30a5d51c95c08021877baa79ae2f6df",
+   "raw/phone/accel/data_1646_accel_phone.txt": "93da831ac391102f2a8970a9d7afc1e9829063297789dfb80c4c658557083aa3",
+   "raw/phone/accel/data_1647_accel_phone.txt": "fea6f4127a7bf7512539d1f21361ddf4d4dc681a11d6a40f887b495261285f64",
+   "raw/phone/accel/data_1648_accel_phone.txt": "1ffec020909f6eef07d69dc66dcee3a2baeeb84b269d9a48c3ad906b7dc62b87",
+   "raw/phone/accel/data_1649_accel_phone.txt": "0f63800b1b1415f3a943e6dcac15a0a621e56f7fead1943931b3b0ed72d15925",
+   "raw/phone/accel/data_1650_accel_phone.txt": "451006967fcf89d52cddc1b84d8905b68cb7d68a1b46ba56693373bc1ec5ed93",
+   "raw/phone/gyro/data_1600_gyro_phone.txt": "799ac60847ad67382f644dac1cab0a55cd6074e448654a80a7e3b7a71e17f081",
+   "raw/phone/gyro/data_1601_gyro_phone.txt": "11a67d05d44c133695ef4a039c4a005f18673f7062291ceb9c4310ce016f277d",
+   "raw/phone/gyro/data_1602_gyro_phone.txt": "373632c75e139337e0ca291444c9d13c53affb82848b4cc5426844b689317600",
+   "raw/phone/gyro/data_1603_gyro_phone.txt": "f2e9f077924bd020763fc5c5c73a65d11465177dd3c336694e3e7a2131a2e989",
+   "raw/phone/gyro/data_1604_gyro_phone.txt": "9aed1ed48a66aba3a90bb38b03247c851990170163bcd0441d8cb08f16a2d3fb",
+   "raw/phone/gyro/data_1605_gyro_phone.txt": "59609b4b96d5488b51896e76a3cd1c2fc063be79cb1bbc1574c42124f22b469c",
+   "raw/phone/gyro/data_1606_gyro_phone.txt": "52f750d8906ee60f3b0a59bc604b9a4d57be38b2e27aba7da8bb8f0306449567",
+   "raw/phone/gyro/data_1607_gyro_phone.txt": "6198fc2e2c5265770fb3aba129a7b06439abcc702b5718d2dbe86f101ec3d269",
+   "raw/phone/gyro/data_1608_gyro_phone.txt": "50a12e3714bdc469146e9fe4f216abf7aa244a676eef284bd540c887b18b5c38",
+   "raw/phone/gyro/data_1609_gyro_phone.txt": "e29bef2cb7f92c46402a39f7c1397a3de72f20fa7c3c379b627b32cf44d9af99",
+   "raw/phone/gyro/data_1610_gyro_phone.txt": "aa946e23c34dc3395a1e91fb7b2aa388ff89ef62ec60a419dd02da0b8ab7c426",
+   "raw/phone/gyro/data_1611_gyro_phone.txt": "7e023b2a210bb20772ae07919940173c64dfe2fe872d9f64c8b765bafba75fd0",
+   "raw/phone/gyro/data_1612_gyro_phone.txt": "727084b0064cda2d41b4ae895ddcaece996bb00b208bf925a48d55c24301c503",
+   "raw/phone/gyro/data_1613_gyro_phone.txt": "032651e919e15393256e4e3dadff406d756f1f64786c1fcc6a86f6771a9f6031",
+   "raw/phone/gyro/data_1614_gyro_phone.txt": "de3575ffabd38b5839216e1836ad2b8b4b250aece5c70ba4dd47ca2610ff5ef2",
+   "raw/phone/gyro/data_1615_gyro_phone.txt": "c1d60b8885cc6b7a14a0e1a6a14073c95005a401ed06292050f86a83e6531ad4",
+   "raw/phone/gyro/data_1616_gyro_phone.txt": "ebb492c98229e5180d60d30f21e22082a845d8a823d25d00f2634c003d60f94a",
+   "raw/phone/gyro/data_1617_gyro_phone.txt": "34492c8cdacf110a5cbe23f8f41715d03f0d7016d5e174435896d049dac18bad",
+   "raw/phone/gyro/data_1618_gyro_phone.txt": "9f0ccbecb4b947c55027bf2e28d8f277860b5c3a40731b31719b207eca3ceaa6",
+   "raw/phone/gyro/data_1619_gyro_phone.txt": "7de79b3ef62ae1636762e906615d1bc97377427dee884cf4b6877ca7415b35ae",
+   "raw/phone/gyro/data_1620_gyro_phone.txt": "59b6f42d1b9a070900826063dbbde598e9e1ad8fe9f04958b4c21488a140e0ce",
+   "raw/phone/gyro/data_1621_gyro_phone.txt": "3c81d17d629edad2a335782c1382e997a1039872d8031e189dcd5b07527e8572",
+   "raw/phone/gyro/data_1622_gyro_phone.txt": "36a73c4122583f42269118a3d4832ba02c6188b45b27862c955656ef85f1b677",
+   "raw/phone/gyro/data_1623_gyro_phone.txt": "98088b6d881e9cfca192e38a9f25ebefa852a9818a36e1db424ccc176ef6ac1e",
+   "raw/phone/gyro/data_1624_gyro_phone.txt": "60b8938824a674eb9fb517450dacfac119881767ea688aa73fe53b9863bcbd07",
+   "raw/phone/gyro/data_1625_gyro_phone.txt": "f7e0199a9e519760ae377a9690b796ffde03da0b9ebbbc4155390500dc9f069d",
+   "raw/phone/gyro/data_1626_gyro_phone.txt": "8a305be708e55d22028397af4e09e2b5ec01660098481a0f79232f1c77ca49b1",
+   "raw/phone/gyro/data_1627_gyro_phone.txt": "aa5b98fdf0c55d956c43fbfaaa689cc5a615700fec0b070833148efa9b5cf8aa",
+   "raw/phone/gyro/data_1628_gyro_phone.txt": "32fc3d2115fdd047ef451ac2c73c6779fe48b688b8bb3c4042a0476401531197",
+   "raw/phone/gyro/data_1629_gyro_phone.txt": "212cabd21d89bf652b7f1f5c52ff8acfca0a67343ee442a836da80bfed760f91",
+   "raw/phone/gyro/data_1630_gyro_phone.txt": "3d842c64a5c40c9f29be59069558784b136ae19257f6cd5c8471a3871b037105",
+   "raw/phone/gyro/data_1631_gyro_phone.txt": "2077925f0c5b50afc469a7c0e28347e0a76c7353d11a8227ca028b7a9426a388",
+   "raw/phone/gyro/data_1632_gyro_phone.txt": "09dcb61b2667e9481a5a7dc8a08bce106bace5eb8db8ce27cad9d20e6a42f5c1",
+   "raw/phone/gyro/data_1633_gyro_phone.txt": "3d16d147e252331541d44af2aca85efe7ec205aa067c3c25089a86565c1e7d00",
+   "raw/phone/gyro/data_1634_gyro_phone.txt": "3a951e9a422b1adf3bc3b0af6ffa867806e2c5c28f94ce500716e5fb951d45a7",
+   "raw/phone/gyro/data_1635_gyro_phone.txt": "12ff9cd9ae1eb628ecd40936d744f410f22e5e8f278b58ed5d6e5e2c58643ffe",
+   "raw/phone/gyro/data_1636_gyro_phone.txt": "d10caa369c90e4d7a9f0d6621ac85af6826687eea04af53061048c2c139f85be",
+   "raw/phone/gyro/data_1637_gyro_phone.txt": "c17d6755381b3e3637475425e259b9e11284037f84257d0db511576798242e62",
+   "raw/phone/gyro/data_1638_gyro_phone.txt": "1a92c00a19c44cb833cbc2b482766cce2b7be1e79d875483ebc38a785385c678",
+   "raw/phone/gyro/data_1639_gyro_phone.txt": "d9684a36b6f6abcced874f7d39808ba52de2b9ed7cf2cf316816d849edb1b259",
+   "raw/phone/gyro/data_1640_gyro_phone.txt": "fd709dfdb6c95b40dca09527286c7f97b2a1b78b3de3b8274e7a5af5aad17e75",
+   "raw/phone/gyro/data_1641_gyro_phone.txt": "7256ea4ebe6d2e11a379826c94f3ae41d6d4985674f9a3a7d914a17df119d324",
+   "raw/phone/gyro/data_1642_gyro_phone.txt": "99136c18c837e83e345aa5fda68afbb913387d8bc44bfd1291b694c3ae5a4b3c",
+   "raw/phone/gyro/data_1643_gyro_phone.txt": "86e445834d0b64a072501bdfde03a6e64cb583fe0b4dc4063797f75f6d41ac33",
+   "raw/phone/gyro/data_1644_gyro_phone.txt": "4ff494a1484852feb86172b9b8429dc6befc057fa565e69c4c1e116c79886700",
+   "raw/phone/gyro/data_1645_gyro_phone.txt": "c6fa0875de909544bde145cdfc00bce68a3f13babb617cefa1f01aabd4fa624b",
+   "raw/phone/gyro/data_1646_gyro_phone.txt": "b8ed03105b31db969054311862d875f9b7a898aa40e1fb27521041d52a7d5451",
+   "raw/phone/gyro/data_1647_gyro_phone.txt": "41fc3d3949524d7fa87571b782d7197a9fbd5341f25d1dd9b5dfc5b5ced3f8aa",
+   "raw/phone/gyro/data_1648_gyro_phone.txt": "d89b21ab7f1803f0ceeb256b5521c4f09561f107c303b4db327aa5ea7b32f6ce",
+   "raw/phone/gyro/data_1649_gyro_phone.txt": "3eb940167898dcd4023048bd69c5b540f2f40a92c5799a2acd944534fa184293",
+   "raw/phone/gyro/data_1650_gyro_phone.txt": "bdcf494236bc17476cc43ac5e01c14d9f3f254e7053104f7a48dea1ab100e0e8"
+  },
+  "source_file_count": 102
+ }
+}

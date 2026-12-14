@@ -1,0 +1,24 @@
+{
+ "milestone": "6B.6",
+ "scope": "audit-only; no detector modifications",
+ "frozen_verification": "all SHA256_INVENTORY_6B5.json hashes re-verified OK",
+ "audit_artifacts": {
+  "dsads_window_audit_6b6.py": "c7133e31529fbb1b3a0ce7f00786449c0d5f5bb2b3948bccb99e6df403ce5d3e",
+  "dsads_window_audit_6b6.jsonl": "ae3ac711b1b0da0db98962c85a2c8799adad5c6a8b91c3cc0e50813db100cb77",
+  "dsads_window_audit_6b6_summary.json": "962dcedc2eb9a93d734ae7f96203b318ba9e752718578f33c108c86840ba7deb",
+  "dsads_window_audit_6b6.log": "d03ead8595b18ed7ff5ea16a5e282c2d97cfcf4aec0f08785101be0b9f38076d",
+  "splice_grid_audit_6b6.py": "325d5e35a04b501fe43b1e99778c143bf4fe34c67b9df117d7c76773616b49ff",
+  "splice_grid_coverage_6b6.json": "1ed6826c4d68b28189549f2865e0e93318a58ec341d286838a5a3cff98193492"
+ },
+ "docs_6b6": {
+  "DETECTOR_FAILURE_AUDIT_6B6.md": "fd37080dabbd7fabf99a7071c7203f41f26f995c0b547c12dbca3881ef675924",
+  "EXTERNAL_DATASET_QUALIFICATION_6B6.md": "97f23bffc4e6b323670b9f4cb4dfccc4aab58e00ed5d38dda29a263f8ba0442b",
+  "HOLDOUT_PROTOCOL_6B6.md": "81064cd127e775dcb2ddc29ce2c4e9f15cdb53eab9db3fe333ed335324496f7a"
+ },
+ "new_holdout": {
+  "dataset": "REALDISP UCI-305 ideal-placement",
+  "archive": "/Users/timbo/S2S_data/realdisp/realdisp_uci305.zip",
+  "archive_sha256": "PENDING_ACQUISITION",
+  "status": "acquiring; hashes recorded before any detector run"
+ }
+}

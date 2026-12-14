@@ -1,0 +1,291 @@
+{
+  "experiment": "C-MHAD Part A baseline diagnostic audit",
+  "run_timestamp_utc": "2026-11-01T07:43:37.822454+00:00",
+  "repository_head": "3f56054429a3fac49316ac8d63bfb9e5445d1af6",
+  "protocol_commit": "1577c0cb2d449a798c022314286cff233025b2f8",
+  "frozen_engine_commit": "25453b3c47780ea502a12d23abaeaff9400e9c64",
+  "segment": "waist",
+  "window_samples": 256,
+  "part_a_stride_samples": 256,
+  "windowing": "non-overlapping chronological windows; one PhysicsEngine instance per trial",
+  "subjects": 12,
+  "trials": 120,
+  "windows": 2760,
+  "timestamp_gap_events_in_recordings": 51,
+  "missing_sample_slots_inside_recordings": 51,
+  "gap_events_assigned_to_complete_windows": 51,
+  "gap_events_outside_complete_windows": 0,
+  "gap_windows": 51,
+  "non_gap_windows": 2709,
+  "trailing_observed_samples_not_windowed": 9243,
+  "per_law_status_counts": {
+    "ballistocardiography": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 2760
+    },
+    "cross_axis_cohesion": {
+      "PASS": 2690,
+      "FAIL": 70,
+      "NOT_ASSESSED": 0
+    },
+    "imu_internal_consistency": {
+      "PASS": 2644,
+      "FAIL": 116,
+      "NOT_ASSESSED": 0
+    },
+    "innovation_kurtosis": {
+      "PASS": 2739,
+      "FAIL": 21,
+      "NOT_ASSESSED": 0
+    },
+    "inter_window_continuity": {
+      "PASS": 2640,
+      "FAIL": 0,
+      "NOT_ASSESSED": 120
+    },
+    "intra_window_splice": {
+      "PASS": 2760,
+      "FAIL": 0,
+      "NOT_ASSESSED": 0
+    },
+    "jerk_bounds": {
+      "PASS": 2760,
+      "FAIL": 0,
+      "NOT_ASSESSED": 0
+    },
+    "joule_heating": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 2760
+    },
+    "newton_second_law": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 2760
+    },
+    "pointwise_jerk": {
+      "PASS": 2760,
+      "FAIL": 0,
+      "NOT_ASSESSED": 0
+    },
+    "powerline_interference": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 2760
+    },
+    "resonance_frequency": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_ASSESSED": 2760
+    },
+    "rigid_body_kinematics": {
+      "PASS": 2505,
+      "FAIL": 255,
+      "NOT_ASSESSED": 0
+    },
+    "sensor_freeze": {
+      "PASS": 2760,
+      "FAIL": 0,
+      "NOT_ASSESSED": 0
+    },
+    "spectral_flatness": {
+      "PASS": 2730,
+      "FAIL": 30,
+      "NOT_ASSESSED": 0
+    },
+    "temporal_autocorrelation": {
+      "PASS": 2744,
+      "FAIL": 16,
+      "NOT_ASSESSED": 0
+    }
+  },
+  "tier_distribution": {
+    "GOLD": 1421,
+    "SILVER": 1339
+  },
+  "assessment_status_distribution": {
+    "PARTIAL": 2760
+  },
+  "assessed_coverage_fraction_distribution": {
+    "min": 0.625,
+    "p05": 0.6875,
+    "p25": 0.6875,
+    "median": 0.6875,
+    "mean": 0.6847826086956522,
+    "p75": 0.6875,
+    "p95": 0.6875,
+    "max": 0.6875
+  },
+  "gap_vs_non_gap_any_failure_rates": {
+    "definition": "window flagged when one or more laws have status FAIL",
+    "gap_windows": {
+      "eligible_subjects": 9,
+      "pooled_numerator": 12,
+      "pooled_denominator": 51,
+      "pooled_window_rate": 0.23529411764705882,
+      "equal_weight_subject_mean_rate": 0.18253968253968253,
+      "subject_bootstrap_95pct_ci": [
+        0.07914462081128748,
+        0.28791887125220456
+      ],
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261101,
+      "per_subject_rates": [
+        {
+          "subject": "S04",
+          "flagged": 1,
+          "windows": 7,
+          "rate": 0.14285714285714285
+        },
+        {
+          "subject": "S05",
+          "flagged": 3,
+          "windows": 8,
+          "rate": 0.375
+        },
+        {
+          "subject": "S06",
+          "flagged": 4,
+          "windows": 9,
+          "rate": 0.4444444444444444
+        },
+        {
+          "subject": "S07",
+          "flagged": 0,
+          "windows": 5,
+          "rate": 0.0
+        },
+        {
+          "subject": "S08",
+          "flagged": 1,
+          "windows": 8,
+          "rate": 0.125
+        },
+        {
+          "subject": "S09",
+          "flagged": 2,
+          "windows": 9,
+          "rate": 0.2222222222222222
+        },
+        {
+          "subject": "S10",
+          "flagged": 1,
+          "windows": 3,
+          "rate": 0.3333333333333333
+        },
+        {
+          "subject": "S11",
+          "flagged": 0,
+          "windows": 1,
+          "rate": 0.0
+        },
+        {
+          "subject": "S12",
+          "flagged": 0,
+          "windows": 1,
+          "rate": 0.0
+        }
+      ]
+    },
+    "non_gap_windows": {
+      "eligible_subjects": 12,
+      "pooled_numerator": 466,
+      "pooled_denominator": 2709,
+      "pooled_window_rate": 0.17201919527500922,
+      "equal_weight_subject_mean_rate": 0.17243202937625982,
+      "subject_bootstrap_95pct_ci": [
+        0.1360536430342314,
+        0.21616729369843016
+      ],
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261101,
+      "per_subject_rates": [
+        {
+          "subject": "S01",
+          "flagged": 20,
+          "windows": 230,
+          "rate": 0.08695652173913043
+        },
+        {
+          "subject": "S02",
+          "flagged": 37,
+          "windows": 230,
+          "rate": 0.1608695652173913
+        },
+        {
+          "subject": "S03",
+          "flagged": 43,
+          "windows": 230,
+          "rate": 0.18695652173913044
+        },
+        {
+          "subject": "S04",
+          "flagged": 15,
+          "windows": 223,
+          "rate": 0.06726457399103139
+        },
+        {
+          "subject": "S05",
+          "flagged": 51,
+          "windows": 222,
+          "rate": 0.22972972972972974
+        },
+        {
+          "subject": "S06",
+          "flagged": 79,
+          "windows": 221,
+          "rate": 0.3574660633484163
+        },
+        {
+          "subject": "S07",
+          "flagged": 35,
+          "windows": 225,
+          "rate": 0.15555555555555556
+        },
+        {
+          "subject": "S08",
+          "flagged": 34,
+          "windows": 222,
+          "rate": 0.15315315315315314
+        },
+        {
+          "subject": "S09",
+          "flagged": 40,
+          "windows": 221,
+          "rate": 0.18099547511312217
+        },
+        {
+          "subject": "S10",
+          "flagged": 30,
+          "windows": 227,
+          "rate": 0.13215859030837004
+        },
+        {
+          "subject": "S11",
+          "flagged": 45,
+          "windows": 229,
+          "rate": 0.1965065502183406
+        },
+        {
+          "subject": "S12",
+          "flagged": 37,
+          "windows": 229,
+          "rate": 0.1615720524017467
+        }
+      ]
+    },
+    "interpretation": "Descriptive only. Gap windows are sparse and there are no independent ground-truth labels for clean/corrupt windows. These are not false-positive rates."
+  },
+  "engine_error_skip_counts": {},
+  "notes": [
+    "A window is flagged when at least one assessable law returns FAIL.",
+    "A window without a timestamp gap is not thereby certified clean.",
+    "Gap/non-gap rates are descriptive observed flag rates, not false-positive rates.",
+    "The quietest-gyro acceleration-magnitude statistic is a proxy, not verified rest or calibration ground truth.",
+    "No action annotations were aligned or used in this experiment.",
+    "No thresholds were tuned and no original data files were modified.",
+    "Tails shorter than 256 samples were not windowed; their counts are reported above.",
+    "No downstream classifier or action-recognition performance was evaluated."
+  ]
+}

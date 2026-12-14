@@ -1,0 +1,497 @@
+{
+  "battery": "6b.4 rate matrix",
+  "detector": "6b.3/v1.4.2",
+  "fs_hz": [
+    20.0,
+    25.0,
+    30.0,
+    50.0,
+    100.0,
+    200.0
+  ],
+  "results": {
+    "20Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "20Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "20Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "20Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "20Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "20Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "20Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "NOT_ASSESSED"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    },
+    "25Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "25Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "25Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "25Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "25Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "25Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "25Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "NOT_ASSESSED"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    },
+    "30Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "30Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "30Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "30Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "30Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "30Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "30Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "PASS"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    },
+    "50Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "50Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "50Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "50Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "50Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "50Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "50Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "NOT_ASSESSED"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    },
+    "100Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "100Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "100Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "cross_axis_cohesion",
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "100Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "100Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "100Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency",
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "100Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "NOT_ASSESSED"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    },
+    "200Hz/valid_smooth": {
+      "tier": "SILVER",
+      "failed": [
+        "innovation_kurtosis"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "200Hz/valid_impact": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {},
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "200Hz/spike20": {
+      "tier": "REJECTED",
+      "failed": [
+        "cross_axis_cohesion",
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "200Hz/spike50": {
+      "tier": "REJECTED",
+      "failed": [
+        "imu_internal_consistency",
+        "pointwise_jerk",
+        "spectral_flatness",
+        "temporal_autocorrelation"
+      ],
+      "target_law_status": {
+        "pointwise_jerk": "FAIL"
+      },
+      "pointwise_jerk_status": "FAIL",
+      "detected": true
+    },
+    "200Hz/step5": {
+      "tier": "SILVER",
+      "failed": [
+        "cross_axis_cohesion",
+        "imu_internal_consistency",
+        "step_discontinuity"
+      ],
+      "target_law_status": {
+        "step_discontinuity": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "200Hz/freeze16": {
+      "tier": "SILVER",
+      "failed": [
+        "sensor_freeze"
+      ],
+      "target_law_status": {
+        "sensor_freeze": "FAIL"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": true
+    },
+    "200Hz/splice": {
+      "tier": "SILVER",
+      "failed": [
+        "imu_internal_consistency"
+      ],
+      "target_law_status": {
+        "intra_window_splice": "NOT_ASSESSED"
+      },
+      "pointwise_jerk_status": "PASS",
+      "detected": false
+    }
+  }
+}

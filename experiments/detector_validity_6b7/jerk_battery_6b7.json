@@ -1,0 +1,729 @@
+{
+ "rows": [
+  {
+   "fs": 20.0,
+   "case": "quiet_spike",
+   "n": 120,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0083,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 20.0,
+   "case": "quiet_spike20",
+   "n": 120,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0083,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 20.0,
+   "case": "dense_only",
+   "n": 120,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0,
+    "runs_per_s": 0.0,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 20.0,
+   "case": "dense_spike",
+   "n": 120,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0083,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 20.0,
+   "case": "burst_spike",
+   "n": 120,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.025,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 25.0,
+   "case": "quiet_spike",
+   "n": 150,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0067,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 25.0,
+   "case": "quiet_spike20",
+   "n": 150,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0067,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 25.0,
+   "case": "dense_only",
+   "n": 150,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0,
+    "runs_per_s": 0.0,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 25.0,
+   "case": "dense_spike",
+   "n": 150,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0067,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 25.0,
+   "case": "burst_spike",
+   "n": 150,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 2,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.02,
+    "runs_per_s": 0.336,
+    "n_exc": 2,
+    "n_iso": 0,
+    "n_unassess": 1
+   }
+  },
+  {
+   "fs": 30.0,
+   "case": "quiet_spike",
+   "n": 180,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0056,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 30.0,
+   "case": "quiet_spike20",
+   "n": 180,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0056,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 30.0,
+   "case": "dense_only",
+   "n": 180,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0,
+    "runs_per_s": 0.0,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 30.0,
+   "case": "dense_spike",
+   "n": 180,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0056,
+    "runs_per_s": 0.168,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 30.0,
+   "case": "burst_spike",
+   "n": 180,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 2,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0111,
+    "runs_per_s": 0.335,
+    "n_exc": 2,
+    "n_iso": 0,
+    "n_unassess": 2
+   }
+  },
+  {
+   "fs": 50.0,
+   "case": "quiet_spike",
+   "n": 300,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0033,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 50.0,
+   "case": "quiet_spike20",
+   "n": 300,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0033,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 50.0,
+   "case": "dense_only",
+   "n": 300,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0,
+    "runs_per_s": 0.0,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 50.0,
+   "case": "dense_spike",
+   "n": 300,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0033,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 50.0,
+   "case": "burst_spike",
+   "n": 300,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0033,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 0,
+    "n_unassess": 1
+   }
+  },
+  {
+   "fs": 100.0,
+   "case": "quiet_spike",
+   "n": 600,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0017,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 100.0,
+   "case": "quiet_spike20",
+   "n": 600,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0017,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 100.0,
+   "case": "dense_only",
+   "n": 600,
+   "v3": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": true,
+    "conf": 80,
+    "result": "NO_IMPULSIVE_SPIKES",
+    "skip": "",
+    "spike_count": 0,
+    "coverage": 0.0,
+    "runs_per_s": 0.0,
+    "n_exc": 0,
+    "n_iso": 0,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 100.0,
+   "case": "dense_spike",
+   "n": 600,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0017,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  },
+  {
+   "fs": 100.0,
+   "case": "burst_spike",
+   "n": 600,
+   "v3": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": null,
+    "runs_per_s": null,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": null
+   },
+   "v4": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "spike_count": 1,
+    "coverage": 0.0017,
+    "runs_per_s": 0.167,
+    "n_exc": 1,
+    "n_iso": 1,
+    "n_unassess": 0
+   }
+  }
+ ]
+}
