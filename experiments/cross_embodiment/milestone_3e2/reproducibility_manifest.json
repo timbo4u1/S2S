@@ -1,0 +1,55 @@
+{
+  "milestone": "3E.2.1_aloha_adapter_input_and_camera_acquisition_integrity",
+  "created_for": "S2S Cross-Embodiment Milestone 3E.2.1",
+  "mode": "adapter_review_fixes_generic_engine_unchanged",
+  "dataset": {
+    "repository": "lerobot/aloha_mobile_cabinet",
+    "hf_url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+    "revision": "7a752b39f7e69de7e38aee485a6bab07528a061a",
+    "audit_manifest": "experiments/cross_embodiment/milestone_3e1/reproducibility_manifest.json",
+    "contract_version": "1.3.0"
+  },
+  "environment": {"python": "3.9.6", "pytest": "8.4.2", "numpy": "1.26.4", "pandas": "2.3.3", "pyarrow": "21.0.0", "platform": "darwin"},
+  "module_sha256": {
+    "aloha_adapter.py": "ca1e48adbad29b205e0a56916e8efd0cbe82fedb94532c177fbe465208fdf2b1",
+    "run_aloha_assessment.py": "6c6918e680d0163c2133b2d84076aac14124c128f96eebf64e1c02bfa0834772",
+    "__init__.py": "35fd455cfd840ebbf473bb8c3849da3262509e1eb3a9d995c5fce9b7065a369a",
+    "tests/test_robot_aloha_adapter.py": "14cb570ae45f2c119bdd119f7ca83700dbb1aa8fd40446801d47b4404cd5412f"
+  },
+  "review_fixes": {
+    "strict_input_validation": "normalize_aloha_evidence rejects non-dict records, missing available/n_steps keys, non-boolean available (incl. 'false', 1, None), non-integer/bool/negative n_steps, non-dict datasets, available records without datasets, and unavailable records with steps or payload; no silent bool()/int() coercion",
+    "camera_acquisition_semantics": "dataset-level video coverage recorded separately (6 declared remote files, 1 local file, UNMAPPED episode coverage, dataset_level PARTIAL); episode-level camera modalities are RAW_UNAVAILABLE because no verified episode-mapped local payload exists; camera availability never derived from parquet availability",
+    "camera_timestamp_finding": "each report now contains an explicit adapter-side CheckResult ROBOT_CAMERA_TIMESTAMP_INTEGRITY status=NOT_ASSESSED domain=ROBOT scope=EPISODE clock_domain=null not_assessed_reason=NO_EPISODE_MAPPED_CAMERA_TIMESTAMPS; no artificial timestamp arrays or clock domains; idempotent and JSON round-trip safe",
+    "pass_qualification": "summary states PASS covers only supported checks that ran; camera timestamps, camera-robot sync, units, and action/effort semantics remain NOT_ASSESSED/UNKNOWN; not certification",
+    "source_portability": "source.path and locators use dataset-relative 'data/chunk-000/file-000.parquet'; revision-pinned HF URI and sha256 retained in source and record provenance; no absolute /Users paths in evidence"
+  },
+  "input_sha256_verified_against_3e1_manifest": {
+    "data/chunk-000/file-000.parquet": "a3409d3282b2cf9a94d32b301756fbd15dca5862cc1c32973c7316dd8853c57a",
+    "meta/episodes/chunk-000/file-000.parquet": "e83d58c938c717c15be43f5ea51e1f5d4a2ae1dd6df7e8b6897829936327f852",
+    "meta/info.json": "871e09f17cd510dfc71c1d7324ae2d693d6f5e8733a6e80912aeac9a95a483f3"
+  },
+  "commands": [
+    "python3 experiments/cross_embodiment/milestone_3e2/run_aloha_assessment.py",
+    "python3 -m pytest tests/test_robot_aloha_adapter.py -q",
+    "python3 -m pytest -q"
+  ],
+  "outputs": {
+    "summary": "experiments/cross_embodiment/milestone_3e2/outputs/aloha_assessment_summary.json",
+    "reports_dir": "experiments/cross_embodiment/milestone_3e2/outputs/reports"
+  },
+  "test_results": {
+    "aloha_adapter_tests": "30 passed",
+    "focused_robot_suites": "134 passed, 1 warning",
+    "droid_parity_check": "PASS=76 WARNING=4 RAW_UNAVAILABLE=20 FAIL=0; warning_or_fail_findings=8; droid_adapter.py sha256 unchanged vs milestone_3d manifest",
+    "full_s2s_suite": "515 passed, 14 warnings in 138.66s",
+    "aloha_reproduction": "85 episodes; PASS=85 WARNING=0 RAW_UNAVAILABLE=0 FAIL=0; each report has 10 checks incl. explicit NOT_ASSESSED ROBOT_CAMERA_TIMESTAMP_INTEGRITY; camera modalities RAW_UNAVAILABLE episode-level; dataset coverage PARTIAL/UNMAPPED"
+  },
+  "integrity_notes": [
+    "input hashes verified against milestone_3e1 manifest before processing",
+    "source parquet files never modified; no additional downloads",
+    "generic contract v1.3.0, generic_checks.py, assessment.py, quality_schema.py, droid_adapter.py, human engine all unchanged",
+    "camera modalities not quality-assessed; no camera-to-robot sync mapping claimed",
+    "no DROID sequence policy or plateau corroboration assumptions reused",
+    "no staging or commits"
+  ]
+}

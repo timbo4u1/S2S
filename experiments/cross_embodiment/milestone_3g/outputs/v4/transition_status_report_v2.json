@@ -1,0 +1,15 @@
+{
+ "candidate_verdict_counts": {
+  "BLOCKED_NOT_ESTABLISHED": 15013
+ },
+ "n_candidates": 15013,
+ "g_act_n_edges": 0,
+ "evidence_spec_version": "3g.3.2/evidence_v2",
+ "condition_evidence_profile": {
+  "preconditions": "NOT_ASSESSED",
+  "end_conditions": "NOT_ASSESSED",
+  "context": "NOT_ASSESSED",
+  "outcome": "NOT_ASSESSED"
+ },
+ "note": "zero supported edges preserved: all four mandatory conditions NOT_ASSESSED for PAMAP2; no evidence was fabricated"
+}

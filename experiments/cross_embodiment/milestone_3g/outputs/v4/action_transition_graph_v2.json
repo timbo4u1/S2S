@@ -1,0 +1,21 @@
+{
+ "graph_spec_version": "3g.3.2",
+ "edge_artifact_version": "action_transition_graph_v2",
+ "graph_kind": "supported_action_transition",
+ "semantics": "edges are emitted only after fresh authoritative re-validation: candidate->G_obs edge identity binding, versioned condition profile, evidence store and source verifier. Serialized verdicts/statuses/reason codes are never trusted; a SUPPORTED edge can contain no REJECTED or CONDITIONAL condition",
+ "revalidation": {
+  "evidence_store": "authoritative",
+  "source_verifier": "absent_or_untrusted",
+  "condition_profile": "pamap2_foundation_v1@3g.3.2/condprof_v1",
+  "g_obs_binding": "authoritative",
+  "n_supported_dropped_revalidation": 15013,
+  "n_identity_binding_failures": 0,
+  "fresh_verdict_counts": {}
+ },
+ "n_candidates_assessed": 15013,
+ "candidate_verdict_counts": {
+  "BLOCKED_NOT_ESTABLISHED": 15013
+ },
+ "n_edges": 0,
+ "edges": []
+}

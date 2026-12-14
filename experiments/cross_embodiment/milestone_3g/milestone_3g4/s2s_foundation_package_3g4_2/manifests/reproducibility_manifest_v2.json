@@ -1,0 +1,32 @@
+{
+ "milestone": "3G.2",
+ "passport_schema_version": "3g.2.0",
+ "selection_policy_version": "3g.2.selection.v1",
+ "spec_version": "3g.1.0",
+ "engine": {
+  "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+  "file": "s2s_physics_v1_3.py",
+  "scoring_version": 2,
+  "modification": "none (read-only); no engine re-run"
+ },
+ "inputs": {
+  "v1_passports": "outputs/passports.jsonl.gz",
+  "v1_passports_sha256": "a926c11fc8de9bb72deae47ed0e14fd3bce2eb6729719fc5e384f97fe8b500de",
+  "v1_manifest": "outputs/reproducibility_manifest.json",
+  "v1_manifest_sha256": "0ffd7693d1c182f4fbb127088ede5b5c38ac38235dcc6df1db22f00563b38fa9"
+ },
+ "outputs": {
+  "passports_v2": "v2/passports_v2.jsonl.gz",
+  "passports_v2_sha256": "352fb6f2da99ece5eb2f6e8823f837ebe089692eca0c37be187a109f35d506b2",
+  "verifier_v1": "v2/verifier_report_v1.json",
+  "verifier_v2": "v2/verifier_report_v2.json",
+  "corpus_views": "v2/corpus_views_v2.json",
+  "summary": "v2/assessment_summary_v2.json"
+ },
+ "totals": {
+  "n_passports": 31851,
+  "n_temporal_windows": 10617,
+  "n_bundles": 10617
+ },
+ "scope": "passport hardening + explainable corpus views only; no model training, no downstream selection claims, no universal score"
+}

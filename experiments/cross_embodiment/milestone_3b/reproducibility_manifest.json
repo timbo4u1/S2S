@@ -1,0 +1,33 @@
+{
+  "milestone": "3B.2.1_final_timestamp_and_assessment_scope_integrity",
+  "created_for": "S2S Cross-Embodiment Milestone 3B.2.1",
+  "mode": "research_testbench_not_production_certification",
+  "environment": {"python": "3.9.6", "pytest": "8.4.2", "numpy": "1.26.4", "h5py": "3.14.0", "platform": "darwin"},
+  "source_data": {"rlds_dataset_root": "/Users/timbo/droid_data/droid_100/1.0.0", "hdf5_pilot_root": "/Users/timbo/droid_raw_pilot", "population_manifest_with_hashes": "/tmp/s2s_droid_robot_profile_v04_independent_audit/population_raw.csv", "v042_artifacts": "/tmp/s2s_droid_robot_profile_v042"},
+  "scripts": {"robot_probes": "experiments/cross_embodiment/milestone_3b/robot_probes.py", "corruptions": "experiments/cross_embodiment/milestone_3b/corruptions.py", "run_testbench": "experiments/cross_embodiment/milestone_3b/run_testbench.py", "tests": "tests/test_robot_data_testbench.py"},
+  "commands": ["python3 experiments/cross_embodiment/milestone_3b/run_testbench.py", "python3 -m pytest -q"],
+  "experiment_parameters": {"episodes_per_fault_severity": 76, "selection_algorithm": "all_verified_non_anomalous_complete_pilot_subset_not_random", "fault_types": ["missing_samples", "nan_inf", "duplicate_timestamp", "timestamp_reorder", "sampling_interval_distortion", "joint_state_segment_plateau", "unit_scaling", "abrupt_discontinuity", "sequence_truncation", "camera_timestamp_offset", "camera_timestamp_duplicate"], "severities": ["low", "medium", "high"], "base_seed": 20261119, "corruption_rows": 2508},
+  "corrections_applied": [
+    "exact integer timestamp differencing for uint64/int64 boundary cases; no float64 conversion or silent rounding for large integers",
+    "timestamp probes return NOT_ASSESSED for empty, multidimensional/Nx1, or unsupported dtype domains",
+    "sampling-interval probe applies the same timestamp-domain guards",
+    "joint-state plateau probe returns NOT_ASSESSED for missing, empty, unsupported-shape, or non-finite joint positions",
+    "diagnostic renamed to ROBOT_JOINT_STATE_SEGMENT_PLATEAU and limited to exact repeated full joint-position vectors with corroboration",
+    "natural-anomaly records preserve finding scope explicitly and derive level from scope; clock domain preserved independently",
+    "regenerated natural_anomalies.json verifies episodes 38/55/61 SEGMENT plateaus and episode 78 EPISODE sequence plus SEGMENT camera timestamp duplicates"
+  ],
+  "outputs": {"population_inventory": "experiments/cross_embodiment/milestone_3b/outputs/population_inventory.json", "h5_probe_results": "experiments/cross_embodiment/milestone_3b/outputs/h5_probe_results.json", "natural_anomalies": "experiments/cross_embodiment/milestone_3b/outputs/natural_anomalies.json", "adjudicated_controls": "experiments/cross_embodiment/milestone_3b/outputs/adjudicated_controls.json", "corruption_results_csv": "experiments/cross_embodiment/milestone_3b/outputs/corruption_results.csv", "corruption_summary": "experiments/cross_embodiment/milestone_3b/outputs/corruption_summary.json", "testbench_summary": "experiments/cross_embodiment/milestone_3b/outputs/testbench_summary.json", "run_log": "experiments/cross_embodiment/milestone_3b/outputs/run_testbench.log"},
+  "test_results": {"robot_testbench_tests": "18 passed", "full_s2s_suite": "428 passed, 14 warnings in 325.46s", "testbench_reproduction": "completed exit 0"},
+  "key_results": {
+    "population": {"rlds_episodes": 100, "hdf5_files": 100, "valid_h5": 80, "raw_unavailable": 20, "verified_pairs": 80, "unresolved_correspondence": 20, "rlds_steps_valid_pairs": 24173, "h5_steps_valid_pairs": 24252, "h5_minus_rlds_steps": 79},
+    "fresh_h5_probe_findings": {"PASS": 1994, "NOT_ASSESSED": 640, "WARNING": 6, "FAIL": 0},
+    "evidence_counts": {"quality_anomaly_records": 13, "quality_anomaly_episodes": 4, "acquisition_unavailable_records": 20, "descriptive_observation_records": 1, "inconclusive_finding_records": 0},
+    "six_warnings": ["episode 38 SEGMENT ROBOT_JOINT_STATE_SEGMENT_PLATEAU", "episode 55 SEGMENT ROBOT_JOINT_STATE_SEGMENT_PLATEAU", "episode 61 SEGMENT ROBOT_JOINT_STATE_SEGMENT_PLATEAU", "episode 78 EPISODE ROBOT_SEQUENCE_LENGTH_COMPATIBILITY", "episode 78 SEGMENT cameras/28834630_estimated_capture duplicate", "episode 78 SEGMENT cameras/28834630_frame_received duplicate"],
+    "detected_all_severities": ["nan_inf", "duplicate_timestamp", "timestamp_reorder", "camera_timestamp_duplicate"],
+    "joint_state_segment_plateau": {"medium_high_recall": 0.9868421052631579, "low_recall": 0.0, "specificity": 1.0},
+    "missing_samples_and_sequence_truncation": {"low_recall": 0.02631578947368421, "medium_high_recall": "0.9868421052631579 or 1.0", "specificity": 1.0},
+    "unscorable_faults": ["camera_timestamp_offset", "unit_scaling", "abrupt_discontinuity", "sampling_interval_distortion"]
+  },
+  "statistical_caveats": ["76 eligible episodes are the complete selected pilot subset, not a random population sample", "Wilson intervals are exploratory and not population-generalizable", "corrupted and paired clean outcomes are dependent", "no validated real-world sensitivity or specificity is claimed"],
+  "integrity_notes": ["Original DROID files unmodified", "corruptions are in-memory deep copies", "no production code/schema/human adapter/historical artifacts modified", "no staging or commits"]
+}

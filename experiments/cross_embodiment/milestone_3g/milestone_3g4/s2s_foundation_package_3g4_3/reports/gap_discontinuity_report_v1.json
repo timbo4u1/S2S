@@ -1,0 +1,13 @@
+{
+ "n_gap_nodes": 2755,
+ "gap_class_counts": {
+  "SHORT": 1815,
+  "MEDIUM": 799,
+  "LONG": 132
+ },
+ "adjacency_class_counts": {
+  "ADJACENT_CONTIGUOUS": 22829,
+  "ADJACENT_ACROSS_GAP": 2746
+ },
+ "max_observed_gap_note": "largest elapsed_timestamp_gap_s across edges is reported in edge records; 120.33 s / 47-window run observed in 3G.2"
+}

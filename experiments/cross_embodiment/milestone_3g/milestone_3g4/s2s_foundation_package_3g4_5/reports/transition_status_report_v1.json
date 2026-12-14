@@ -1,0 +1,19 @@
+{
+ "candidate_verdict_counts": {
+  "BLOCKED_NOT_ESTABLISHED": 15013
+ },
+ "reason_code_counts": {
+  "CAND:BLOCKED_NOT_ESTABLISHED": 15013,
+  "COND:ALL_NOT_ASSESSED": 15013,
+  "GEN:OBSERVED_CONTIGUOUS_ADJACENCY": 15013,
+  "GEN:ACTIVITY_LABEL_CHANGE": 55
+ },
+ "n_candidates": 15013,
+ "g_act_n_edges": 0,
+ "condition_evidence_profile": {
+  "preconditions": "NOT_ASSESSED",
+  "end_conditions": "NOT_ASSESSED",
+  "context": "NOT_ASSESSED",
+  "outcome": "NOT_ASSESSED"
+ }
+}

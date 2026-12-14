@@ -1,0 +1,116 @@
+{
+  "milestone": "3A_robot_real_data_evidence_and_assessment_architecture_audit",
+  "created_for": "S2S Cross-Embodiment Milestone 3A",
+  "mode": "read_only_audit_no_source_data_modified",
+  "source_data": {
+    "rlds_dataset_root": "/Users/timbo/droid_data/droid_100/1.0.0",
+    "rlds_dataset_info": "/Users/timbo/droid_data/droid_100/1.0.0/dataset_info.json",
+    "rlds_features": "/Users/timbo/droid_data/droid_100/1.0.0/features.json",
+    "rlds_shards": "r2d2_faceblur-train.tfrecord-00000-of-00031 through -00030-of-00031",
+    "rlds_episode_count_basis": "dataset_info.json splits[0].shardLengths sums to 100; features.json defines steps sequence",
+    "hdf5_pilot_root": "/Users/timbo/droid_raw_pilot",
+    "hdf5_episode_id_0_path": "/Users/timbo/droid_raw_pilot/trajectory.h5",
+    "hdf5_episode_id_1_to_99_pattern": "/Users/timbo/droid_raw_pilot/episode_NNN/trajectory.h5",
+    "population_manifest_with_hashes": "/tmp/s2s_droid_robot_profile_v04_independent_audit/population_raw.csv",
+    "hash_column": "h5_sha256",
+    "acquisition_rlds_paths": "population_raw.csv columns acq_rlds_file_path and v04_rlds_file_path"
+  },
+  "prior_artifacts_inspected": {
+    "v042_profile_dir": "/tmp/s2s_droid_robot_profile_v042",
+    "v042_files": [
+      "minimal_profile_v042.py",
+      "profile_specification.md",
+      "episode_quality_distribution.csv",
+      "segment_quality_findings.csv",
+      "image_integrity_results.csv",
+      "timestamp_integrity_results.csv",
+      "trailing_sample_reconciliation.csv",
+      "synthetic_fault_metrics.csv",
+      "run_summary.json",
+      "test_results.log",
+      "final_recommendation.md"
+    ],
+    "v04_independent_audit_dir": "/tmp/s2s_droid_robot_profile_v04_independent_audit",
+    "v04_independent_audit_files": [
+      "population_raw.csv",
+      "population_summary.json",
+      "episode_population_reconciliation.csv",
+      "rlds_hdf5_alignment.csv",
+      "timestamp_domain_summaries.csv",
+      "timestamp_plateau_blocks.csv",
+      "image_alignment_audit.csv",
+      "claim_evidence_matrix.csv",
+      "threshold_provenance_audit.csv",
+      "test_coverage_audit.csv",
+      "fault_metrics_recomputed.csv",
+      "sham_control_audit.csv",
+      "final_decision.md"
+    ],
+    "v04_evidence_closure_dir": "/tmp/s2s_droid_robot_profile_v04_evidence_closure",
+    "v04_evidence_closure_files": [
+      "independent_real_baseline.csv",
+      "baseline_comparison.csv",
+      "baseline_reproduction_summary.json",
+      "camera_timestamp_fault_matrix.csv",
+      "trailing_step_reconciliation.csv",
+      "image_decode_logic_audit.md",
+      "hdf5_dimension_audit.md",
+      "evidence_closure_decision.md"
+    ],
+    "v04_profile_dir": "/tmp/s2s_droid_robot_profile_v04",
+    "v04_profile_files": [
+      "minimal_profile_v04.py",
+      "real_data_quality_distribution.csv",
+      "synthetic_corruption_manifest.csv",
+      "fault_detection_results.csv",
+      "final_recommendation.md"
+    ]
+  },
+  "analysis_outputs": {
+    "dedicated_subdirectory": "/Users/timbo/S2S/experiments/cross_embodiment/milestone_3a",
+    "this_manifest": "/Users/timbo/S2S/experiments/cross_embodiment/milestone_3a/reproducibility_manifest.json",
+    "audit_report": "/Users/timbo/S2S/experiments/cross_embodiment/MILESTONE_3A_ROBOT_EVIDENCE_AUDIT.md"
+  },
+  "commands_and_methods": [
+    "Read dataset_info.json and features.json for RLDS schema and episode count.",
+    "Scanned /Users/timbo/droid_raw_pilot with Python os.listdir/h5py to count episode containers and validity; episode_id 0 is root trajectory.h5, episode_id 1-99 are episode_NNN/trajectory.h5.",
+    "Aggregated /tmp/s2s_droid_robot_profile_v042 CSV/JSON outputs with Python csv/json for population, steps, image, timestamp, segment, and trailing-row counts.",
+    "Read /tmp/s2s_droid_robot_profile_v04_independent_audit population/alignment/timestamp/image/claim/threshold/test-coverage CSVs and JSON summaries.",
+    "Read /tmp/s2s_droid_robot_profile_v04_evidence_closure baseline/camera/trailing/audit outputs.",
+    "Inspected HDF5 dataset names/shapes/dtypes for /Users/timbo/droid_raw_pilot/episode_038/trajectory.h5 with h5py visititems.",
+    "Inspected /Users/timbo/S2S/s2s_standard_v1_3/adapters/lerobot.py and vla_wrapper.py for PhysicsEngine coupling.",
+    "No original data, production code, schema, adapters, or historical experiment files were modified; no tests were run because this milestone is a read-only audit."
+  ],
+  "key_parameters": {
+    "rlds_episode_count": 100,
+    "hdf5_files_acquired": 100,
+    "hdf5_valid": 80,
+    "hdf5_invalid_or_xml": 20,
+    "verified_rlds_hdf5_pairs": 80,
+    "unresolved_correspondence_due_to_unavailable_hdf5": 20,
+    "valid_rlds_steps_sum": 24173,
+    "valid_hdf5_steps_sum": 24252,
+    "hdf5_minus_rlds_steps": 79,
+    "h5_rlds_delta_counts": {"+1": 77, "+0": 2, "+2": 1},
+    "trailing_rows": 79,
+    "trailing_skip_action_true": 72,
+    "trailing_skip_action_false": 7,
+    "v042_episode_status": {"PASS": 76, "WARNING": 4, "RAW_UNAVAILABLE": 20, "FAIL": 0, "NOT_ASSESSED_episode_level_valid": 0},
+    "timestamp_findings": 7,
+    "image_integrity_valid_sums": {"missing_frames": 0, "decode_exceptions": 0, "wrong_dimensions": 0, "wrong_dtype": 0, "repeated_hash_frames": 0, "max_consecutive_identical": 0},
+    "eligibility_manifest": "/tmp/droid_bc_eligibility_v04/eligibility_manifest.csv",
+    "eligibility_same_step_bc_eligible": 21692,
+    "condition_b_manifest": "/tmp/droid_bc_dataset_v092/condition_B_manifest.csv",
+    "condition_b_rows": 8572
+  },
+  "unavailable_or_missing_artifacts": [
+    "/tmp/droid_bc_streaming_v09_1/bc_eligible_manifest.csv referenced by /tmp/s2s_droid_robot_profile_v042/minimal_profile_v042.py was not present during this audit",
+    "No separate RLDS timestamp field was found in features.json; RLDS steps are ordered frames without explicit timestamps in the inspected schema"
+  ],
+  "unresolved_questions": [
+    "Whether HDF5 trailing rows absent from RLDS are expected terminal trimming or a conversion contract defect; seven skip_action=False rows remain unexplained.",
+    "Exact units for many HDF5 Cartesian/joint/torque fields are not stated in inspected metadata; treat as UNKNOWN until robot/controller documentation is found.",
+    "Synchronization relationship among robot_state, control, camera estimated_capture/frame_received/read_start/read_end, and RLDS step order is not established; cross-modal alignment remains NOT_ASSESSED where undocumented.",
+    "Robot-specific thresholds for freeze, saturation, discontinuity, state-command consistency, and kinematic consistency require specs/calibration or adjudicated real-data evidence."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "milestone": "3E.3_droid_aloha_cross_dataset_validation",
+  "created_for": "S2S Cross-Embodiment Milestone 3E.3",
+  "mode": "validation_only_no_engine_or_adapter_changes",
+  "frozen_infrastructure_sha256": {
+    "experiments/cross_embodiment/milestone_3d/evidence_contract.py": "cbc0e93eeb145843ad628c042eaf4705bdac0b1e631d856fc9bd353e47850956",
+    "experiments/cross_embodiment/milestone_3d/generic_checks.py": "9cc909e1df3b958ee0870b1ff51a177bfa8d6c2ad989ed7fa90c4a606a8d6d51",
+    "experiments/cross_embodiment/milestone_3d/assessment.py": "8663def21570e7beb325b4ae1614acaf6ad9176427f6c4bc4311c0bb66684166",
+    "experiments/cross_embodiment/quality_schema.py": "2374fd94d7b43aa5b49d895cfc18628b5cb84688e40146ae0062de09b09758ca",
+    "experiments/cross_embodiment/milestone_3d/droid_adapter.py": "351cf2efdaac841966062d39037c9de18aaab89763d9e2c2e0f8b629b9b4c95d",
+    "experiments/cross_embodiment/milestone_3e2/aloha_adapter.py": "ca1e48adbad29b205e0a56916e8efd0cbe82fedb94532c177fbe465208fdf2b1"
+  },
+  "contract_version": "1.3.0",
+  "datasets": {
+    "droid": {
+      "episodes": 100,
+      "status_counts": {
+        "PASS": 76,
+        "WARNING": 4,
+        "RAW_UNAVAILABLE": 20,
+        "FAIL": 0
+      },
+      "warning_findings": 8,
+      "revision": "local_hdf5_rlds_pilot"
+    },
+    "aloha": {
+      "episodes": 85,
+      "rows": 127500,
+      "status_counts": {
+        "PASS": 85,
+        "WARNING": 0,
+        "RAW_UNAVAILABLE": 0,
+        "FAIL": 0
+      },
+      "revision": "7a752b39f7e69de7e38aee485a6bab07528a061a"
+    }
+  },
+  "artifacts": {
+    "diagnostic_matrix": "experiments/cross_embodiment/milestone_3e3/cross_dataset_diagnostic_matrix.json",
+    "comparison_and_canonical_hashes": "experiments/cross_embodiment/milestone_3e3/cross_dataset_comparison.json",
+    "tests": "tests/test_cross_dataset_robot.py",
+    "test_log": "experiments/cross_embodiment/milestone_3e3/test_log.txt",
+    "report": "experiments/cross_embodiment/MILESTONE_3E3_CROSS_DATASET_REPORT.md"
+  },
+  "commands": [
+    "python3 experiments/cross_embodiment/milestone_3d/run_droid_assessment.py",
+    "python3 experiments/cross_embodiment/milestone_3e2/run_aloha_assessment.py",
+    "python3 -m pytest tests/test_cross_dataset_robot.py -q",
+    "python3 -m pytest -q"
+  ],
+  "test_results": {
+    "cross_dataset_tests": "10 passed",
+    "focused_suites": "144 passed, 1 warning",
+    "full_s2s_suite": "525 passed, 14 warnings in 140.80s"
+  },
+  "integrity_notes": [
+    "no source data modified",
+    "no downloads",
+    "no engine/adapter/schema changes",
+    "no thresholds added",
+    "no staging or commits",
+    "canonical hashes cover full serialized report content"
+  ]
+}

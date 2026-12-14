@@ -1,0 +1,718 @@
+{
+  "abrupt_discontinuity|high": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "abrupt_discontinuity|low": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "abrupt_discontinuity|medium": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "camera_timestamp_duplicate|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "camera_timestamp_duplicate|low": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "camera_timestamp_duplicate|medium": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "camera_timestamp_offset|high": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "camera_timestamp_offset|low": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "camera_timestamp_offset|medium": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "duplicate_timestamp|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "duplicate_timestamp|low": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "duplicate_timestamp|medium": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "joint_state_segment_plateau|high": {
+    "tp": 75,
+    "fp": 0,
+    "tn": 76,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9868421052631579,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9512744540953,
+      1.0
+    ],
+    "recall_wilson": [
+      0.929161553705025,
+      0.9976735798594324
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 75,
+      "FN": 1
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "joint_state_segment_plateau|low": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 76,
+    "fn": 76,
+    "precision": null,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "precision_wilson": null,
+    "recall_wilson": [
+      0.0,
+      0.04811526823109757
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "FN": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "joint_state_segment_plateau|medium": {
+    "tp": 75,
+    "fp": 0,
+    "tn": 76,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9868421052631579,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9512744540953,
+      1.0
+    ],
+    "recall_wilson": [
+      0.929161553705025,
+      0.9976735798594324
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 75,
+      "FN": 1
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "missing_samples|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "missing_samples|low": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 76,
+    "fn": 74,
+    "precision": 1.0,
+    "recall": 0.02631578947368421,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.34237195288961925,
+      1.0
+    ],
+    "recall_wilson": [
+      0.007246507130607822,
+      0.09096795750937933
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "FN": 74,
+      "TP": 2
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "missing_samples|medium": {
+    "tp": 75,
+    "fp": 0,
+    "tn": 76,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9868421052631579,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9512744540953,
+      1.0
+    ],
+    "recall_wilson": [
+      0.929161553705025,
+      0.9976735798594324
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 75,
+      "FN": 1
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "nan_inf|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "nan_inf|low": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "nan_inf|medium": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "sampling_interval_distortion|high": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "sampling_interval_distortion|low": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "sampling_interval_distortion|medium": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "sequence_truncation|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "sequence_truncation|low": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 76,
+    "fn": 74,
+    "precision": 1.0,
+    "recall": 0.02631578947368421,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.34237195288961925,
+      1.0
+    ],
+    "recall_wilson": [
+      0.007246507130607822,
+      0.09096795750937933
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "FN": 74,
+      "TP": 2
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "sequence_truncation|medium": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "timestamp_reorder|high": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "timestamp_reorder|low": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "timestamp_reorder|medium": {
+    "tp": 76,
+    "fp": 0,
+    "tn": 76,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "precision_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "recall_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "specificity_wilson": [
+      0.9518847317689024,
+      0.9999999999999999
+    ],
+    "episodes": 76,
+    "scorable": 76,
+    "unscorable": 0,
+    "corrupted_outcomes": {
+      "TP": 76
+    },
+    "clean_outcomes": {
+      "TN": 76
+    }
+  },
+  "unit_scaling|high": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "unit_scaling|low": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  },
+  "unit_scaling|medium": {
+    "episodes": 76,
+    "scorable": 0,
+    "unscorable": 76,
+    "result": "UNSCORABLE",
+    "reason": "no supported detector or expected check NOT_ASSESSED"
+  }
+}

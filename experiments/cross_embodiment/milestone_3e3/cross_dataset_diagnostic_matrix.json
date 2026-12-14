@@ -1,0 +1,150 @@
+{
+  "milestone": "3E.3",
+  "contract_version": "1.3.0",
+  "datasets": {
+    "droid": {
+      "episodes": 100,
+      "engine": "milestone_3d assessment.py"
+    },
+    "aloha": {
+      "episodes": 85,
+      "engine": "milestone_3d assessment.py (shared)"
+    }
+  },
+  "diagnostics": [
+    {
+      "check_id": "ROBOT_CONTAINER_INTEGRITY",
+      "droid": {
+        "PASS": 80,
+        "NOT_ASSESSED": 20
+      },
+      "aloha": {
+        "PASS": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_AND_ASSESSED",
+      "shared_method": "container validity vs acquisition payload",
+      "limitations": "container validity does not establish motion quality"
+    },
+    {
+      "check_id": "ROBOT_NUMERIC_FINITE",
+      "droid": {
+        "PASS": 80
+      },
+      "aloha": {
+        "PASS": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_AND_ASSESSED",
+      "shared_method": "non-finite count over float payload arrays",
+      "limitations": "finite check does not detect wrong-but-finite values"
+    },
+    {
+      "check_id": "ROBOT_SCHEMA_DIMENSIONS",
+      "droid": {
+        "PASS": 80
+      },
+      "aloha": {
+        "PASS": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_AND_ASSESSED",
+      "shared_method": "adapter-declared expected_tail/expected_shape only",
+      "limitations": "unknown dimensions not failed; no invented dimensions"
+    },
+    {
+      "check_id": "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY",
+      "droid": {
+        "PASS": 79,
+        "WARNING": 1
+      },
+      "aloha": {
+        "NOT_ASSESSED": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "NOT_APPLICABLE",
+      "shared_method": "verified adapter sequence policy + expected_steps",
+      "limitations": "DROID 0/+1 policy is dataset-specific; ALOHA single-source has no correspondence target"
+    },
+    {
+      "check_id": "ROBOT_STATE_AVAILABILITY",
+      "droid": {
+        "PASS": 80
+      },
+      "aloha": {
+        "PASS": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_AND_ASSESSED",
+      "shared_method": "required-observation descriptors",
+      "limitations": "availability does not establish correctness or units"
+    },
+    {
+      "check_id": "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY",
+      "droid": {
+        "PASS": 560
+      },
+      "aloha": {
+        "PASS": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_AND_ASSESSED",
+      "shared_method": "per-domain monotonicity/duplicate/plateau classification",
+      "limitations": "raw-domain deltas only; no cross-domain comparison without sync mapping"
+    },
+    {
+      "check_id": "ROBOT_CAMERA_TIMESTAMP_INTEGRITY",
+      "droid": {
+        "PASS": 958,
+        "WARNING": 2
+      },
+      "aloha": {
+        "NOT_ASSESSED": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "APPLICABLE_NOT_ASSESSED",
+      "shared_method": "per-camera-clock-domain timestamp integrity",
+      "limitations": "ALOHA has no episode-mapped camera timestamps; explicit adapter-side NOT_ASSESSED finding"
+    },
+    {
+      "check_id": "ROBOT_SAMPLING_INTERVAL",
+      "droid": {
+        "NOT_ASSESSED": 560
+      },
+      "aloha": {
+        "NOT_ASSESSED": 85
+      },
+      "droid_class": "APPLICABLE_NOT_ASSESSED",
+      "aloha_class": "APPLICABLE_NOT_ASSESSED",
+      "shared_method": "descriptive interval statistics on role-selected domains",
+      "limitations": "descriptive only; no defensible pass/fail criterion or time unit"
+    },
+    {
+      "check_id": "ROBOT_JOINT_CARTESIAN_CONTINUITY",
+      "droid": {
+        "NOT_ASSESSED": 80
+      },
+      "aloha": {
+        "NOT_ASSESSED": 85
+      },
+      "droid_class": "APPLICABLE_NOT_ASSESSED",
+      "aloha_class": "NOT_APPLICABLE",
+      "shared_method": "requires joint_positions + cartesian_position fields",
+      "limitations": "ALOHA has no Cartesian field; descriptive only even for DROID"
+    },
+    {
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "droid": {
+        "PASS": 77,
+        "WARNING": 5
+      },
+      "aloha": {
+        "NOT_ASSESSED": 85
+      },
+      "droid_class": "APPLICABLE_AND_ASSESSED",
+      "aloha_class": "NOT_APPLICABLE",
+      "shared_method": "constant-run detection with command/independent-channel corroboration",
+      "limitations": "requires joint_positions-named field; ALOHA state semantics unverified so field not claimed; DROID corroboration assumptions not reused"
+    }
+  ]
+}

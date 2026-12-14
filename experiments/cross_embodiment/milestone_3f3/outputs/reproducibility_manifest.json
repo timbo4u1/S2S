@@ -1,0 +1,58 @@
+{
+  "milestone": "3F.3A.1",
+  "spec_version": "3f3a.1.0",
+  "data_root_env": "S2S_MMFIT_DATA_ROOT",
+  "resolved_data_root": "/Users/timbo/S2S_data/mmfit_3f2",
+  "inputs_sha256": {
+    "w19_labels.csv": "b3e4467df3aaaa2349a0fdfc6bad8fb86e09858bbf3af3fa0bdeb5001ae60887",
+    "w19_rgb.mp4": "8f387910a830757ce91df0301ed4d8b607c589d355ba3158917185823635fd36"
+  },
+  "wearable_streams_sha256": {
+    "w19_eb_l_acc.npy": "19e3a32cb2ab5d582e4b479eafb4bd1fd2445b9cad03fc94026ba4b377d78df3",
+    "w19_eb_l_gyr.npy": "90bb65fe465c3d3c8cb292a55f85e44b37ee4943bd2754f553adb09f8b7bf1ee",
+    "w19_sp_r_acc.npy": "a825145d3774e533b716c889fdafef2c2da3b2af19a02768ec093ff23a41c93b",
+    "w19_sp_r_gyr.npy": "dbd7fad75b4fcdc04bb8a4e2adde4f9de4adecc2bf528ccea6c7f79cfd4beb02",
+    "w19_sp_r_mag.npy": "04e02556b19128340c837db1c793463e06fbc146c81480e1f75c001d932161a2",
+    "w19_sw_l_acc.npy": "203f557cfe2fa07b3a8fff101f1c535c0e274525d3d45d4217153d2fd1c8762b",
+    "w19_sw_l_gyr.npy": "2f2ee05696fe197cc76909335cb8b640d7fd6af55a9bc875538fe38f422139fa",
+    "w19_sw_l_hr.npy": "5e236b0b6f989f9e352bcc76ea2ed93214780faa6b536591d89829213eab73b4",
+    "w19_sw_r_acc.npy": "a85847b33156af55640e0f95c1361df494fd3b92042edb000932db97c9c7523a",
+    "w19_sw_r_gyr.npy": "a8f858e13e8d71b20c7f2b00a3434c0a99c386529eda8583537d0b91722f5647"
+  },
+  "fold_allocation": "spec.FROZEN_FOLDS (plan Appendix B)",
+  "window_geometry": {
+    "window_frames": 30,
+    "stride": 15,
+    "min_stream_samples": 3
+  },
+  "models": {
+    "logreg": {
+      "family": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "scaler": "standard"
+    },
+    "hgb": {
+      "family": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "params": {
+        "max_iter": 200,
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "random_state": 42
+      },
+      "scaler": null
+    }
+  },
+  "seed": 42,
+  "bootstrap": {
+    "n": 1000,
+    "seed": 1234,
+    "unit": "label_set"
+  },
+  "results_file": "/Users/timbo/S2S/experiments/cross_embodiment/milestone_3f3/outputs/experiment_results.json",
+  "results_sha256": "d85e3552a4cfc64b7b1e2c39bfb09deef0eb779c49ce1f1c359c637dc76d927d",
+  "scope": "exploratory within-participant single-session; no participant-independent, synchronization, or robot-transfer claims"
+}

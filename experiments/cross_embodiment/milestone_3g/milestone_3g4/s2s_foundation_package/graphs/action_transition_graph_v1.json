@@ -1,0 +1,13 @@
+{
+ "graph_spec_version": "3g.3.0",
+ "edge_artifact_version": "action_transition_graph_v1",
+ "graph_kind": "supported_action_transition",
+ "semantics": "only transitions with full mandatory condition evidence; chronological adjacency alone never creates an edge",
+ "n_candidates_assessed": 15013,
+ "candidate_verdict_counts": {
+  "BLOCKED_NOT_ESTABLISHED": 15013
+ },
+ "n_edges": 0,
+ "edges": [],
+ "expected_pamap2_result": "zero supported edges; all candidates BLOCKED_NOT_ESTABLISHED because all four conditions are NOT_ASSESSED"
+}

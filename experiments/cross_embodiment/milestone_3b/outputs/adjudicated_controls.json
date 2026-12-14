@@ -1,0 +1,318 @@
+[
+  {
+    "episode_id": 3,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.051429416637928715,
+      "max_cartesian_l2_delta": 0.05412125842061495,
+      "gripper_range": [
+        0.0,
+        0.9867841411018988
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 36,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.04423325767092759,
+      "max_cartesian_l2_delta": 0.03209440357951598,
+      "gripper_range": [
+        0.0,
+        0.9911894276295312
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 38,
+    "label": "KNOWN_TIMESTAMP_ANOMALY",
+    "reason": "v0.4.2 segment_quality_findings reproduced WARNING timestamp finding; payload evidence continued changing",
+    "control_stats": {
+      "max_joint_l2_delta": 0.0936924772798562,
+      "max_cartesian_l2_delta": 6.274568748708771,
+      "gripper_range": [
+        0.0,
+        0.9251101338238211
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "WARNING",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 55,
+    "label": "KNOWN_TIMESTAMP_ANOMALY",
+    "reason": "v0.4.2 segment_quality_findings reproduced WARNING timestamp finding; payload evidence continued changing",
+    "control_stats": {
+      "max_joint_l2_delta": 0.08426641375252958,
+      "max_cartesian_l2_delta": 6.281958529417073,
+      "gripper_range": [
+        0.0,
+        0.9867841411018988
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "WARNING",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 61,
+    "label": "KNOWN_TIMESTAMP_ANOMALY",
+    "reason": "v0.4.2 segment_quality_findings reproduced WARNING timestamp finding; payload evidence continued changing",
+    "control_stats": {
+      "max_joint_l2_delta": 0.0055183568510111265,
+      "max_cartesian_l2_delta": 0.007906399404373862,
+      "gripper_range": [
+        0.0,
+        0.0
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "WARNING",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 66,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.07445201915537672,
+      "max_cartesian_l2_delta": 0.05285122597835717,
+      "gripper_range": [
+        0.0,
+        0.8766519799654766
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 78,
+    "label": "KNOWN_TIMESTAMP_ANOMALY",
+    "reason": "v0.4.2 segment_quality_findings reproduced WARNING timestamp finding; payload evidence continued changing",
+    "control_stats": {
+      "max_joint_l2_delta": 0.04137111636596252,
+      "max_cartesian_l2_delta": 6.2746112304419155,
+      "gripper_range": [
+        0.0,
+        0.0
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "WARNING",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "WARNING",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 79,
+    "label": "CANDIDATE_PLAUSIBLE_COMMAND_CHANGE_STATIONARY",
+    "reason": "algorithmically selected candidate: observed joint delta very small while command fields change; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.00030615410823814473,
+      "max_cartesian_l2_delta": 0.00047770601616541324,
+      "gripper_range": [
+        0.0,
+        0.0
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 86,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.06574695897621466,
+      "max_cartesian_l2_delta": 0.02891286601602691,
+      "gripper_range": [
+        0.0,
+        0.9867841411018988
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 92,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.06291387991534751,
+      "max_cartesian_l2_delta": 0.03603652449046252,
+      "gripper_range": [
+        0.0,
+        0.9383259899827383
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 95,
+    "label": "CANDIDATE_PLAUSIBLE_GRIPPER_LIMITED_ARM",
+    "reason": "algorithmically selected candidate: gripper range moves while arm joint/Cartesian deltas are limited; not independent ground truth",
+    "control_stats": {
+      "max_joint_l2_delta": 0.06792365586735372,
+      "max_cartesian_l2_delta": 0.02671492427612783,
+      "gripper_range": [
+        0.0,
+        0.9911894276295312
+      ],
+      "obs_joint_constant": false,
+      "command_changes": true
+    },
+    "status_map": {
+      "ROBOT_CONTAINER_INTEGRITY": "PASS",
+      "ROBOT_NUMERIC_FINITE": "PASS",
+      "ROBOT_SCHEMA_DIMENSIONS": "PASS",
+      "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "PASS",
+      "ROBOT_STATE_AVAILABILITY": "PASS",
+      "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_ASSESSED",
+      "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "PASS",
+      "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "PASS",
+      "ROBOT_SAMPLING_INTERVAL": "NOT_ASSESSED"
+    }
+  },
+  {
+    "episode_id": 6,
+    "label": "RAW_UNAVAILABLE_ACQUISITION",
+    "reason": "HDF5 container invalid/XML acquisition error; not a quality rejection",
+    "h5_status": "INVALID_CONTAINER"
+  },
+  {
+    "episode_id": 11,
+    "label": "RAW_UNAVAILABLE_ACQUISITION",
+    "reason": "HDF5 container invalid/XML acquisition error; not a quality rejection",
+    "h5_status": "INVALID_CONTAINER"
+  },
+  {
+    "episode_id": 19,
+    "label": "RAW_UNAVAILABLE_ACQUISITION",
+    "reason": "HDF5 container invalid/XML acquisition error; not a quality rejection",
+    "h5_status": "INVALID_CONTAINER"
+  },
+  {
+    "episode_id": 22,
+    "label": "RAW_UNAVAILABLE_ACQUISITION",
+    "reason": "HDF5 container invalid/XML acquisition error; not a quality rejection",
+    "h5_status": "INVALID_CONTAINER"
+  },
+  {
+    "episode_id": 23,
+    "label": "RAW_UNAVAILABLE_ACQUISITION",
+    "reason": "HDF5 container invalid/XML acquisition error; not a quality rejection",
+    "h5_status": "INVALID_CONTAINER"
+  }
+]

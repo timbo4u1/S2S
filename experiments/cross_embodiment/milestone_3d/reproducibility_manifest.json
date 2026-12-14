@@ -1,0 +1,28 @@
+{
+  "milestone": "3D.1.3_clock_and_descriptor_validation_completion",
+  "created_for": "S2S Cross-Embodiment Milestone 3D.1.3",
+  "mode": "research_diagnostic_interface_not_certification",
+  "environment": {"python": "3.9.6", "pytest": "8.4.2", "numpy": "1.26.4", "h5py": "3.14.0", "platform": "darwin"},
+  "dataset": {"dataset_id": "droid_raw_pilot", "rlds_root": "/Users/timbo/droid_data/droid_100/1.0.0", "hdf5_root": "/Users/timbo/droid_raw_pilot", "population_source": "experiments/cross_embodiment/milestone_3b/outputs/episode_inventory.csv", "hash_manifest": "experiments/cross_embodiment/milestone_3b/outputs/population_inventory.json"},
+  "versions": {"evidence_contract": "1.3.0", "generic_assessment": "3d.1.3", "droid_adapter": "3d.droid.1", "schema": "1.0.0"},
+  "module_sha256": {
+    "evidence_contract.py": "cbc0e93eeb145843ad628c042eaf4705bdac0b1e631d856fc9bd353e47850956",
+    "generic_checks.py": "9cc909e1df3b958ee0870b1ff51a177bfa8d6c2ad989ed7fa90c4a606a8d6d51",
+    "assessment.py": "8663def21570e7beb325b4ae1614acaf6ad9176427f6c4bc4311c0bb66684166",
+    "droid_adapter.py": "351cf2efdaac841966062d39037c9de18aaab89763d9e2c2e0f8b629b9b4c95d",
+    "run_droid_assessment.py": "85a033190d3579e78dbc847c66450347c9ee1d6f6a136497ca086563d121c830"
+  },
+  "scripts": {
+    "evidence_contract": "experiments/cross_embodiment/milestone_3d/evidence_contract.py",
+    "droid_adapter": "experiments/cross_embodiment/milestone_3d/droid_adapter.py",
+    "generic_checks": "experiments/cross_embodiment/milestone_3d/generic_checks.py",
+    "assessment": "experiments/cross_embodiment/milestone_3d/assessment.py",
+    "run_droid_assessment": "experiments/cross_embodiment/milestone_3d/run_droid_assessment.py",
+    "tests": "tests/test_robot_generic_interface.py"
+  },
+  "commands": ["python3 experiments/cross_embodiment/milestone_3d/run_droid_assessment.py", "python3 -m pytest -q"],
+  "configuration": {"diagnostic_ids": ["ROBOT_CONTAINER_INTEGRITY", "ROBOT_NUMERIC_FINITE", "ROBOT_SCHEMA_DIMENSIONS", "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY", "ROBOT_STATE_AVAILABILITY", "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY", "ROBOT_CAMERA_TIMESTAMP_INTEGRITY", "ROBOT_SAMPLING_INTERVAL", "ROBOT_JOINT_CARTESIAN_CONTINUITY", "ROBOT_JOINT_STATE_SEGMENT_PLATEAU"], "modality_names": ["hdf5", "rlds"], "field_descriptor_driven_dimensions": true, "descriptor_dimension_sections": ["observations", "commands", "controller_info", "action_eligibility"], "adapter_sequence_policy_required": true, "strict_expected_steps_and_policy_validation": true, "canonical_deterministic_serialization": true, "generic_source_references": true, "non_whitespace_required_strings": true, "type_safe_membership_validation": true, "explicit_sample_aligned_descriptor_semantics": true, "expected_shape_symbolic_first_dimension": "n_steps", "explicit_clock_role_metadata_preferred": true, "clock_identifier_and_role_validation": true, "deterministic_serialization": "AssessmentReport.to_json uses sort_keys and no generation timestamps"},
+  "outputs": {"summary": "experiments/cross_embodiment/milestone_3d/outputs/robot_assessment_summary.json", "reports_dir": "experiments/cross_embodiment/milestone_3d/outputs/reports"},
+  "test_results": {"generic_interface_tests": "35 passed", "focused_robot_schema_adapter_testbench": "104 passed, 1 warning", "full_s2s_suite": "485 passed, 14 warnings in 128.20s", "droid_reproduction": "PASS=76 WARNING=4 RAW_UNAVAILABLE=20 FAIL=0; warning_or_fail_findings=8"},
+  "integrity_notes": ["original DROID files unmodified", "no production code/schema/human adapter/adapters modified", "no staging or commits", "no universal score or tier", "no fixed joint/cartesian/relationship assumptions in generic engine", "evidence_refs use generic source references without empty path/hash substitutes", "assessment canonicalizer contains no dataset-specific metadata keys; adapter private provenance collections keep adapter-owned ordering", "sampling interval remains descriptive NOT_ASSESSED with no quality threshold", "clock_roles and field_semantics.clock_domains role metadata are validated; malformed roles raise ValueError rather than falling back to name matching"]
+}
