@@ -1,0 +1,47 @@
+{
+ "milestone": "7A.3",
+ "purpose": "independent replication dataset qualification + exposure audit",
+ "datasets": [
+  {
+   "dataset_id": "realworld2016",
+   "name": "RealWorld HAR 2016",
+   "source": "https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/",
+   "publication": "Sztyler & Stuckenschmidt, IEEE PerCom 2016",
+   "license": "not stated on dataset page; citation requested; no redistribution",
+   "prior_s2s_exposure": "none (verified: no code/docs/outputs reference before 7A.3; absent from DATASET_EXPOSURE_INVENTORY_6A.json)",
+   "role": "primary replication dataset for 7A.3",
+   "subjects": 15,
+   "sessions_per_subject": 8,
+   "positions_used": [
+    "chest",
+    "forearm",
+    "shin"
+   ],
+   "modalities": [
+    "accel",
+    "gyro"
+   ],
+   "approx_rate_hz": 50,
+   "qualification": "QUALIFIED (see DATASET_QUALIFICATION_7A3.md)",
+   "local_copy": "~/S2S_data/realworld2016 (240 distribution zips + extracted merged CSVs)"
+  },
+  {
+   "dataset_id": "reald disp",
+   "name": "REALDISP",
+   "note": "reserved for locked 6B.7 holdout evaluation; not used in 7A.3"
+  }
+ ],
+ "excluded_exposed": [
+  "PAMAP2",
+  "WISDM",
+  "Opportunity",
+  "DSADS",
+  "C-MHAD",
+  "NinaPro",
+  "MM-Fit",
+  "UCI HAR"
+ ],
+ "reserved": [
+  "REALDISP (6B.7 holdout)"
+ ]
+}

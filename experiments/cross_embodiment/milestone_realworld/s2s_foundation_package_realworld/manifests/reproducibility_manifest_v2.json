@@ -1,0 +1,18 @@
+{
+ "milestone": "7A.3-realworld-3g.2",
+ "spec_version": "3g.1.0-realworld2016",
+ "selection_policy_version": "3g.2.selection.v3.2.2",
+ "engine": {
+  "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+  "file": "s2s_physics_v1_3.py",
+  "scoring_version": 2
+ },
+ "inputs": {},
+ "outputs": {
+  "passports_v2": "v2/passports_v2.jsonl.gz",
+  "corpus_views_v322": "v2/corpus_views_v3_2_2.json"
+ },
+ "totals": {
+  "n_passports": 69941
+ }
+}

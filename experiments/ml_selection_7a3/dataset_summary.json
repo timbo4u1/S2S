@@ -1,0 +1,152 @@
+{
+ "s1": {
+  "n_label_valid": 1597,
+  "n_common_windows": 1597,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 645,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 952
+  }
+ },
+ "s2": {
+  "n_label_valid": 1241,
+  "n_common_windows": 1241,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 218,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1023
+  }
+ },
+ "s3": {
+  "n_label_valid": 1770,
+  "n_common_windows": 1770,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 433,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1337
+  }
+ },
+ "s4": {
+  "n_label_valid": 1179,
+  "n_common_windows": 1179,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 232,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 947
+  }
+ },
+ "s5": {
+  "n_label_valid": 1911,
+  "n_common_windows": 1911,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 627,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1284
+  }
+ },
+ "s6": {
+  "n_label_valid": 1424,
+  "n_common_windows": 1424,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 469,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 955
+  }
+ },
+ "s7": {
+  "n_label_valid": 1070,
+  "n_common_windows": 1070,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 275,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 795
+  }
+ },
+ "s8": {
+  "n_label_valid": 1649,
+  "n_common_windows": 1649,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 508,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1141
+  }
+ },
+ "s9": {
+  "n_label_valid": 1742,
+  "n_common_windows": 1742,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 322,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1420
+  }
+ },
+ "s10": {
+  "n_label_valid": 1636,
+  "n_common_windows": 1636,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 315,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1321
+  }
+ },
+ "s11": {
+  "n_label_valid": 1713,
+  "n_common_windows": 1713,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 458,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1255
+  }
+ },
+ "s12": {
+  "n_label_valid": 1654,
+  "n_common_windows": 1654,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 397,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1257
+  }
+ },
+ "s13": {
+  "n_label_valid": 1449,
+  "n_common_windows": 1449,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 440,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1009
+  }
+ },
+ "s14": {
+  "n_label_valid": 1268,
+  "n_common_windows": 1268,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 160,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1108
+  }
+ },
+ "s15": {
+  "n_label_valid": 1728,
+  "n_common_windows": 1728,
+  "hal_verdicts": {
+   "ADMISSIBLE": 0,
+   "CONDITIONAL": 559,
+   "BLOCKED_NOT_ESTABLISHED": 0,
+   "INADMISSIBLE": 1169
+  }
+ }
+}

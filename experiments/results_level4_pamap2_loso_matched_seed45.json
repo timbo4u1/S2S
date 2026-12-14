@@ -1,0 +1,4483 @@
+{
+  "meta": {
+    "experiment": "s2s_level4_pamap2",
+    "dataset": "PAMAP2",
+    "evaluation_mode": "leave_one_subject_out",
+    "sensors": [
+      "hand",
+      "chest",
+      "ankle"
+    ],
+    "hz": 100,
+    "window_size": 256,
+    "epochs": 40,
+    "n_subjects": 9,
+    "subjects": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "seed": 45,
+    "seed_policy": "derive_seed uses SHA256 for cross-process stability. run_loso passes base seed to run_fold. run_fold derives fold_model_seed=derive_seed(base_seed, fold_idx) and fold_shuffle_seed=derive_seed(base_seed, fold_idx, 'shuffle'). All conditions in same fold share model and shuffle seeds for paired comparisons.",
+    "physics_laws": [
+      "locomotion_coherence",
+      "segment_coupling",
+      "gyro_accel_coupling",
+      "cross_sensor_jerk_timing"
+    ],
+    "conditions": [
+      "A_single_sensor",
+      "B_multi_naive",
+      "C_chain_filtered",
+      "D_chain_weighted",
+      "E_random_class_matched"
+    ],
+    "E_random_class_matched_policy": "Deterministic random sample from the full multi-sensor training set, matched exactly to C_chain_filtered by per-class training counts and total size; selection seed derived from base seed and fold index."
+  },
+  "fold_results": [
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 13098,
+        "test_n": 1158,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.6822,
+        "macro_f1_12class": 0.3657,
+        "macro_f1_supported_classes": 0.6269,
+        "weighted_f1": 0.6494,
+        "per_class": {
+          "0": {
+            "support": 211,
+            "precision": 1.0,
+            "recall": 0.7725,
+            "f1": 0.8717
+          },
+          "1": {
+            "support": 183,
+            "precision": 0.5385,
+            "recall": 0.6885,
+            "f1": 0.6043
+          },
+          "2": {
+            "support": 168,
+            "precision": 0.4375,
+            "recall": 0.1667,
+            "f1": 0.2414
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 122,
+            "precision": 0.5944,
+            "recall": 0.877,
+            "f1": 0.7086
+          },
+          "8": {
+            "support": 113,
+            "precision": 1.0,
+            "recall": 0.2124,
+            "f1": 0.3504
+          },
+          "9": {
+            "support": 178,
+            "precision": 0.7523,
+            "recall": 0.9045,
+            "f1": 0.8214
+          },
+          "10": {
+            "support": 183,
+            "precision": 0.6582,
+            "recall": 0.9891,
+            "f1": 0.7904
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 13098,
+        "test_n": 1158,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7876,
+        "macro_f1_12class": 0.4629,
+        "macro_f1_supported_classes": 0.7936,
+        "weighted_f1": 0.7854,
+        "per_class": {
+          "0": {
+            "support": 211,
+            "precision": 0.9879,
+            "recall": 0.7725,
+            "f1": 0.867
+          },
+          "1": {
+            "support": 183,
+            "precision": 0.674,
+            "recall": 0.6667,
+            "f1": 0.6703
+          },
+          "2": {
+            "support": 168,
+            "precision": 0.6975,
+            "recall": 0.494,
+            "f1": 0.5784
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 122,
+            "precision": 0.9474,
+            "recall": 0.8852,
+            "f1": 0.9153
+          },
+          "8": {
+            "support": 113,
+            "precision": 1.0,
+            "recall": 0.8142,
+            "f1": 0.8976
+          },
+          "9": {
+            "support": 178,
+            "precision": 0.7397,
+            "recall": 0.9101,
+            "f1": 0.8161
+          },
+          "10": {
+            "support": 183,
+            "precision": 0.6842,
+            "recall": 0.9945,
+            "f1": 0.8107
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 10258,
+        "test_n": 1158,
+        "chain_removed": 2840,
+        "removal_rate": 21.68,
+        "accuracy": 0.785,
+        "macro_f1_12class": 0.4636,
+        "macro_f1_supported_classes": 0.7947,
+        "weighted_f1": 0.7855,
+        "per_class": {
+          "0": {
+            "support": 211,
+            "precision": 0.9879,
+            "recall": 0.7725,
+            "f1": 0.867
+          },
+          "1": {
+            "support": 183,
+            "precision": 0.7286,
+            "recall": 0.5574,
+            "f1": 0.6316
+          },
+          "2": {
+            "support": 168,
+            "precision": 0.6497,
+            "recall": 0.6071,
+            "f1": 0.6277
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 122,
+            "precision": 0.9643,
+            "recall": 0.8852,
+            "f1": 0.9231
+          },
+          "8": {
+            "support": 113,
+            "precision": 0.9792,
+            "recall": 0.8319,
+            "f1": 0.8995
+          },
+          "9": {
+            "support": 178,
+            "precision": 0.7442,
+            "recall": 0.8989,
+            "f1": 0.8142
+          },
+          "10": {
+            "support": 183,
+            "precision": 0.6742,
+            "recall": 0.9836,
+            "f1": 0.8
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 10258,
+        "test_n": 1158,
+        "chain_removed": 2840,
+        "removal_rate": 21.68,
+        "accuracy": 0.7945,
+        "macro_f1_12class": 0.4691,
+        "macro_f1_supported_classes": 0.8042,
+        "weighted_f1": 0.7951,
+        "per_class": {
+          "0": {
+            "support": 211,
+            "precision": 0.9879,
+            "recall": 0.7725,
+            "f1": 0.867
+          },
+          "1": {
+            "support": 183,
+            "precision": 0.7403,
+            "recall": 0.623,
+            "f1": 0.6766
+          },
+          "2": {
+            "support": 168,
+            "precision": 0.6828,
+            "recall": 0.5893,
+            "f1": 0.6326
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 122,
+            "precision": 0.973,
+            "recall": 0.8852,
+            "f1": 0.927
+          },
+          "8": {
+            "support": 113,
+            "precision": 0.9896,
+            "recall": 0.8407,
+            "f1": 0.9091
+          },
+          "9": {
+            "support": 178,
+            "precision": 0.7442,
+            "recall": 0.8989,
+            "f1": 0.8142
+          },
+          "10": {
+            "support": 183,
+            "precision": 0.6754,
+            "recall": 0.9891,
+            "f1": 0.8027
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 10258,
+        "test_n": 1158,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7815,
+        "macro_f1_12class": 0.4598,
+        "macro_f1_supported_classes": 0.7883,
+        "weighted_f1": 0.7796,
+        "per_class": {
+          "0": {
+            "support": 211,
+            "precision": 1.0,
+            "recall": 0.7488,
+            "f1": 0.8564
+          },
+          "1": {
+            "support": 183,
+            "precision": 0.6944,
+            "recall": 0.6831,
+            "f1": 0.6887
+          },
+          "2": {
+            "support": 168,
+            "precision": 0.729,
+            "recall": 0.4643,
+            "f1": 0.5673
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 122,
+            "precision": 0.9391,
+            "recall": 0.8852,
+            "f1": 0.9114
+          },
+          "8": {
+            "support": 113,
+            "precision": 1.0,
+            "recall": 0.8142,
+            "f1": 0.8976
+          },
+          "9": {
+            "support": 178,
+            "precision": 0.733,
+            "recall": 0.9101,
+            "f1": 0.812
+          },
+          "10": {
+            "support": 183,
+            "precision": 0.6477,
+            "recall": 0.9945,
+            "f1": 0.7845
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "test_subject": 101,
+      "train_subjects": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12218,
+        "test_n": 2038,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.4014,
+        "macro_f1_12class": 0.3539,
+        "macro_f1_supported_classes": 0.3539,
+        "weighted_f1": 0.3342,
+        "per_class": {
+          "0": {
+            "support": 182,
+            "precision": 0.9941,
+            "recall": 0.9286,
+            "f1": 0.9602
+          },
+          "1": {
+            "support": 173,
+            "precision": 0.4211,
+            "recall": 0.5087,
+            "f1": 0.4607
+          },
+          "2": {
+            "support": 198,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 253,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 71,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 195,
+            "precision": 0.1556,
+            "recall": 0.3487,
+            "f1": 0.2152
+          },
+          "6": {
+            "support": 231,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 133,
+            "precision": 0.2112,
+            "recall": 0.7368,
+            "f1": 0.3283
+          },
+          "8": {
+            "support": 116,
+            "precision": 0.8519,
+            "recall": 0.1983,
+            "f1": 0.3217
+          },
+          "9": {
+            "support": 160,
+            "precision": 0.3721,
+            "recall": 0.5,
+            "f1": 0.4267
+          },
+          "10": {
+            "support": 224,
+            "precision": 0.4941,
+            "recall": 0.942,
+            "f1": 0.6482
+          },
+          "11": {
+            "support": 102,
+            "precision": 1.0,
+            "recall": 0.7941,
+            "f1": 0.8852
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12218,
+        "test_n": 2038,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.5348,
+        "macro_f1_12class": 0.5324,
+        "macro_f1_supported_classes": 0.5324,
+        "weighted_f1": 0.472,
+        "per_class": {
+          "0": {
+            "support": 182,
+            "precision": 1.0,
+            "recall": 0.9011,
+            "f1": 0.948
+          },
+          "1": {
+            "support": 173,
+            "precision": 0.4195,
+            "recall": 0.5723,
+            "f1": 0.4841
+          },
+          "2": {
+            "support": 198,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 253,
+            "precision": 0.9231,
+            "recall": 0.0474,
+            "f1": 0.0902
+          },
+          "4": {
+            "support": 71,
+            "precision": 0.85,
+            "recall": 0.9577,
+            "f1": 0.9007
+          },
+          "5": {
+            "support": 195,
+            "precision": 0.5318,
+            "recall": 0.8154,
+            "f1": 0.6437
+          },
+          "6": {
+            "support": 231,
+            "precision": 0.3333,
+            "recall": 0.0996,
+            "f1": 0.1533
+          },
+          "7": {
+            "support": 133,
+            "precision": 0.2665,
+            "recall": 0.7895,
+            "f1": 0.3985
+          },
+          "8": {
+            "support": 116,
+            "precision": 0.8824,
+            "recall": 0.5172,
+            "f1": 0.6522
+          },
+          "9": {
+            "support": 160,
+            "precision": 0.4336,
+            "recall": 0.6125,
+            "f1": 0.5078
+          },
+          "10": {
+            "support": 224,
+            "precision": 0.5396,
+            "recall": 0.942,
+            "f1": 0.6862
+          },
+          "11": {
+            "support": 102,
+            "precision": 0.9579,
+            "recall": 0.8922,
+            "f1": 0.9239
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9408,
+        "test_n": 2038,
+        "chain_removed": 2810,
+        "removal_rate": 23.0,
+        "accuracy": 0.526,
+        "macro_f1_12class": 0.524,
+        "macro_f1_supported_classes": 0.524,
+        "weighted_f1": 0.462,
+        "per_class": {
+          "0": {
+            "support": 182,
+            "precision": 1.0,
+            "recall": 0.8736,
+            "f1": 0.9326
+          },
+          "1": {
+            "support": 173,
+            "precision": 0.5148,
+            "recall": 0.5029,
+            "f1": 0.5088
+          },
+          "2": {
+            "support": 198,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 253,
+            "precision": 0.9,
+            "recall": 0.0356,
+            "f1": 0.0684
+          },
+          "4": {
+            "support": 71,
+            "precision": 0.8095,
+            "recall": 0.9577,
+            "f1": 0.8774
+          },
+          "5": {
+            "support": 195,
+            "precision": 0.5743,
+            "recall": 0.8718,
+            "f1": 0.6925
+          },
+          "6": {
+            "support": 231,
+            "precision": 0.2692,
+            "recall": 0.0606,
+            "f1": 0.0989
+          },
+          "7": {
+            "support": 133,
+            "precision": 0.2339,
+            "recall": 0.8195,
+            "f1": 0.3639
+          },
+          "8": {
+            "support": 116,
+            "precision": 0.9016,
+            "recall": 0.4741,
+            "f1": 0.6215
+          },
+          "9": {
+            "support": 160,
+            "precision": 0.505,
+            "recall": 0.6375,
+            "f1": 0.5635
+          },
+          "10": {
+            "support": 224,
+            "precision": 0.4738,
+            "recall": 0.9286,
+            "f1": 0.6275
+          },
+          "11": {
+            "support": 102,
+            "precision": 0.9785,
+            "recall": 0.8922,
+            "f1": 0.9333
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9408,
+        "test_n": 2038,
+        "chain_removed": 2810,
+        "removal_rate": 23.0,
+        "accuracy": 0.5348,
+        "macro_f1_12class": 0.5312,
+        "macro_f1_supported_classes": 0.5312,
+        "weighted_f1": 0.4748,
+        "per_class": {
+          "0": {
+            "support": 182,
+            "precision": 0.9939,
+            "recall": 0.8901,
+            "f1": 0.9391
+          },
+          "1": {
+            "support": 173,
+            "precision": 0.5714,
+            "recall": 0.5087,
+            "f1": 0.5382
+          },
+          "2": {
+            "support": 198,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 253,
+            "precision": 0.9,
+            "recall": 0.0356,
+            "f1": 0.0684
+          },
+          "4": {
+            "support": 71,
+            "precision": 0.7234,
+            "recall": 0.9577,
+            "f1": 0.8242
+          },
+          "5": {
+            "support": 195,
+            "precision": 0.655,
+            "recall": 0.8667,
+            "f1": 0.7461
+          },
+          "6": {
+            "support": 231,
+            "precision": 0.3562,
+            "recall": 0.1126,
+            "f1": 0.1711
+          },
+          "7": {
+            "support": 133,
+            "precision": 0.2418,
+            "recall": 0.8271,
+            "f1": 0.3741
+          },
+          "8": {
+            "support": 116,
+            "precision": 0.9123,
+            "recall": 0.4483,
+            "f1": 0.6012
+          },
+          "9": {
+            "support": 160,
+            "precision": 0.4955,
+            "recall": 0.6813,
+            "f1": 0.5737
+          },
+          "10": {
+            "support": 224,
+            "precision": 0.4559,
+            "recall": 0.9241,
+            "f1": 0.6106
+          },
+          "11": {
+            "support": 102,
+            "precision": 0.9783,
+            "recall": 0.8824,
+            "f1": 0.9278
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9408,
+        "test_n": 2038,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.5128,
+        "macro_f1_12class": 0.5075,
+        "macro_f1_supported_classes": 0.5075,
+        "weighted_f1": 0.4511,
+        "per_class": {
+          "0": {
+            "support": 182,
+            "precision": 1.0,
+            "recall": 0.9176,
+            "f1": 0.957
+          },
+          "1": {
+            "support": 173,
+            "precision": 0.5603,
+            "recall": 0.3757,
+            "f1": 0.4498
+          },
+          "2": {
+            "support": 198,
+            "precision": 0.0667,
+            "recall": 0.0051,
+            "f1": 0.0094
+          },
+          "3": {
+            "support": 253,
+            "precision": 0.8947,
+            "recall": 0.0672,
+            "f1": 0.125
+          },
+          "4": {
+            "support": 71,
+            "precision": 0.7312,
+            "recall": 0.9577,
+            "f1": 0.8293
+          },
+          "5": {
+            "support": 195,
+            "precision": 0.6046,
+            "recall": 0.8154,
+            "f1": 0.6943
+          },
+          "6": {
+            "support": 231,
+            "precision": 0.3077,
+            "recall": 0.0519,
+            "f1": 0.0889
+          },
+          "7": {
+            "support": 133,
+            "precision": 0.246,
+            "recall": 0.8195,
+            "f1": 0.3785
+          },
+          "8": {
+            "support": 116,
+            "precision": 0.8571,
+            "recall": 0.4138,
+            "f1": 0.5581
+          },
+          "9": {
+            "support": 160,
+            "precision": 0.3983,
+            "recall": 0.6,
+            "f1": 0.4788
+          },
+          "10": {
+            "support": 224,
+            "precision": 0.4309,
+            "recall": 0.9464,
+            "f1": 0.5922
+          },
+          "11": {
+            "support": 102,
+            "precision": 0.9681,
+            "recall": 0.8922,
+            "f1": 0.9286
+          }
+        }
+      },
+      "test_subject": 102,
+      "train_subjects": [
+        101,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12910,
+        "test_n": 1346,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.818,
+        "macro_f1_12class": 0.5559,
+        "macro_f1_supported_classes": 0.8339,
+        "weighted_f1": 0.8354,
+        "per_class": {
+          "0": {
+            "support": 171,
+            "precision": 0.9937,
+            "recall": 0.924,
+            "f1": 0.9576
+          },
+          "1": {
+            "support": 224,
+            "precision": 0.724,
+            "recall": 0.9018,
+            "f1": 0.8032
+          },
+          "2": {
+            "support": 159,
+            "precision": 0.6139,
+            "recall": 0.6101,
+            "f1": 0.612
+          },
+          "3": {
+            "support": 225,
+            "precision": 0.9626,
+            "recall": 0.8,
+            "f1": 0.8738
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 79,
+            "precision": 1.0,
+            "recall": 0.6962,
+            "f1": 0.8209
+          },
+          "8": {
+            "support": 114,
+            "precision": 0.9406,
+            "recall": 0.8333,
+            "f1": 0.8837
+          },
+          "9": {
+            "support": 157,
+            "precision": 0.8662,
+            "recall": 0.8662,
+            "f1": 0.8662
+          },
+          "10": {
+            "support": 217,
+            "precision": 0.89,
+            "recall": 0.8203,
+            "f1": 0.8537
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12910,
+        "test_n": 1346,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7585,
+        "macro_f1_12class": 0.5197,
+        "macro_f1_supported_classes": 0.7795,
+        "weighted_f1": 0.7897,
+        "per_class": {
+          "0": {
+            "support": 171,
+            "precision": 0.9876,
+            "recall": 0.9298,
+            "f1": 0.9578
+          },
+          "1": {
+            "support": 224,
+            "precision": 0.7321,
+            "recall": 0.8661,
+            "f1": 0.7935
+          },
+          "2": {
+            "support": 159,
+            "precision": 0.5952,
+            "recall": 0.6289,
+            "f1": 0.6116
+          },
+          "3": {
+            "support": 225,
+            "precision": 0.9375,
+            "recall": 0.6,
+            "f1": 0.7317
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 79,
+            "precision": 1.0,
+            "recall": 0.4177,
+            "f1": 0.5893
+          },
+          "8": {
+            "support": 114,
+            "precision": 0.9691,
+            "recall": 0.8246,
+            "f1": 0.891
+          },
+          "9": {
+            "support": 157,
+            "precision": 0.8205,
+            "recall": 0.8153,
+            "f1": 0.8179
+          },
+          "10": {
+            "support": 217,
+            "precision": 0.8683,
+            "recall": 0.8203,
+            "f1": 0.8436
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 10040,
+        "test_n": 1346,
+        "chain_removed": 2870,
+        "removal_rate": 22.23,
+        "accuracy": 0.7541,
+        "macro_f1_12class": 0.5169,
+        "macro_f1_supported_classes": 0.7754,
+        "weighted_f1": 0.7851,
+        "per_class": {
+          "0": {
+            "support": 171,
+            "precision": 0.9875,
+            "recall": 0.924,
+            "f1": 0.9547
+          },
+          "1": {
+            "support": 224,
+            "precision": 0.7119,
+            "recall": 0.7723,
+            "f1": 0.7409
+          },
+          "2": {
+            "support": 159,
+            "precision": 0.5326,
+            "recall": 0.6164,
+            "f1": 0.5714
+          },
+          "3": {
+            "support": 225,
+            "precision": 0.9367,
+            "recall": 0.6578,
+            "f1": 0.7728
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 79,
+            "precision": 1.0,
+            "recall": 0.4304,
+            "f1": 0.6018
+          },
+          "8": {
+            "support": 114,
+            "precision": 0.9588,
+            "recall": 0.8158,
+            "f1": 0.8815
+          },
+          "9": {
+            "support": 157,
+            "precision": 0.8523,
+            "recall": 0.8089,
+            "f1": 0.8301
+          },
+          "10": {
+            "support": 217,
+            "precision": 0.8519,
+            "recall": 0.8479,
+            "f1": 0.8499
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 10040,
+        "test_n": 1346,
+        "chain_removed": 2870,
+        "removal_rate": 22.23,
+        "accuracy": 0.7556,
+        "macro_f1_12class": 0.5167,
+        "macro_f1_supported_classes": 0.775,
+        "weighted_f1": 0.7867,
+        "per_class": {
+          "0": {
+            "support": 171,
+            "precision": 0.9876,
+            "recall": 0.9298,
+            "f1": 0.9578
+          },
+          "1": {
+            "support": 224,
+            "precision": 0.7414,
+            "recall": 0.7679,
+            "f1": 0.7544
+          },
+          "2": {
+            "support": 159,
+            "precision": 0.5351,
+            "recall": 0.6226,
+            "f1": 0.5756
+          },
+          "3": {
+            "support": 225,
+            "precision": 0.9304,
+            "recall": 0.6533,
+            "f1": 0.7676
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 79,
+            "precision": 1.0,
+            "recall": 0.3924,
+            "f1": 0.5636
+          },
+          "8": {
+            "support": 114,
+            "precision": 0.96,
+            "recall": 0.8421,
+            "f1": 0.8972
+          },
+          "9": {
+            "support": 157,
+            "precision": 0.8699,
+            "recall": 0.8089,
+            "f1": 0.8383
+          },
+          "10": {
+            "support": 217,
+            "precision": 0.8341,
+            "recall": 0.8571,
+            "f1": 0.8455
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 10040,
+        "test_n": 1346,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7675,
+        "macro_f1_12class": 0.5205,
+        "macro_f1_supported_classes": 0.7807,
+        "weighted_f1": 0.7938,
+        "per_class": {
+          "0": {
+            "support": 171,
+            "precision": 0.9936,
+            "recall": 0.9123,
+            "f1": 0.9512
+          },
+          "1": {
+            "support": 224,
+            "precision": 0.7572,
+            "recall": 0.8214,
+            "f1": 0.788
+          },
+          "2": {
+            "support": 159,
+            "precision": 0.6037,
+            "recall": 0.6226,
+            "f1": 0.613
+          },
+          "3": {
+            "support": 225,
+            "precision": 0.892,
+            "recall": 0.6978,
+            "f1": 0.783
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 79,
+            "precision": 1.0,
+            "recall": 0.3924,
+            "f1": 0.5636
+          },
+          "8": {
+            "support": 114,
+            "precision": 0.9694,
+            "recall": 0.8333,
+            "f1": 0.8962
+          },
+          "9": {
+            "support": 157,
+            "precision": 0.8086,
+            "recall": 0.8344,
+            "f1": 0.8213
+          },
+          "10": {
+            "support": 217,
+            "precision": 0.8295,
+            "recall": 0.8295,
+            "f1": 0.8295
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "test_subject": 103,
+      "train_subjects": [
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12463,
+        "test_n": 1793,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.6654,
+        "macro_f1_12class": 0.554,
+        "macro_f1_supported_classes": 0.6648,
+        "weighted_f1": 0.6613,
+        "per_class": {
+          "0": {
+            "support": 179,
+            "precision": 0.9886,
+            "recall": 0.9665,
+            "f1": 0.9774
+          },
+          "1": {
+            "support": 198,
+            "precision": 0.2545,
+            "recall": 0.2121,
+            "f1": 0.2314
+          },
+          "2": {
+            "support": 192,
+            "precision": 0.3274,
+            "recall": 0.4792,
+            "f1": 0.389
+          },
+          "3": {
+            "support": 248,
+            "precision": 0.6281,
+            "recall": 0.9194,
+            "f1": 0.7463
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.8791,
+            "recall": 0.9091,
+            "f1": 0.8939
+          },
+          "6": {
+            "support": 214,
+            "precision": 0.9364,
+            "recall": 0.4813,
+            "f1": 0.6358
+          },
+          "7": {
+            "support": 128,
+            "precision": 0.8103,
+            "recall": 0.3672,
+            "f1": 0.5054
+          },
+          "8": {
+            "support": 109,
+            "precision": 0.6718,
+            "recall": 0.8073,
+            "f1": 0.7333
+          },
+          "9": {
+            "support": 155,
+            "precision": 0.7258,
+            "recall": 0.871,
+            "f1": 0.7918
+          },
+          "10": {
+            "support": 194,
+            "precision": 0.8803,
+            "recall": 0.6443,
+            "f1": 0.744
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12463,
+        "test_n": 1793,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.734,
+        "macro_f1_12class": 0.6214,
+        "macro_f1_supported_classes": 0.7457,
+        "weighted_f1": 0.73,
+        "per_class": {
+          "0": {
+            "support": 179,
+            "precision": 0.9942,
+            "recall": 0.9609,
+            "f1": 0.9773
+          },
+          "1": {
+            "support": 198,
+            "precision": 0.35,
+            "recall": 0.2121,
+            "f1": 0.2642
+          },
+          "2": {
+            "support": 192,
+            "precision": 0.4135,
+            "recall": 0.6719,
+            "f1": 0.5119
+          },
+          "3": {
+            "support": 248,
+            "precision": 0.72,
+            "recall": 0.871,
+            "f1": 0.7883
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.895,
+            "recall": 0.9205,
+            "f1": 0.9076
+          },
+          "6": {
+            "support": 214,
+            "precision": 0.9259,
+            "recall": 0.5841,
+            "f1": 0.7163
+          },
+          "7": {
+            "support": 128,
+            "precision": 0.8195,
+            "recall": 0.8516,
+            "f1": 0.8352
+          },
+          "8": {
+            "support": 109,
+            "precision": 0.9505,
+            "recall": 0.8807,
+            "f1": 0.9143
+          },
+          "9": {
+            "support": 155,
+            "precision": 0.7092,
+            "recall": 0.8968,
+            "f1": 0.792
+          },
+          "10": {
+            "support": 194,
+            "precision": 0.8873,
+            "recall": 0.6495,
+            "f1": 0.75
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9516,
+        "test_n": 1793,
+        "chain_removed": 2947,
+        "removal_rate": 23.65,
+        "accuracy": 0.7368,
+        "macro_f1_12class": 0.6227,
+        "macro_f1_supported_classes": 0.7472,
+        "weighted_f1": 0.7317,
+        "per_class": {
+          "0": {
+            "support": 179,
+            "precision": 0.9829,
+            "recall": 0.9609,
+            "f1": 0.9718
+          },
+          "1": {
+            "support": 198,
+            "precision": 0.4087,
+            "recall": 0.2374,
+            "f1": 0.3003
+          },
+          "2": {
+            "support": 192,
+            "precision": 0.4373,
+            "recall": 0.7083,
+            "f1": 0.5408
+          },
+          "3": {
+            "support": 248,
+            "precision": 0.7092,
+            "recall": 0.875,
+            "f1": 0.7834
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9195,
+            "recall": 0.9091,
+            "f1": 0.9143
+          },
+          "6": {
+            "support": 214,
+            "precision": 0.9237,
+            "recall": 0.5654,
+            "f1": 0.7014
+          },
+          "7": {
+            "support": 128,
+            "precision": 0.812,
+            "recall": 0.8438,
+            "f1": 0.8276
+          },
+          "8": {
+            "support": 109,
+            "precision": 0.96,
+            "recall": 0.8807,
+            "f1": 0.9187
+          },
+          "9": {
+            "support": 155,
+            "precision": 0.6829,
+            "recall": 0.9032,
+            "f1": 0.7778
+          },
+          "10": {
+            "support": 194,
+            "precision": 0.8671,
+            "recall": 0.6392,
+            "f1": 0.7359
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9516,
+        "test_n": 1793,
+        "chain_removed": 2947,
+        "removal_rate": 23.65,
+        "accuracy": 0.7401,
+        "macro_f1_12class": 0.6262,
+        "macro_f1_supported_classes": 0.7514,
+        "weighted_f1": 0.7363,
+        "per_class": {
+          "0": {
+            "support": 179,
+            "precision": 0.9773,
+            "recall": 0.9609,
+            "f1": 0.969
+          },
+          "1": {
+            "support": 198,
+            "precision": 0.4711,
+            "recall": 0.2879,
+            "f1": 0.3574
+          },
+          "2": {
+            "support": 192,
+            "precision": 0.4528,
+            "recall": 0.724,
+            "f1": 0.5571
+          },
+          "3": {
+            "support": 248,
+            "precision": 0.695,
+            "recall": 0.8911,
+            "f1": 0.7809
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9217,
+            "recall": 0.8693,
+            "f1": 0.8947
+          },
+          "6": {
+            "support": 214,
+            "precision": 0.9274,
+            "recall": 0.5374,
+            "f1": 0.6805
+          },
+          "7": {
+            "support": 128,
+            "precision": 0.8295,
+            "recall": 0.8359,
+            "f1": 0.8327
+          },
+          "8": {
+            "support": 109,
+            "precision": 0.96,
+            "recall": 0.8807,
+            "f1": 0.9187
+          },
+          "9": {
+            "support": 155,
+            "precision": 0.6715,
+            "recall": 0.8968,
+            "f1": 0.768
+          },
+          "10": {
+            "support": 194,
+            "precision": 0.8828,
+            "recall": 0.6598,
+            "f1": 0.7552
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9516,
+        "test_n": 1793,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7289,
+        "macro_f1_12class": 0.6111,
+        "macro_f1_supported_classes": 0.7333,
+        "weighted_f1": 0.7171,
+        "per_class": {
+          "0": {
+            "support": 179,
+            "precision": 0.9829,
+            "recall": 0.9609,
+            "f1": 0.9718
+          },
+          "1": {
+            "support": 198,
+            "precision": 0.3429,
+            "recall": 0.1212,
+            "f1": 0.1791
+          },
+          "2": {
+            "support": 192,
+            "precision": 0.4186,
+            "recall": 0.75,
+            "f1": 0.5373
+          },
+          "3": {
+            "support": 248,
+            "precision": 0.7097,
+            "recall": 0.8871,
+            "f1": 0.7885
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9455,
+            "recall": 0.8864,
+            "f1": 0.915
+          },
+          "6": {
+            "support": 214,
+            "precision": 0.9318,
+            "recall": 0.5748,
+            "f1": 0.711
+          },
+          "7": {
+            "support": 128,
+            "precision": 0.8359,
+            "recall": 0.8359,
+            "f1": 0.8359
+          },
+          "8": {
+            "support": 109,
+            "precision": 0.9596,
+            "recall": 0.8716,
+            "f1": 0.9135
+          },
+          "9": {
+            "support": 155,
+            "precision": 0.6396,
+            "recall": 0.9161,
+            "f1": 0.7533
+          },
+          "10": {
+            "support": 194,
+            "precision": 0.8435,
+            "recall": 0.6392,
+            "f1": 0.7273
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "test_subject": 104,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12147,
+        "test_n": 2109,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8089,
+        "macro_f1_12class": 0.7913,
+        "macro_f1_supported_classes": 0.7913,
+        "weighted_f1": 0.8058,
+        "per_class": {
+          "0": {
+            "support": 184,
+            "precision": 0.8782,
+            "recall": 0.9402,
+            "f1": 0.9081
+          },
+          "1": {
+            "support": 209,
+            "precision": 0.847,
+            "recall": 0.7416,
+            "f1": 0.7908
+          },
+          "2": {
+            "support": 172,
+            "precision": 0.6456,
+            "recall": 0.593,
+            "f1": 0.6182
+          },
+          "3": {
+            "support": 249,
+            "precision": 0.8815,
+            "recall": 0.9558,
+            "f1": 0.9171
+          },
+          "4": {
+            "support": 191,
+            "precision": 0.9762,
+            "recall": 0.4293,
+            "f1": 0.5964
+          },
+          "5": {
+            "support": 191,
+            "precision": 0.9809,
+            "recall": 0.8063,
+            "f1": 0.8851
+          },
+          "6": {
+            "support": 204,
+            "precision": 0.9898,
+            "recall": 0.9559,
+            "f1": 0.9726
+          },
+          "7": {
+            "support": 109,
+            "precision": 0.5915,
+            "recall": 0.8899,
+            "f1": 0.7106
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.8701,
+            "recall": 0.6979,
+            "f1": 0.7746
+          },
+          "9": {
+            "support": 189,
+            "precision": 0.8851,
+            "recall": 0.8148,
+            "f1": 0.8485
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.6629,
+            "recall": 0.9219,
+            "f1": 0.7712
+          },
+          "11": {
+            "support": 59,
+            "precision": 0.5761,
+            "recall": 0.8983,
+            "f1": 0.702
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12147,
+        "test_n": 2109,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8364,
+        "macro_f1_12class": 0.8417,
+        "macro_f1_supported_classes": 0.8417,
+        "weighted_f1": 0.8365,
+        "per_class": {
+          "0": {
+            "support": 184,
+            "precision": 0.8693,
+            "recall": 0.9402,
+            "f1": 0.9034
+          },
+          "1": {
+            "support": 209,
+            "precision": 0.7799,
+            "recall": 0.7799,
+            "f1": 0.7799
+          },
+          "2": {
+            "support": 172,
+            "precision": 0.6438,
+            "recall": 0.5465,
+            "f1": 0.5912
+          },
+          "3": {
+            "support": 249,
+            "precision": 0.9594,
+            "recall": 0.759,
+            "f1": 0.8475
+          },
+          "4": {
+            "support": 191,
+            "precision": 0.989,
+            "recall": 0.9372,
+            "f1": 0.9624
+          },
+          "5": {
+            "support": 191,
+            "precision": 0.981,
+            "recall": 0.8115,
+            "f1": 0.8883
+          },
+          "6": {
+            "support": 204,
+            "precision": 0.8596,
+            "recall": 0.9608,
+            "f1": 0.9074
+          },
+          "7": {
+            "support": 109,
+            "precision": 0.7368,
+            "recall": 0.8991,
+            "f1": 0.8099
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.9195,
+            "recall": 0.8333,
+            "f1": 0.8743
+          },
+          "9": {
+            "support": 189,
+            "precision": 0.8449,
+            "recall": 0.836,
+            "f1": 0.8404
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.6879,
+            "recall": 0.8867,
+            "f1": 0.7747
+          },
+          "11": {
+            "support": 59,
+            "precision": 0.963,
+            "recall": 0.8814,
+            "f1": 0.9204
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9282,
+        "test_n": 2109,
+        "chain_removed": 2865,
+        "removal_rate": 23.59,
+        "accuracy": 0.8279,
+        "macro_f1_12class": 0.8332,
+        "macro_f1_supported_classes": 0.8332,
+        "weighted_f1": 0.8279,
+        "per_class": {
+          "0": {
+            "support": 184,
+            "precision": 0.87,
+            "recall": 0.9457,
+            "f1": 0.9062
+          },
+          "1": {
+            "support": 209,
+            "precision": 0.7826,
+            "recall": 0.689,
+            "f1": 0.7328
+          },
+          "2": {
+            "support": 172,
+            "precision": 0.5535,
+            "recall": 0.5116,
+            "f1": 0.5317
+          },
+          "3": {
+            "support": 249,
+            "precision": 0.9641,
+            "recall": 0.755,
+            "f1": 0.8468
+          },
+          "4": {
+            "support": 191,
+            "precision": 0.9888,
+            "recall": 0.9267,
+            "f1": 0.9568
+          },
+          "5": {
+            "support": 191,
+            "precision": 0.9811,
+            "recall": 0.8168,
+            "f1": 0.8914
+          },
+          "6": {
+            "support": 204,
+            "precision": 0.8448,
+            "recall": 0.9608,
+            "f1": 0.8991
+          },
+          "7": {
+            "support": 109,
+            "precision": 0.7823,
+            "recall": 0.8899,
+            "f1": 0.8326
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.8889,
+            "recall": 0.8333,
+            "f1": 0.8602
+          },
+          "9": {
+            "support": 189,
+            "precision": 0.8548,
+            "recall": 0.8413,
+            "f1": 0.848
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.6792,
+            "recall": 0.918,
+            "f1": 0.7807
+          },
+          "11": {
+            "support": 59,
+            "precision": 0.9455,
+            "recall": 0.8814,
+            "f1": 0.9123
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9282,
+        "test_n": 2109,
+        "chain_removed": 2865,
+        "removal_rate": 23.59,
+        "accuracy": 0.8208,
+        "macro_f1_12class": 0.8296,
+        "macro_f1_supported_classes": 0.8296,
+        "weighted_f1": 0.8221,
+        "per_class": {
+          "0": {
+            "support": 184,
+            "precision": 0.8744,
+            "recall": 0.9457,
+            "f1": 0.9086
+          },
+          "1": {
+            "support": 209,
+            "precision": 0.8153,
+            "recall": 0.6124,
+            "f1": 0.6995
+          },
+          "2": {
+            "support": 172,
+            "precision": 0.4813,
+            "recall": 0.5233,
+            "f1": 0.5014
+          },
+          "3": {
+            "support": 249,
+            "precision": 0.9596,
+            "recall": 0.7631,
+            "f1": 0.8501
+          },
+          "4": {
+            "support": 191,
+            "precision": 0.9943,
+            "recall": 0.9162,
+            "f1": 0.9537
+          },
+          "5": {
+            "support": 191,
+            "precision": 0.9814,
+            "recall": 0.8272,
+            "f1": 0.8977
+          },
+          "6": {
+            "support": 204,
+            "precision": 0.8478,
+            "recall": 0.9559,
+            "f1": 0.8986
+          },
+          "7": {
+            "support": 109,
+            "precision": 0.8017,
+            "recall": 0.8899,
+            "f1": 0.8435
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.8889,
+            "recall": 0.8333,
+            "f1": 0.8602
+          },
+          "9": {
+            "support": 189,
+            "precision": 0.8486,
+            "recall": 0.8307,
+            "f1": 0.8396
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.6695,
+            "recall": 0.9102,
+            "f1": 0.7715
+          },
+          "11": {
+            "support": 59,
+            "precision": 0.9474,
+            "recall": 0.9153,
+            "f1": 0.931
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9282,
+        "test_n": 2109,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8298,
+        "macro_f1_12class": 0.835,
+        "macro_f1_supported_classes": 0.835,
+        "weighted_f1": 0.8302,
+        "per_class": {
+          "0": {
+            "support": 184,
+            "precision": 0.8731,
+            "recall": 0.9348,
+            "f1": 0.9029
+          },
+          "1": {
+            "support": 209,
+            "precision": 0.8192,
+            "recall": 0.6938,
+            "f1": 0.7513
+          },
+          "2": {
+            "support": 172,
+            "precision": 0.557,
+            "recall": 0.5116,
+            "f1": 0.5333
+          },
+          "3": {
+            "support": 249,
+            "precision": 0.9439,
+            "recall": 0.8112,
+            "f1": 0.8726
+          },
+          "4": {
+            "support": 191,
+            "precision": 1.0,
+            "recall": 0.9319,
+            "f1": 0.9648
+          },
+          "5": {
+            "support": 191,
+            "precision": 0.9811,
+            "recall": 0.8168,
+            "f1": 0.8914
+          },
+          "6": {
+            "support": 204,
+            "precision": 0.8899,
+            "recall": 0.951,
+            "f1": 0.9194
+          },
+          "7": {
+            "support": 109,
+            "precision": 0.7462,
+            "recall": 0.8899,
+            "f1": 0.8117
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.8989,
+            "recall": 0.8333,
+            "f1": 0.8649
+          },
+          "9": {
+            "support": 189,
+            "precision": 0.7731,
+            "recall": 0.8836,
+            "f1": 0.8247
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.6877,
+            "recall": 0.8516,
+            "f1": 0.7609
+          },
+          "11": {
+            "support": 59,
+            "precision": 0.9464,
+            "recall": 0.8983,
+            "f1": 0.9217
+          }
+        }
+      },
+      "test_subject": 105,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        104,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12321,
+        "test_n": 1935,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7323,
+        "macro_f1_12class": 0.662,
+        "macro_f1_supported_classes": 0.662,
+        "weighted_f1": 0.7389,
+        "per_class": {
+          "0": {
+            "support": 181,
+            "precision": 0.9885,
+            "recall": 0.9503,
+            "f1": 0.969
+          },
+          "1": {
+            "support": 179,
+            "precision": 0.743,
+            "recall": 0.743,
+            "f1": 0.743
+          },
+          "2": {
+            "support": 189,
+            "precision": 0.5441,
+            "recall": 0.7513,
+            "f1": 0.6311
+          },
+          "3": {
+            "support": 199,
+            "precision": 0.5655,
+            "recall": 0.4121,
+            "f1": 0.4767
+          },
+          "4": {
+            "support": 177,
+            "precision": 0.9649,
+            "recall": 0.9322,
+            "f1": 0.9483
+          },
+          "5": {
+            "support": 159,
+            "precision": 0.9231,
+            "recall": 0.6792,
+            "f1": 0.7826
+          },
+          "6": {
+            "support": 207,
+            "precision": 0.8916,
+            "recall": 0.715,
+            "f1": 0.7936
+          },
+          "7": {
+            "support": 101,
+            "precision": 0.7111,
+            "recall": 0.6337,
+            "f1": 0.6702
+          },
+          "8": {
+            "support": 85,
+            "precision": 0.3611,
+            "recall": 0.7647,
+            "f1": 0.4906
+          },
+          "9": {
+            "support": 163,
+            "precision": 0.6168,
+            "recall": 0.6319,
+            "f1": 0.6242
+          },
+          "10": {
+            "support": 294,
+            "precision": 0.8304,
+            "recall": 0.7993,
+            "f1": 0.8146
+          },
+          "11": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12321,
+        "test_n": 1935,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8269,
+        "macro_f1_12class": 0.761,
+        "macro_f1_supported_classes": 0.761,
+        "weighted_f1": 0.8323,
+        "per_class": {
+          "0": {
+            "support": 181,
+            "precision": 0.9718,
+            "recall": 0.9503,
+            "f1": 0.9609
+          },
+          "1": {
+            "support": 179,
+            "precision": 0.7677,
+            "recall": 0.8492,
+            "f1": 0.8064
+          },
+          "2": {
+            "support": 189,
+            "precision": 0.5875,
+            "recall": 0.746,
+            "f1": 0.6573
+          },
+          "3": {
+            "support": 199,
+            "precision": 0.8052,
+            "recall": 0.9347,
+            "f1": 0.8651
+          },
+          "4": {
+            "support": 177,
+            "precision": 0.994,
+            "recall": 0.9322,
+            "f1": 0.9621
+          },
+          "5": {
+            "support": 159,
+            "precision": 0.9792,
+            "recall": 0.8868,
+            "f1": 0.9307
+          },
+          "6": {
+            "support": 207,
+            "precision": 0.9389,
+            "recall": 0.8164,
+            "f1": 0.8734
+          },
+          "7": {
+            "support": 101,
+            "precision": 0.8824,
+            "recall": 0.7426,
+            "f1": 0.8065
+          },
+          "8": {
+            "support": 85,
+            "precision": 0.831,
+            "recall": 0.6941,
+            "f1": 0.7564
+          },
+          "9": {
+            "support": 163,
+            "precision": 0.773,
+            "recall": 0.6687,
+            "f1": 0.7171
+          },
+          "10": {
+            "support": 294,
+            "precision": 0.8077,
+            "recall": 0.7857,
+            "f1": 0.7966
+          },
+          "11": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9493,
+        "test_n": 1935,
+        "chain_removed": 2828,
+        "removal_rate": 22.95,
+        "accuracy": 0.8047,
+        "macro_f1_12class": 0.7408,
+        "macro_f1_supported_classes": 0.7408,
+        "weighted_f1": 0.8087,
+        "per_class": {
+          "0": {
+            "support": 181,
+            "precision": 0.9773,
+            "recall": 0.9503,
+            "f1": 0.9636
+          },
+          "1": {
+            "support": 179,
+            "precision": 0.6546,
+            "recall": 0.9106,
+            "f1": 0.7617
+          },
+          "2": {
+            "support": 189,
+            "precision": 0.6087,
+            "recall": 0.5926,
+            "f1": 0.6005
+          },
+          "3": {
+            "support": 199,
+            "precision": 0.7406,
+            "recall": 0.8894,
+            "f1": 0.8082
+          },
+          "4": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 0.9209,
+            "f1": 0.9588
+          },
+          "5": {
+            "support": 159,
+            "precision": 0.9726,
+            "recall": 0.8931,
+            "f1": 0.9311
+          },
+          "6": {
+            "support": 207,
+            "precision": 0.9623,
+            "recall": 0.7391,
+            "f1": 0.8361
+          },
+          "7": {
+            "support": 101,
+            "precision": 0.8333,
+            "recall": 0.7921,
+            "f1": 0.8122
+          },
+          "8": {
+            "support": 85,
+            "precision": 0.7407,
+            "recall": 0.7059,
+            "f1": 0.7229
+          },
+          "9": {
+            "support": 163,
+            "precision": 0.7551,
+            "recall": 0.681,
+            "f1": 0.7161
+          },
+          "10": {
+            "support": 294,
+            "precision": 0.7943,
+            "recall": 0.7619,
+            "f1": 0.7778
+          },
+          "11": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9493,
+        "test_n": 1935,
+        "chain_removed": 2828,
+        "removal_rate": 22.95,
+        "accuracy": 0.8098,
+        "macro_f1_12class": 0.7451,
+        "macro_f1_supported_classes": 0.7451,
+        "weighted_f1": 0.8135,
+        "per_class": {
+          "0": {
+            "support": 181,
+            "precision": 0.9609,
+            "recall": 0.9503,
+            "f1": 0.9556
+          },
+          "1": {
+            "support": 179,
+            "precision": 0.6542,
+            "recall": 0.8771,
+            "f1": 0.7494
+          },
+          "2": {
+            "support": 189,
+            "precision": 0.6031,
+            "recall": 0.619,
+            "f1": 0.611
+          },
+          "3": {
+            "support": 199,
+            "precision": 0.7349,
+            "recall": 0.9196,
+            "f1": 0.817
+          },
+          "4": {
+            "support": 177,
+            "precision": 0.994,
+            "recall": 0.9322,
+            "f1": 0.9621
+          },
+          "5": {
+            "support": 159,
+            "precision": 0.973,
+            "recall": 0.9057,
+            "f1": 0.9381
+          },
+          "6": {
+            "support": 207,
+            "precision": 0.956,
+            "recall": 0.7343,
+            "f1": 0.8306
+          },
+          "7": {
+            "support": 101,
+            "precision": 0.8587,
+            "recall": 0.7822,
+            "f1": 0.8187
+          },
+          "8": {
+            "support": 85,
+            "precision": 0.7945,
+            "recall": 0.6824,
+            "f1": 0.7342
+          },
+          "9": {
+            "support": 163,
+            "precision": 0.7832,
+            "recall": 0.6871,
+            "f1": 0.732
+          },
+          "10": {
+            "support": 294,
+            "precision": 0.8114,
+            "recall": 0.7755,
+            "f1": 0.793
+          },
+          "11": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9493,
+        "test_n": 1935,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8233,
+        "macro_f1_12class": 0.7567,
+        "macro_f1_supported_classes": 0.7567,
+        "weighted_f1": 0.8272,
+        "per_class": {
+          "0": {
+            "support": 181,
+            "precision": 0.9773,
+            "recall": 0.9503,
+            "f1": 0.9636
+          },
+          "1": {
+            "support": 179,
+            "precision": 0.6736,
+            "recall": 0.9106,
+            "f1": 0.7743
+          },
+          "2": {
+            "support": 189,
+            "precision": 0.6043,
+            "recall": 0.5979,
+            "f1": 0.6011
+          },
+          "3": {
+            "support": 199,
+            "precision": 0.8128,
+            "recall": 0.9598,
+            "f1": 0.8802
+          },
+          "4": {
+            "support": 177,
+            "precision": 0.9879,
+            "recall": 0.9209,
+            "f1": 0.9532
+          },
+          "5": {
+            "support": 159,
+            "precision": 0.9862,
+            "recall": 0.8994,
+            "f1": 0.9408
+          },
+          "6": {
+            "support": 207,
+            "precision": 0.9344,
+            "recall": 0.8261,
+            "f1": 0.8769
+          },
+          "7": {
+            "support": 101,
+            "precision": 0.8824,
+            "recall": 0.7426,
+            "f1": 0.8065
+          },
+          "8": {
+            "support": 85,
+            "precision": 0.8507,
+            "recall": 0.6706,
+            "f1": 0.75
+          },
+          "9": {
+            "support": 163,
+            "precision": 0.7733,
+            "recall": 0.7117,
+            "f1": 0.7412
+          },
+          "10": {
+            "support": 294,
+            "precision": 0.8063,
+            "recall": 0.7789,
+            "f1": 0.7924
+          },
+          "11": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "test_subject": 106,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12455,
+        "test_n": 1801,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.7568,
+        "macro_f1_12class": 0.688,
+        "macro_f1_supported_classes": 0.7506,
+        "weighted_f1": 0.7708,
+        "per_class": {
+          "0": {
+            "support": 199,
+            "precision": 1.0,
+            "recall": 0.9598,
+            "f1": 0.9795
+          },
+          "1": {
+            "support": 94,
+            "precision": 0.0514,
+            "recall": 0.0957,
+            "f1": 0.0669
+          },
+          "2": {
+            "support": 200,
+            "precision": 0.3684,
+            "recall": 0.315,
+            "f1": 0.3396
+          },
+          "3": {
+            "support": 262,
+            "precision": 0.7389,
+            "recall": 0.9504,
+            "f1": 0.8314
+          },
+          "4": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.8148,
+            "f1": 0.898
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9936,
+            "recall": 0.8864,
+            "f1": 0.9369
+          },
+          "6": {
+            "support": 223,
+            "precision": 0.9874,
+            "recall": 0.704,
+            "f1": 0.822
+          },
+          "7": {
+            "support": 136,
+            "precision": 0.9737,
+            "recall": 0.8162,
+            "f1": 0.888
+          },
+          "8": {
+            "support": 88,
+            "precision": 0.8971,
+            "recall": 0.6932,
+            "f1": 0.7821
+          },
+          "9": {
+            "support": 167,
+            "precision": 0.8462,
+            "recall": 0.8563,
+            "f1": 0.8512
+          },
+          "10": {
+            "support": 229,
+            "precision": 0.8445,
+            "recall": 0.8777,
+            "f1": 0.8608
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12455,
+        "test_n": 1801,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.6852,
+        "macro_f1_12class": 0.643,
+        "macro_f1_supported_classes": 0.7014,
+        "weighted_f1": 0.6977,
+        "per_class": {
+          "0": {
+            "support": 199,
+            "precision": 1.0,
+            "recall": 0.9598,
+            "f1": 0.9795
+          },
+          "1": {
+            "support": 94,
+            "precision": 0.1787,
+            "recall": 0.3936,
+            "f1": 0.2458
+          },
+          "2": {
+            "support": 200,
+            "precision": 0.442,
+            "recall": 0.305,
+            "f1": 0.3609
+          },
+          "3": {
+            "support": 262,
+            "precision": 0.6154,
+            "recall": 0.6412,
+            "f1": 0.628
+          },
+          "4": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.8148,
+            "f1": 0.898
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9938,
+            "recall": 0.9091,
+            "f1": 0.9496
+          },
+          "6": {
+            "support": 223,
+            "precision": 0.9271,
+            "recall": 0.3991,
+            "f1": 0.558
+          },
+          "7": {
+            "support": 136,
+            "precision": 0.3776,
+            "recall": 0.6691,
+            "f1": 0.4828
+          },
+          "8": {
+            "support": 88,
+            "precision": 0.9859,
+            "recall": 0.7955,
+            "f1": 0.8805
+          },
+          "9": {
+            "support": 167,
+            "precision": 0.8827,
+            "recall": 0.8563,
+            "f1": 0.8693
+          },
+          "10": {
+            "support": 229,
+            "precision": 0.8452,
+            "recall": 0.8821,
+            "f1": 0.8632
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9642,
+        "test_n": 1801,
+        "chain_removed": 2813,
+        "removal_rate": 22.59,
+        "accuracy": 0.6929,
+        "macro_f1_12class": 0.6496,
+        "macro_f1_supported_classes": 0.7087,
+        "weighted_f1": 0.7037,
+        "per_class": {
+          "0": {
+            "support": 199,
+            "precision": 0.9896,
+            "recall": 0.9598,
+            "f1": 0.9745
+          },
+          "1": {
+            "support": 94,
+            "precision": 0.2217,
+            "recall": 0.4787,
+            "f1": 0.303
+          },
+          "2": {
+            "support": 200,
+            "precision": 0.5037,
+            "recall": 0.34,
+            "f1": 0.406
+          },
+          "3": {
+            "support": 262,
+            "precision": 0.6414,
+            "recall": 0.5802,
+            "f1": 0.6092
+          },
+          "4": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9937,
+            "recall": 0.8977,
+            "f1": 0.9433
+          },
+          "6": {
+            "support": 223,
+            "precision": 0.8598,
+            "recall": 0.4126,
+            "f1": 0.5576
+          },
+          "7": {
+            "support": 136,
+            "precision": 0.3843,
+            "recall": 0.7574,
+            "f1": 0.5099
+          },
+          "8": {
+            "support": 88,
+            "precision": 0.9726,
+            "recall": 0.8068,
+            "f1": 0.882
+          },
+          "9": {
+            "support": 167,
+            "precision": 0.9038,
+            "recall": 0.8443,
+            "f1": 0.8731
+          },
+          "10": {
+            "support": 229,
+            "precision": 0.8273,
+            "recall": 0.8996,
+            "f1": 0.8619
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9642,
+        "test_n": 1801,
+        "chain_removed": 2813,
+        "removal_rate": 22.59,
+        "accuracy": 0.7046,
+        "macro_f1_12class": 0.6596,
+        "macro_f1_supported_classes": 0.7196,
+        "weighted_f1": 0.7134,
+        "per_class": {
+          "0": {
+            "support": 199,
+            "precision": 1.0,
+            "recall": 0.9598,
+            "f1": 0.9795
+          },
+          "1": {
+            "support": 94,
+            "precision": 0.2775,
+            "recall": 0.617,
+            "f1": 0.3828
+          },
+          "2": {
+            "support": 200,
+            "precision": 0.5769,
+            "recall": 0.375,
+            "f1": 0.4545
+          },
+          "3": {
+            "support": 262,
+            "precision": 0.6395,
+            "recall": 0.6298,
+            "f1": 0.6346
+          },
+          "4": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9938,
+            "recall": 0.9034,
+            "f1": 0.9464
+          },
+          "6": {
+            "support": 223,
+            "precision": 0.8842,
+            "recall": 0.3767,
+            "f1": 0.5283
+          },
+          "7": {
+            "support": 136,
+            "precision": 0.3731,
+            "recall": 0.7132,
+            "f1": 0.4899
+          },
+          "8": {
+            "support": 88,
+            "precision": 0.9726,
+            "recall": 0.8068,
+            "f1": 0.882
+          },
+          "9": {
+            "support": 167,
+            "precision": 0.8944,
+            "recall": 0.8623,
+            "f1": 0.878
+          },
+          "10": {
+            "support": 229,
+            "precision": 0.8395,
+            "recall": 0.8908,
+            "f1": 0.8644
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9642,
+        "test_n": 1801,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.673,
+        "macro_f1_12class": 0.6338,
+        "macro_f1_supported_classes": 0.6914,
+        "weighted_f1": 0.6862,
+        "per_class": {
+          "0": {
+            "support": 199,
+            "precision": 1.0,
+            "recall": 0.9497,
+            "f1": 0.9742
+          },
+          "1": {
+            "support": 94,
+            "precision": 0.1778,
+            "recall": 0.3404,
+            "f1": 0.2336
+          },
+          "2": {
+            "support": 200,
+            "precision": 0.4969,
+            "recall": 0.405,
+            "f1": 0.4463
+          },
+          "3": {
+            "support": 262,
+            "precision": 0.5794,
+            "recall": 0.5153,
+            "f1": 0.5455
+          },
+          "4": {
+            "support": 27,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "f1": 0.875
+          },
+          "5": {
+            "support": 176,
+            "precision": 0.9938,
+            "recall": 0.9091,
+            "f1": 0.9496
+          },
+          "6": {
+            "support": 223,
+            "precision": 0.8737,
+            "recall": 0.3722,
+            "f1": 0.522
+          },
+          "7": {
+            "support": 136,
+            "precision": 0.3462,
+            "recall": 0.7279,
+            "f1": 0.4692
+          },
+          "8": {
+            "support": 88,
+            "precision": 0.9718,
+            "recall": 0.7841,
+            "f1": 0.8679
+          },
+          "9": {
+            "support": 167,
+            "precision": 0.8875,
+            "recall": 0.8503,
+            "f1": 0.8685
+          },
+          "10": {
+            "support": 229,
+            "precision": 0.8306,
+            "recall": 0.8777,
+            "f1": 0.8535
+          },
+          "11": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "test_subject": 107,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        108,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 12228,
+        "test_n": 2028,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8003,
+        "macro_f1_12class": 0.8012,
+        "macro_f1_supported_classes": 0.8012,
+        "weighted_f1": 0.8056,
+        "per_class": {
+          "0": {
+            "support": 187,
+            "precision": 0.9731,
+            "recall": 0.9679,
+            "f1": 0.9705
+          },
+          "1": {
+            "support": 178,
+            "precision": 0.6667,
+            "recall": 0.8315,
+            "f1": 0.74
+          },
+          "2": {
+            "support": 196,
+            "precision": 0.4725,
+            "recall": 0.6582,
+            "f1": 0.5501
+          },
+          "3": {
+            "support": 245,
+            "precision": 0.9581,
+            "recall": 0.7469,
+            "f1": 0.8394
+          },
+          "4": {
+            "support": 128,
+            "precision": 0.9688,
+            "recall": 0.7266,
+            "f1": 0.8304
+          },
+          "5": {
+            "support": 198,
+            "precision": 0.9886,
+            "recall": 0.8788,
+            "f1": 0.9305
+          },
+          "6": {
+            "support": 224,
+            "precision": 0.7717,
+            "recall": 0.9509,
+            "f1": 0.852
+          },
+          "7": {
+            "support": 89,
+            "precision": 0.95,
+            "recall": 0.6404,
+            "f1": 0.7651
+          },
+          "8": {
+            "support": 72,
+            "precision": 0.8133,
+            "recall": 0.8472,
+            "f1": 0.8299
+          },
+          "9": {
+            "support": 188,
+            "precision": 0.841,
+            "recall": 0.8723,
+            "f1": 0.8564
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.852,
+            "recall": 0.6523,
+            "f1": 0.7389
+          },
+          "11": {
+            "support": 67,
+            "precision": 0.6463,
+            "recall": 0.791,
+            "f1": 0.7114
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 12228,
+        "test_n": 2028,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8205,
+        "macro_f1_12class": 0.8252,
+        "macro_f1_supported_classes": 0.8252,
+        "weighted_f1": 0.8265,
+        "per_class": {
+          "0": {
+            "support": 187,
+            "precision": 0.9945,
+            "recall": 0.9679,
+            "f1": 0.981
+          },
+          "1": {
+            "support": 178,
+            "precision": 0.5798,
+            "recall": 0.8371,
+            "f1": 0.6851
+          },
+          "2": {
+            "support": 196,
+            "precision": 0.3933,
+            "recall": 0.4796,
+            "f1": 0.4322
+          },
+          "3": {
+            "support": 245,
+            "precision": 0.9213,
+            "recall": 0.9551,
+            "f1": 0.9379
+          },
+          "4": {
+            "support": 128,
+            "precision": 0.9194,
+            "recall": 0.8906,
+            "f1": 0.9048
+          },
+          "5": {
+            "support": 198,
+            "precision": 0.9841,
+            "recall": 0.9394,
+            "f1": 0.9612
+          },
+          "6": {
+            "support": 224,
+            "precision": 0.9808,
+            "recall": 0.9107,
+            "f1": 0.9444
+          },
+          "7": {
+            "support": 89,
+            "precision": 0.8889,
+            "recall": 0.7191,
+            "f1": 0.795
+          },
+          "8": {
+            "support": 72,
+            "precision": 0.8514,
+            "recall": 0.875,
+            "f1": 0.863
+          },
+          "9": {
+            "support": 188,
+            "precision": 0.9274,
+            "recall": 0.883,
+            "f1": 0.9046
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.8265,
+            "recall": 0.6328,
+            "f1": 0.7168
+          },
+          "11": {
+            "support": 67,
+            "precision": 0.8704,
+            "recall": 0.7015,
+            "f1": 0.7769
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 9507,
+        "test_n": 2028,
+        "chain_removed": 2721,
+        "removal_rate": 22.25,
+        "accuracy": 0.8166,
+        "macro_f1_12class": 0.8214,
+        "macro_f1_supported_classes": 0.8214,
+        "weighted_f1": 0.8227,
+        "per_class": {
+          "0": {
+            "support": 187,
+            "precision": 0.9945,
+            "recall": 0.9679,
+            "f1": 0.981
+          },
+          "1": {
+            "support": 178,
+            "precision": 0.5551,
+            "recall": 0.7079,
+            "f1": 0.6222
+          },
+          "2": {
+            "support": 196,
+            "precision": 0.4095,
+            "recall": 0.4847,
+            "f1": 0.4439
+          },
+          "3": {
+            "support": 245,
+            "precision": 0.8897,
+            "recall": 0.9551,
+            "f1": 0.9213
+          },
+          "4": {
+            "support": 128,
+            "precision": 0.9127,
+            "recall": 0.8984,
+            "f1": 0.9055
+          },
+          "5": {
+            "support": 198,
+            "precision": 0.9538,
+            "recall": 0.9394,
+            "f1": 0.9466
+          },
+          "6": {
+            "support": 224,
+            "precision": 0.961,
+            "recall": 0.8795,
+            "f1": 0.9184
+          },
+          "7": {
+            "support": 89,
+            "precision": 0.9155,
+            "recall": 0.7303,
+            "f1": 0.8125
+          },
+          "8": {
+            "support": 72,
+            "precision": 0.84,
+            "recall": 0.875,
+            "f1": 0.8571
+          },
+          "9": {
+            "support": 188,
+            "precision": 0.9756,
+            "recall": 0.8511,
+            "f1": 0.9091
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.7908,
+            "recall": 0.7383,
+            "f1": 0.7636
+          },
+          "11": {
+            "support": 67,
+            "precision": 0.9184,
+            "recall": 0.6716,
+            "f1": 0.7759
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 9507,
+        "test_n": 2028,
+        "chain_removed": 2721,
+        "removal_rate": 22.25,
+        "accuracy": 0.819,
+        "macro_f1_12class": 0.8221,
+        "macro_f1_supported_classes": 0.8221,
+        "weighted_f1": 0.8241,
+        "per_class": {
+          "0": {
+            "support": 187,
+            "precision": 0.9945,
+            "recall": 0.9679,
+            "f1": 0.981
+          },
+          "1": {
+            "support": 178,
+            "precision": 0.5486,
+            "recall": 0.7921,
+            "f1": 0.6483
+          },
+          "2": {
+            "support": 196,
+            "precision": 0.4171,
+            "recall": 0.449,
+            "f1": 0.4324
+          },
+          "3": {
+            "support": 245,
+            "precision": 0.8966,
+            "recall": 0.9551,
+            "f1": 0.9249
+          },
+          "4": {
+            "support": 128,
+            "precision": 0.92,
+            "recall": 0.8984,
+            "f1": 0.9091
+          },
+          "5": {
+            "support": 198,
+            "precision": 0.9487,
+            "recall": 0.9343,
+            "f1": 0.9415
+          },
+          "6": {
+            "support": 224,
+            "precision": 0.9663,
+            "recall": 0.8973,
+            "f1": 0.9306
+          },
+          "7": {
+            "support": 89,
+            "precision": 0.9028,
+            "recall": 0.7303,
+            "f1": 0.8075
+          },
+          "8": {
+            "support": 72,
+            "precision": 0.8289,
+            "recall": 0.875,
+            "f1": 0.8514
+          },
+          "9": {
+            "support": 188,
+            "precision": 0.9691,
+            "recall": 0.8351,
+            "f1": 0.8971
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.8087,
+            "recall": 0.7266,
+            "f1": 0.7654
+          },
+          "11": {
+            "support": 67,
+            "precision": 0.9184,
+            "recall": 0.6716,
+            "f1": 0.7759
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 9507,
+        "test_n": 2028,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.818,
+        "macro_f1_12class": 0.8169,
+        "macro_f1_supported_classes": 0.8169,
+        "weighted_f1": 0.82,
+        "per_class": {
+          "0": {
+            "support": 187,
+            "precision": 0.9945,
+            "recall": 0.9626,
+            "f1": 0.9783
+          },
+          "1": {
+            "support": 178,
+            "precision": 0.529,
+            "recall": 0.8708,
+            "f1": 0.6582
+          },
+          "2": {
+            "support": 196,
+            "precision": 0.4104,
+            "recall": 0.3622,
+            "f1": 0.3848
+          },
+          "3": {
+            "support": 245,
+            "precision": 0.9206,
+            "recall": 0.9469,
+            "f1": 0.9336
+          },
+          "4": {
+            "support": 128,
+            "precision": 0.8984,
+            "recall": 0.8984,
+            "f1": 0.8984
+          },
+          "5": {
+            "support": 198,
+            "precision": 0.9788,
+            "recall": 0.9343,
+            "f1": 0.9561
+          },
+          "6": {
+            "support": 224,
+            "precision": 0.9626,
+            "recall": 0.9196,
+            "f1": 0.9406
+          },
+          "7": {
+            "support": 89,
+            "precision": 0.8784,
+            "recall": 0.7303,
+            "f1": 0.7975
+          },
+          "8": {
+            "support": 72,
+            "precision": 0.8052,
+            "recall": 0.8611,
+            "f1": 0.8322
+          },
+          "9": {
+            "support": 188,
+            "precision": 0.9116,
+            "recall": 0.8777,
+            "f1": 0.8943
+          },
+          "10": {
+            "support": 256,
+            "precision": 0.8203,
+            "recall": 0.6953,
+            "f1": 0.7526
+          },
+          "11": {
+            "support": 67,
+            "precision": 0.9184,
+            "recall": 0.6716,
+            "f1": 0.7759
+          }
+        }
+      },
+      "test_subject": 108,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        109
+      ]
+    },
+    {
+      "A_single_sensor": {
+        "description": "Chest IMU only",
+        "train_n": 14208,
+        "test_n": 48,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.375,
+        "macro_f1_12class": 0.0455,
+        "macro_f1_supported_classes": 0.5455,
+        "weighted_f1": 0.5455,
+        "per_class": {
+          "0": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "1": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "2": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "8": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "9": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "10": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "11": {
+            "support": 48,
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5455
+          }
+        }
+      },
+      "B_multi_naive": {
+        "description": "3 IMUs no chain check",
+        "train_n": 14208,
+        "test_n": 48,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8333,
+        "macro_f1_12class": 0.0758,
+        "macro_f1_supported_classes": 0.9091,
+        "weighted_f1": 0.9091,
+        "per_class": {
+          "0": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "1": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "2": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "8": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "9": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "10": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "11": {
+            "support": 48,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091
+          }
+        }
+      },
+      "C_chain_filtered": {
+        "description": "3 IMUs + chain filter",
+        "train_n": 10966,
+        "test_n": 48,
+        "chain_removed": 3242,
+        "removal_rate": 22.82,
+        "accuracy": 0.8542,
+        "macro_f1_12class": 0.0768,
+        "macro_f1_supported_classes": 0.9213,
+        "weighted_f1": 0.9213,
+        "per_class": {
+          "0": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "1": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "2": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "8": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "9": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "10": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "11": {
+            "support": 48,
+            "precision": 1.0,
+            "recall": 0.8542,
+            "f1": 0.9213
+          }
+        }
+      },
+      "D_chain_weighted": {
+        "description": "3 IMUs + filter + weights",
+        "train_n": 10966,
+        "test_n": 48,
+        "chain_removed": 3242,
+        "removal_rate": 22.82,
+        "accuracy": 0.8333,
+        "macro_f1_12class": 0.0758,
+        "macro_f1_supported_classes": 0.9091,
+        "weighted_f1": 0.9091,
+        "per_class": {
+          "0": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "1": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "2": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "8": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "9": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "10": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "11": {
+            "support": 48,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091
+          }
+        }
+      },
+      "E_random_class_matched": {
+        "description": "3 IMUs + random subset matched to chain-filter class counts",
+        "train_n": 10966,
+        "test_n": 48,
+        "chain_removed": 0,
+        "removal_rate": 0,
+        "accuracy": 0.8542,
+        "macro_f1_12class": 0.0768,
+        "macro_f1_supported_classes": 0.9213,
+        "weighted_f1": 0.9213,
+        "per_class": {
+          "0": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "1": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "2": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "3": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "4": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "5": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "6": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "7": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "8": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "9": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "10": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "11": {
+            "support": 48,
+            "precision": 1.0,
+            "recall": 0.8542,
+            "f1": 0.9213
+          }
+        }
+      },
+      "test_subject": 109,
+      "train_subjects": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
+    }
+  ],
+  "aggregated": {
+    "A_single_sensor": {
+      "mean_accuracy": 0.6711,
+      "std_accuracy": 0.1595,
+      "mean_macro_f1_12class": 0.5353,
+      "std_macro_f1_12class": 0.2304,
+      "mean_macro_f1_supported_classes": 0.67,
+      "std_macro_f1_supported_classes": 0.1425,
+      "mean_weighted_f1": 0.683,
+      "std_weighted_f1": 0.1514,
+      "n_folds": 9
+    },
+    "B_multi_naive": {
+      "mean_accuracy": 0.7575,
+      "std_accuracy": 0.0925,
+      "mean_macro_f1_12class": 0.587,
+      "std_macro_f1_12class": 0.2212,
+      "mean_macro_f1_supported_classes": 0.7655,
+      "std_macro_f1_supported_classes": 0.0999,
+      "mean_weighted_f1": 0.7644,
+      "std_weighted_f1": 0.1187,
+      "n_folds": 9
+    },
+    "C_chain_filtered": {
+      "mean_accuracy": 0.7554,
+      "std_accuracy": 0.0937,
+      "mean_macro_f1_12class": 0.5832,
+      "std_macro_f1_12class": 0.2182,
+      "mean_macro_f1_supported_classes": 0.763,
+      "std_macro_f1_supported_classes": 0.1029,
+      "mean_weighted_f1": 0.761,
+      "std_weighted_f1": 0.1206,
+      "n_folds": 9
+    },
+    "D_chain_weighted": {
+      "mean_accuracy": 0.7569,
+      "std_accuracy": 0.0884,
+      "mean_macro_f1_12class": 0.5862,
+      "std_macro_f1_12class": 0.2184,
+      "mean_macro_f1_supported_classes": 0.7653,
+      "std_macro_f1_supported_classes": 0.0984,
+      "mean_weighted_f1": 0.7639,
+      "std_weighted_f1": 0.115,
+      "n_folds": 9
+    },
+    "E_random_class_matched": {
+      "mean_accuracy": 0.7543,
+      "std_accuracy": 0.1005,
+      "mean_macro_f1_12class": 0.5798,
+      "std_macro_f1_12class": 0.2193,
+      "mean_macro_f1_supported_classes": 0.759,
+      "std_macro_f1_supported_classes": 0.1082,
+      "mean_weighted_f1": 0.7585,
+      "std_weighted_f1": 0.1262,
+      "n_folds": 9
+    }
+  },
+  "paired_comparisons": {
+    "B-A": {
+      "mean": 0.0517,
+      "std": 0.0658,
+      "n_paired_folds": 9
+    },
+    "C-B": {
+      "mean": -0.0038,
+      "std": 0.0074,
+      "n_paired_folds": 9
+    },
+    "D-C": {
+      "mean": 0.0029,
+      "std": 0.0041,
+      "n_paired_folds": 9
+    },
+    "D-A": {
+      "mean": 0.0509,
+      "std": 0.0633,
+      "n_paired_folds": 9
+    },
+    "C-E_random_matched": {
+      "mean": 0.0034,
+      "std": 0.0097,
+      "n_paired_folds": 9
+    },
+    "E-B_random_control": {
+      "mean": -0.0072,
+      "std": 0.0073,
+      "n_paired_folds": 9
+    }
+  },
+  "pooled_metrics": {
+    "A_single_sensor": {
+      "accuracy": 0.7035,
+      "macro_f1_12class": 0.7017,
+      "macro_f1_supported_classes": 0.7017,
+      "weighted_f1": 0.7046,
+      "per_class": {
+        "0": {
+          "support": 1494,
+          "precision": 0.9753,
+          "recall": 0.9237,
+          "f1": 0.9488
+        },
+        "1": {
+          "support": 1438,
+          "precision": 0.5486,
+          "recall": 0.628,
+          "f1": 0.5856
+        },
+        "2": {
+          "support": 1474,
+          "precision": 0.4763,
+          "recall": 0.443,
+          "f1": 0.4591
+        },
+        "3": {
+          "support": 1681,
+          "precision": 0.7759,
+          "recall": 0.6901,
+          "f1": 0.7305
+        },
+        "4": {
+          "support": 594,
+          "precision": 0.9141,
+          "recall": 0.6094,
+          "f1": 0.7313
+        },
+        "5": {
+          "support": 1095,
+          "precision": 0.665,
+          "recall": 0.7489,
+          "f1": 0.7045
+        },
+        "6": {
+          "support": 1303,
+          "precision": 0.8536,
+          "recall": 0.6262,
+          "f1": 0.7224
+        },
+        "7": {
+          "support": 897,
+          "precision": 0.5363,
+          "recall": 0.709,
+          "f1": 0.6107
+        },
+        "8": {
+          "support": 793,
+          "precision": 0.7045,
+          "recall": 0.6103,
+          "f1": 0.6541
+        },
+        "9": {
+          "support": 1357,
+          "precision": 0.7285,
+          "recall": 0.7929,
+          "f1": 0.7594
+        },
+        "10": {
+          "support": 1853,
+          "precision": 0.7243,
+          "recall": 0.8278,
+          "f1": 0.7726
+        },
+        "11": {
+          "support": 277,
+          "precision": 0.7428,
+          "recall": 0.7401,
+          "f1": 0.7414
+        }
+      },
+      "n_pooled_samples": 14256
+    },
+    "B_multi_naive": {
+      "accuracy": 0.7464,
+      "macro_f1_12class": 0.7656,
+      "macro_f1_supported_classes": 0.7656,
+      "weighted_f1": 0.7476,
+      "per_class": {
+        "0": {
+          "support": 1494,
+          "precision": 0.9738,
+          "recall": 0.9203,
+          "f1": 0.9463
+        },
+        "1": {
+          "support": 1438,
+          "precision": 0.5726,
+          "recall": 0.6662,
+          "f1": 0.6159
+        },
+        "2": {
+          "support": 1474,
+          "precision": 0.5143,
+          "recall": 0.4763,
+          "f1": 0.4945
+        },
+        "3": {
+          "support": 1681,
+          "precision": 0.8068,
+          "recall": 0.6782,
+          "f1": 0.7369
+        },
+        "4": {
+          "support": 594,
+          "precision": 0.9336,
+          "recall": 0.9226,
+          "f1": 0.928
+        },
+        "5": {
+          "support": 1095,
+          "precision": 0.8447,
+          "recall": 0.8795,
+          "f1": 0.8617
+        },
+        "6": {
+          "support": 1303,
+          "precision": 0.7949,
+          "recall": 0.6186,
+          "f1": 0.6957
+        },
+        "7": {
+          "support": 897,
+          "precision": 0.5649,
+          "recall": 0.7614,
+          "f1": 0.6486
+        },
+        "8": {
+          "support": 793,
+          "precision": 0.9289,
+          "recall": 0.7743,
+          "f1": 0.8446
+        },
+        "9": {
+          "support": 1357,
+          "precision": 0.7524,
+          "recall": 0.8128,
+          "f1": 0.7814
+        },
+        "10": {
+          "support": 1853,
+          "precision": 0.7388,
+          "recall": 0.8198,
+          "f1": 0.7772
+        },
+        "11": {
+          "support": 277,
+          "precision": 0.8846,
+          "recall": 0.8303,
+          "f1": 0.8566
+        }
+      },
+      "n_pooled_samples": 14256
+    },
+    "C_chain_filtered": {
+      "accuracy": 0.7411,
+      "macro_f1_12class": 0.7609,
+      "macro_f1_supported_classes": 0.7609,
+      "weighted_f1": 0.7418,
+      "per_class": {
+        "0": {
+          "support": 1494,
+          "precision": 0.9716,
+          "recall": 0.917,
+          "f1": 0.9435
+        },
+        "1": {
+          "support": 1438,
+          "precision": 0.5797,
+          "recall": 0.6168,
+          "f1": 0.5977
+        },
+        "2": {
+          "support": 1474,
+          "precision": 0.5106,
+          "recall": 0.4742,
+          "f1": 0.4917
+        },
+        "3": {
+          "support": 1681,
+          "precision": 0.7979,
+          "recall": 0.6692,
+          "f1": 0.7279
+        },
+        "4": {
+          "support": 594,
+          "precision": 0.9267,
+          "recall": 0.9158,
+          "f1": 0.9213
+        },
+        "5": {
+          "support": 1095,
+          "precision": 0.8519,
+          "recall": 0.8877,
+          "f1": 0.8694
+        },
+        "6": {
+          "support": 1303,
+          "precision": 0.7986,
+          "recall": 0.5932,
+          "f1": 0.6808
+        },
+        "7": {
+          "support": 897,
+          "precision": 0.5374,
+          "recall": 0.7848,
+          "f1": 0.638
+        },
+        "8": {
+          "support": 793,
+          "precision": 0.9094,
+          "recall": 0.7718,
+          "f1": 0.8349
+        },
+        "9": {
+          "support": 1357,
+          "precision": 0.7725,
+          "recall": 0.8106,
+          "f1": 0.7911
+        },
+        "10": {
+          "support": 1853,
+          "precision": 0.7104,
+          "recall": 0.8365,
+          "f1": 0.7683
+        },
+        "11": {
+          "support": 277,
+          "precision": 0.9087,
+          "recall": 0.8267,
+          "f1": 0.8658
+        }
+      },
+      "n_pooled_samples": 14256
+    },
+    "D_chain_weighted": {
+      "accuracy": 0.7451,
+      "macro_f1_12class": 0.7643,
+      "macro_f1_supported_classes": 0.7643,
+      "weighted_f1": 0.7458,
+      "per_class": {
+        "0": {
+          "support": 1494,
+          "precision": 0.9703,
+          "recall": 0.9197,
+          "f1": 0.9443
+        },
+        "1": {
+          "support": 1438,
+          "precision": 0.6004,
+          "recall": 0.6363,
+          "f1": 0.6178
+        },
+        "2": {
+          "support": 1474,
+          "precision": 0.5172,
+          "recall": 0.4796,
+          "f1": 0.4977
+        },
+        "3": {
+          "support": 1681,
+          "precision": 0.7902,
+          "recall": 0.6835,
+          "f1": 0.733
+        },
+        "4": {
+          "support": 594,
+          "precision": 0.9112,
+          "recall": 0.9158,
+          "f1": 0.9135
+        },
+        "5": {
+          "support": 1095,
+          "precision": 0.8816,
+          "recall": 0.884,
+          "f1": 0.8828
+        },
+        "6": {
+          "support": 1303,
+          "precision": 0.792,
+          "recall": 0.5932,
+          "f1": 0.6784
+        },
+        "7": {
+          "support": 897,
+          "precision": 0.5435,
+          "recall": 0.7737,
+          "f1": 0.6385
+        },
+        "8": {
+          "support": 793,
+          "precision": 0.9188,
+          "recall": 0.7705,
+          "f1": 0.8381
+        },
+        "9": {
+          "support": 1357,
+          "precision": 0.7679,
+          "recall": 0.8143,
+          "f1": 0.7904
+        },
+        "10": {
+          "support": 1853,
+          "precision": 0.7082,
+          "recall": 0.8381,
+          "f1": 0.7677
+        },
+        "11": {
+          "support": 277,
+          "precision": 0.916,
+          "recall": 0.8267,
+          "f1": 0.8691
+        }
+      },
+      "n_pooled_samples": 14256
+    },
+    "E_random_class_matched": {
+      "accuracy": 0.7397,
+      "macro_f1_12class": 0.7588,
+      "macro_f1_supported_classes": 0.7588,
+      "weighted_f1": 0.7404,
+      "per_class": {
+        "0": {
+          "support": 1494,
+          "precision": 0.9757,
+          "recall": 0.9143,
+          "f1": 0.944
+        },
+        "1": {
+          "support": 1438,
+          "precision": 0.5949,
+          "recall": 0.621,
+          "f1": 0.6077
+        },
+        "2": {
+          "support": 1474,
+          "precision": 0.5149,
+          "recall": 0.4579,
+          "f1": 0.4847
+        },
+        "3": {
+          "support": 1681,
+          "precision": 0.8014,
+          "recall": 0.6865,
+          "f1": 0.7395
+        },
+        "4": {
+          "support": 594,
+          "precision": 0.9083,
+          "recall": 0.9175,
+          "f1": 0.9129
+        },
+        "5": {
+          "support": 1095,
+          "precision": 0.8782,
+          "recall": 0.8758,
+          "f1": 0.877
+        },
+        "6": {
+          "support": 1303,
+          "precision": 0.8245,
+          "recall": 0.6055,
+          "f1": 0.6982
+        },
+        "7": {
+          "support": 897,
+          "precision": 0.5328,
+          "recall": 0.7703,
+          "f1": 0.6299
+        },
+        "8": {
+          "support": 793,
+          "precision": 0.9214,
+          "recall": 0.7541,
+          "f1": 0.8294
+        },
+        "9": {
+          "support": 1357,
+          "precision": 0.7218,
+          "recall": 0.8261,
+          "f1": 0.7704
+        },
+        "10": {
+          "support": 1853,
+          "precision": 0.6934,
+          "recall": 0.8225,
+          "f1": 0.7524
+        },
+        "11": {
+          "support": 277,
+          "precision": 0.8915,
+          "recall": 0.8303,
+          "f1": 0.8598
+        }
+      },
+      "n_pooled_samples": 14256
+    }
+  }
+}

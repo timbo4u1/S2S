@@ -1,0 +1,2995 @@
+{
+  "experiment": "PAT_PAMAP2_v1.8.0",
+  "version": "1.8.0",
+  "commit": "bafb53f1e9096d88345bce4a7ae093c98abb9c51",
+  "config": {
+    "window_size": 256,
+    "sampling_rate": 100.0,
+    "n_classes": 8,
+    "epochs": 60,
+    "random_seed": 42,
+    "min_tier_samples": 50,
+    "segment": "hand",
+    "accel_columns": [
+      4,
+      5,
+      6
+    ],
+    "gyro_columns": [
+      10,
+      11,
+      12
+    ]
+  },
+  "dataset": {
+    "data_dir": "/Users/timbo/S2S_data/pamap2",
+    "n_subjects": 8,
+    "subjects": [
+      "subject101",
+      "subject102",
+      "subject103",
+      "subject104",
+      "subject105",
+      "subject106",
+      "subject107",
+      "subject108"
+    ],
+    "subject_stats": {
+      "subject101": {
+        "status": "loaded",
+        "windows": 327,
+        "gyro_complete": 327,
+        "gyro_incomplete": 0
+      },
+      "subject102": {
+        "status": "loaded",
+        "windows": 481,
+        "gyro_complete": 481,
+        "gyro_incomplete": 0
+      },
+      "subject103": {
+        "status": "loaded",
+        "windows": 343,
+        "gyro_complete": 343,
+        "gyro_incomplete": 0
+      },
+      "subject104": {
+        "status": "loaded",
+        "windows": 475,
+        "gyro_complete": 475,
+        "gyro_incomplete": 0
+      },
+      "subject105": {
+        "status": "loaded",
+        "windows": 592,
+        "gyro_complete": 592,
+        "gyro_incomplete": 0
+      },
+      "subject106": {
+        "status": "loaded",
+        "windows": 549,
+        "gyro_complete": 549,
+        "gyro_incomplete": 0
+      },
+      "subject107": {
+        "status": "loaded",
+        "windows": 512,
+        "gyro_complete": 512,
+        "gyro_incomplete": 0
+      },
+      "subject108": {
+        "status": "loaded",
+        "windows": 486,
+        "gyro_complete": 486,
+        "gyro_incomplete": 0
+      },
+      "subject109": {
+        "status": "loaded",
+        "windows": 0,
+        "gyro_complete": 0,
+        "gyro_incomplete": 0
+      }
+    },
+    "total_windows": 3765
+  },
+  "evaluation": {
+    "method": "leave-one-subject-out",
+    "n_folds": 8,
+    "fold_details": [
+      {
+        "test_subject": "subject101",
+        "calibration_subjects": [
+          "subject102",
+          "subject103"
+        ],
+        "training_subjects": [
+          "subject104",
+          "subject105",
+          "subject106",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2614,
+        "n_cal": 824,
+        "n_test": 327,
+        "global_temp": 2.3000000000000003,
+        "tier_temps": {
+          "BRONZE": 1.2000000000000002,
+          "SILVER": 3.0000000000000004,
+          "REJECTED": 1.6
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.5718654434250765,
+            "macro_f1": 0.29852831450392425,
+            "balanced_accuracy": 0.5576472962066181,
+            "nll": 3.203237219319365,
+            "brier_score": 0.7415645273819423,
+            "ece": 0.31676571473210724,
+            "mean_entropy": 0.4674380276082247,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                69,
+                26,
+                7,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                12,
+                44,
+                28,
+                2,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                3,
+                16,
+                50,
+                0,
+                0,
+                3,
+                0,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                4,
+                29,
+                0,
+                1,
+                0,
+                24
+              ]
+            ],
+            "class_support": {
+              "LYING": 105,
+              "SITTING": 88,
+              "STANDING": 75,
+              "WALKING": 0,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 59
+            },
+            "n_samples": 327
+          },
+          "B": {
+            "top1_accuracy": 0.5718654434250765,
+            "macro_f1": 0.29852831450392425,
+            "balanced_accuracy": 0.5576472962066181,
+            "nll": 2.2858011788436765,
+            "brier_score": 0.6838962401150992,
+            "ece": 0.19293968391299632,
+            "mean_entropy": 1.1247958839783527,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                69,
+                26,
+                7,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                12,
+                44,
+                28,
+                2,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                3,
+                16,
+                50,
+                0,
+                0,
+                3,
+                0,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                4,
+                29,
+                0,
+                1,
+                0,
+                24
+              ]
+            ],
+            "class_support": {
+              "LYING": 105,
+              "SITTING": 88,
+              "STANDING": 75,
+              "WALKING": 0,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 59
+            },
+            "n_samples": 327
+          },
+          "C": {
+            "top1_accuracy": 0.5718654434250765,
+            "macro_f1": 0.29852831450392425,
+            "balanced_accuracy": 0.5576472962066181,
+            "nll": 2.47752356718574,
+            "brier_score": 0.6623933132191293,
+            "ece": 0.19721924879840508,
+            "mean_entropy": 0.9676590742080555,
+            "tier_metrics": {
+              "SILVER": {
+                "count": 130,
+                "error_rate": 0.6153846153846154,
+                "mean_nll": 2.0122886996146216,
+                "mean_entropy": 1.2964691209349652
+              },
+              "BRONZE": {
+                "count": 47,
+                "error_rate": 0.44680851063829785,
+                "mean_nll": 2.288863661391015,
+                "mean_entropy": 0.5054637692300373
+              },
+              "REJECTED": {
+                "count": 150,
+                "error_rate": 0.26,
+                "mean_nll": 2.9398405562297225,
+                "mean_entropy": 0.8275115626045124
+              }
+            },
+            "confusion_matrix": [
+              [
+                69,
+                26,
+                7,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                12,
+                44,
+                28,
+                2,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                3,
+                16,
+                50,
+                0,
+                0,
+                3,
+                0,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                4,
+                29,
+                0,
+                1,
+                0,
+                24
+              ]
+            ],
+            "class_support": {
+              "LYING": 105,
+              "SITTING": 88,
+              "STANDING": 75,
+              "WALKING": 0,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 59
+            },
+            "n_samples": 327
+          }
+        }
+      },
+      {
+        "test_subject": "subject102",
+        "calibration_subjects": [
+          "subject101",
+          "subject103"
+        ],
+        "training_subjects": [
+          "subject104",
+          "subject105",
+          "subject106",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2614,
+        "n_cal": 670,
+        "n_test": 481,
+        "global_temp": 4.1,
+        "tier_temps": {
+          "BRONZE": 3.8000000000000003,
+          "SILVER": 4.1,
+          "REJECTED": 4.3999999999999995
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.7983367983367984,
+            "macro_f1": 0.7187689005197712,
+            "balanced_accuracy": 0.7185953493980646,
+            "nll": 1.2214505404839255,
+            "brier_score": 0.35208507643584036,
+            "ece": 0.12467311926020172,
+            "mean_entropy": 0.326630222030767,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                77,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                2,
+                62,
+                15,
+                0,
+                1,
+                2,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                94,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                16,
+                0,
+                0,
+                0,
+                3
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                1,
+                0,
+                0,
+                92,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                5,
+                0,
+                0,
+                5,
+                2
+              ],
+              [
+                1,
+                4,
+                5,
+                23,
+                0,
+                0,
+                0,
+                33
+              ]
+            ],
+            "class_support": {
+              "LYING": 91,
+              "SITTING": 86,
+              "STANDING": 96,
+              "WALKING": 22,
+              "RUNNING": 7,
+              "CYCLING": 97,
+              "NORDIC_WALK": 16,
+              "STAIRS_UP": 66
+            },
+            "n_samples": 481
+          },
+          "B": {
+            "top1_accuracy": 0.7983367983367984,
+            "macro_f1": 0.7187689005197712,
+            "balanced_accuracy": 0.7185953493980646,
+            "nll": 1.042084469016571,
+            "brier_score": 0.47944575901041264,
+            "ece": 0.31580576903809765,
+            "mean_entropy": 1.4669455539360745,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                77,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                2,
+                62,
+                15,
+                0,
+                1,
+                2,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                94,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                16,
+                0,
+                0,
+                0,
+                3
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                1,
+                0,
+                0,
+                92,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                5,
+                0,
+                0,
+                5,
+                2
+              ],
+              [
+                1,
+                4,
+                5,
+                23,
+                0,
+                0,
+                0,
+                33
+              ]
+            ],
+            "class_support": {
+              "LYING": 91,
+              "SITTING": 86,
+              "STANDING": 96,
+              "WALKING": 22,
+              "RUNNING": 7,
+              "CYCLING": 97,
+              "NORDIC_WALK": 16,
+              "STAIRS_UP": 66
+            },
+            "n_samples": 481
+          },
+          "C": {
+            "top1_accuracy": 0.7983367983367984,
+            "macro_f1": 0.7187689005197712,
+            "balanced_accuracy": 0.7185953493980646,
+            "nll": 1.0379316826231908,
+            "brier_score": 0.4776053283665923,
+            "ece": 0.31215560966261385,
+            "mean_entropy": 1.453214780131862,
+            "tier_metrics": {
+              "BRONZE": {
+                "count": 180,
+                "error_rate": 0.12777777777777777,
+                "mean_nll": 0.8732705990337539,
+                "mean_entropy": 1.4106048792455261
+              },
+              "SILVER": {
+                "count": 193,
+                "error_rate": 0.36787564766839376,
+                "mean_nll": 1.2337331896467851,
+                "mean_entropy": 1.3640851751211238
+              },
+              "REJECTED": {
+                "count": 108,
+                "error_rate": 0.02777777777777779,
+                "mean_nll": 0.9624622769800885,
+                "mean_entropy": 1.6835091868597596
+              }
+            },
+            "confusion_matrix": [
+              [
+                77,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              [
+                2,
+                62,
+                15,
+                0,
+                1,
+                2,
+                2,
+                2
+              ],
+              [
+                0,
+                0,
+                94,
+                0,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                3,
+                16,
+                0,
+                0,
+                0,
+                3
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                1,
+                0,
+                0,
+                92,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                2,
+                5,
+                0,
+                0,
+                5,
+                2
+              ],
+              [
+                1,
+                4,
+                5,
+                23,
+                0,
+                0,
+                0,
+                33
+              ]
+            ],
+            "class_support": {
+              "LYING": 91,
+              "SITTING": 86,
+              "STANDING": 96,
+              "WALKING": 22,
+              "RUNNING": 7,
+              "CYCLING": 97,
+              "NORDIC_WALK": 16,
+              "STAIRS_UP": 66
+            },
+            "n_samples": 481
+          }
+        }
+      },
+      {
+        "test_subject": "subject103",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject104",
+          "subject105",
+          "subject106",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2614,
+        "n_cal": 808,
+        "n_test": 343,
+        "global_temp": 3.5000000000000004,
+        "tier_temps": {
+          "BRONZE": 2.7,
+          "SILVER": 3.7,
+          "REJECTED": 3.9000000000000004
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.7055393586005831,
+            "macro_f1": 0.41803742799066174,
+            "balanced_accuracy": 0.6684618331223733,
+            "nll": 1.6761870897557574,
+            "brier_score": 0.558402154830356,
+            "ece": 0.24487732626820846,
+            "mean_entropy": 0.42200254162865836,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                49,
+                6,
+                31,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                103,
+                7,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                4,
+                12,
+                51,
+                0,
+                0,
+                2,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                3,
+                26,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                7,
+                14,
+                5,
+                0,
+                0,
+                13
+              ]
+            ],
+            "class_support": {
+              "LYING": 86,
+              "SITTING": 112,
+              "STANDING": 74,
+              "WALKING": 31,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 40
+            },
+            "n_samples": 343
+          },
+          "B": {
+            "top1_accuracy": 0.7055393586005831,
+            "macro_f1": 0.41803742799066174,
+            "balanced_accuracy": 0.6684618331223733,
+            "nll": 1.2041942978400775,
+            "brier_score": 0.5830635901041507,
+            "ece": 0.2863219726672615,
+            "mean_entropy": 1.4428968198127532,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                49,
+                6,
+                31,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                103,
+                7,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                4,
+                12,
+                51,
+                0,
+                0,
+                2,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                3,
+                26,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                7,
+                14,
+                5,
+                0,
+                0,
+                13
+              ]
+            ],
+            "class_support": {
+              "LYING": 86,
+              "SITTING": 112,
+              "STANDING": 74,
+              "WALKING": 31,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 40
+            },
+            "n_samples": 343
+          },
+          "C": {
+            "top1_accuracy": 0.7055393586005831,
+            "macro_f1": 0.41803742799066174,
+            "balanced_accuracy": 0.6684618331223733,
+            "nll": 1.1991252992474541,
+            "brier_score": 0.5800758328458192,
+            "ece": 0.26759728001623956,
+            "mean_entropy": 1.439594835197282,
+            "tier_metrics": {
+              "SILVER": {
+                "count": 155,
+                "error_rate": 0.41290322580645167,
+                "mean_nll": 1.3431109027888257,
+                "mean_entropy": 1.3665271096684775
+              },
+              "REJECTED": {
+                "count": 119,
+                "error_rate": 0.19327731092436973,
+                "mean_nll": 1.1800182574583546,
+                "mean_entropy": 1.6384333496538
+              },
+              "BRONZE": {
+                "count": 69,
+                "error_rate": 0.2028985507246377,
+                "mean_nll": 0.9086321024936912,
+                "mean_entropy": 1.2608080850036447
+              }
+            },
+            "confusion_matrix": [
+              [
+                49,
+                6,
+                31,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                103,
+                7,
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                4,
+                12,
+                51,
+                0,
+                0,
+                2,
+                0,
+                5
+              ],
+              [
+                0,
+                1,
+                3,
+                26,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                7,
+                14,
+                5,
+                0,
+                0,
+                13
+              ]
+            ],
+            "class_support": {
+              "LYING": 86,
+              "SITTING": 112,
+              "STANDING": 74,
+              "WALKING": 31,
+              "RUNNING": 0,
+              "CYCLING": 0,
+              "NORDIC_WALK": 0,
+              "STAIRS_UP": 40
+            },
+            "n_samples": 343
+          }
+        }
+      },
+      {
+        "test_subject": "subject104",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject103",
+          "subject105",
+          "subject106",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2482,
+        "n_cal": 808,
+        "n_test": 475,
+        "global_temp": 3.4000000000000004,
+        "tier_temps": {
+          "BRONZE": 3.0000000000000004,
+          "SILVER": 3.4000000000000004,
+          "REJECTED": 3.9000000000000004
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.8442105263157895,
+            "macro_f1": 0.7131318722318192,
+            "balanced_accuracy": 0.7931102203722445,
+            "nll": 0.7623930101033795,
+            "brier_score": 0.2546312458300733,
+            "ece": 0.07652548685864123,
+            "mean_entropy": 0.23575948108355552,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                77,
+                3,
+                8,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                89,
+                3,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                81,
+                1,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                6,
+                11,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                17,
+                0,
+                0,
+                69,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                2,
+                0,
+                1,
+                22,
+                4
+              ],
+              [
+                1,
+                3,
+                5,
+                1,
+                0,
+                2,
+                0,
+                52
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 95,
+              "STANDING": 86,
+              "WALKING": 21,
+              "RUNNING": 0,
+              "CYCLING": 88,
+              "NORDIC_WALK": 32,
+              "STAIRS_UP": 64
+            },
+            "n_samples": 475
+          },
+          "B": {
+            "top1_accuracy": 0.8442105263157895,
+            "macro_f1": 0.7131318722318192,
+            "balanced_accuracy": 0.7931102203722445,
+            "nll": 0.7778995686654346,
+            "brier_score": 0.33511283378242096,
+            "ece": 0.2616055506510768,
+            "mean_entropy": 1.2778038038534163,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                77,
+                3,
+                8,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                89,
+                3,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                81,
+                1,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                6,
+                11,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                17,
+                0,
+                0,
+                69,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                2,
+                0,
+                1,
+                22,
+                4
+              ],
+              [
+                1,
+                3,
+                5,
+                1,
+                0,
+                2,
+                0,
+                52
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 95,
+              "STANDING": 86,
+              "WALKING": 21,
+              "RUNNING": 0,
+              "CYCLING": 88,
+              "NORDIC_WALK": 32,
+              "STAIRS_UP": 64
+            },
+            "n_samples": 475
+          },
+          "C": {
+            "top1_accuracy": 0.8442105263157895,
+            "macro_f1": 0.7131318722318192,
+            "balanced_accuracy": 0.7931102203722445,
+            "nll": 0.7768573795857633,
+            "brier_score": 0.33499191709409604,
+            "ece": 0.26133701017150635,
+            "mean_entropy": 1.2660489023802293,
+            "tier_metrics": {
+              "BRONZE": {
+                "count": 163,
+                "error_rate": 0.14110429447852757,
+                "mean_nll": 0.7058394841883077,
+                "mean_entropy": 1.170343388603789
+              },
+              "REJECTED": {
+                "count": 105,
+                "error_rate": 0.04761904761904767,
+                "mean_nll": 0.6163116356603415,
+                "mean_entropy": 1.3232450690593482
+              },
+              "SILVER": {
+                "count": 207,
+                "error_rate": 0.2222222222222222,
+                "mean_nll": 0.9142159306096983,
+                "mean_entropy": 1.3123986668452163
+              }
+            },
+            "confusion_matrix": [
+              [
+                77,
+                3,
+                8,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                89,
+                3,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                81,
+                1,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                4,
+                6,
+                11,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                17,
+                0,
+                0,
+                69,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                2,
+                0,
+                1,
+                22,
+                4
+              ],
+              [
+                1,
+                3,
+                5,
+                1,
+                0,
+                2,
+                0,
+                52
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 95,
+              "STANDING": 86,
+              "WALKING": 21,
+              "RUNNING": 0,
+              "CYCLING": 88,
+              "NORDIC_WALK": 32,
+              "STAIRS_UP": 64
+            },
+            "n_samples": 475
+          }
+        }
+      },
+      {
+        "test_subject": "subject105",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject103",
+          "subject104",
+          "subject106",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2365,
+        "n_cal": 808,
+        "n_test": 592,
+        "global_temp": 2.0,
+        "tier_temps": {
+          "BRONZE": 1.3000000000000003,
+          "SILVER": 2.5000000000000004,
+          "REJECTED": 1.4000000000000001
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.6199324324324325,
+            "macro_f1": 0.6164800782421173,
+            "balanced_accuracy": 0.6249329821709998,
+            "nll": 1.83721455261066,
+            "brier_score": 0.5967378663396686,
+            "ece": 0.26808763618800385,
+            "mean_entropy": 0.31976115670598576,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                2,
+                80,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                56,
+                27,
+                2,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                3,
+                9,
+                54,
+                8,
+                0,
+                1,
+                0,
+                6
+              ],
+              [
+                0,
+                1,
+                8,
+                13,
+                0,
+                0,
+                0,
+                7
+              ],
+              [
+                5,
+                2,
+                1,
+                0,
+                59,
+                4,
+                0,
+                4
+              ],
+              [
+                3,
+                11,
+                2,
+                0,
+                0,
+                73,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                71,
+                0
+              ],
+              [
+                1,
+                0,
+                11,
+                0,
+                0,
+                0,
+                0,
+                39
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 102,
+              "STANDING": 81,
+              "WALKING": 29,
+              "RUNNING": 75,
+              "CYCLING": 91,
+              "NORDIC_WALK": 74,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 592
+          },
+          "B": {
+            "top1_accuracy": 0.6199324324324325,
+            "macro_f1": 0.6164800782421173,
+            "balanced_accuracy": 0.6249329821709998,
+            "nll": 1.1960211643085348,
+            "brier_score": 0.48675831398212016,
+            "ece": 0.1307724093776598,
+            "mean_entropy": 0.775220960536495,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                2,
+                80,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                56,
+                27,
+                2,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                3,
+                9,
+                54,
+                8,
+                0,
+                1,
+                0,
+                6
+              ],
+              [
+                0,
+                1,
+                8,
+                13,
+                0,
+                0,
+                0,
+                7
+              ],
+              [
+                5,
+                2,
+                1,
+                0,
+                59,
+                4,
+                0,
+                4
+              ],
+              [
+                3,
+                11,
+                2,
+                0,
+                0,
+                73,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                71,
+                0
+              ],
+              [
+                1,
+                0,
+                11,
+                0,
+                0,
+                0,
+                0,
+                39
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 102,
+              "STANDING": 81,
+              "WALKING": 29,
+              "RUNNING": 75,
+              "CYCLING": 91,
+              "NORDIC_WALK": 74,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 592
+          },
+          "C": {
+            "top1_accuracy": 0.6199324324324325,
+            "macro_f1": 0.6164800782421173,
+            "balanced_accuracy": 0.6249329821709998,
+            "nll": 1.3265186419620303,
+            "brier_score": 0.5159270773583838,
+            "ece": 0.12704996739343805,
+            "mean_entropy": 0.7443162790908328,
+            "tier_metrics": {
+              "BRONZE": {
+                "count": 110,
+                "error_rate": 0.38181818181818183,
+                "mean_nll": 2.588256573350189,
+                "mean_entropy": 0.4693487790118051
+              },
+              "SILVER": {
+                "count": 374,
+                "error_rate": 0.30213903743315507,
+                "mean_nll": 0.9092600559413453,
+                "mean_entropy": 0.8271549619136792
+              },
+              "REJECTED": {
+                "count": 108,
+                "error_rate": 0.6481481481481481,
+                "mean_nll": 1.4863662226938699,
+                "mean_entropy": 0.7375084793959117
+              }
+            },
+            "confusion_matrix": [
+              [
+                2,
+                80,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                56,
+                27,
+                2,
+                0,
+                0,
+                0,
+                5
+              ],
+              [
+                3,
+                9,
+                54,
+                8,
+                0,
+                1,
+                0,
+                6
+              ],
+              [
+                0,
+                1,
+                8,
+                13,
+                0,
+                0,
+                0,
+                7
+              ],
+              [
+                5,
+                2,
+                1,
+                0,
+                59,
+                4,
+                0,
+                4
+              ],
+              [
+                3,
+                11,
+                2,
+                0,
+                0,
+                73,
+                1,
+                1
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                71,
+                0
+              ],
+              [
+                1,
+                0,
+                11,
+                0,
+                0,
+                0,
+                0,
+                39
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 102,
+              "STANDING": 81,
+              "WALKING": 29,
+              "RUNNING": 75,
+              "CYCLING": 91,
+              "NORDIC_WALK": 74,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 592
+          }
+        }
+      },
+      {
+        "test_subject": "subject106",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject103",
+          "subject104",
+          "subject105",
+          "subject107",
+          "subject108"
+        ],
+        "n_train": 2408,
+        "n_cal": 808,
+        "n_test": 549,
+        "global_temp": 3.5000000000000004,
+        "tier_temps": {
+          "BRONZE": 2.6,
+          "SILVER": 4.0,
+          "REJECTED": 3.1
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.8087431693989071,
+            "macro_f1": 0.8069672628837035,
+            "balanced_accuracy": 0.8128836252077973,
+            "nll": 0.8645604332123153,
+            "brier_score": 0.2958271220317259,
+            "ece": 0.0878665742025786,
+            "mean_entropy": 0.2742906168939251,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                81,
+                2,
+                3,
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                64,
+                4,
+                0,
+                1,
+                13,
+                3,
+                1
+              ],
+              [
+                16,
+                15,
+                35,
+                2,
+                0,
+                9,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                3,
+                45,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                1,
+                25,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0,
+                1,
+                75,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                79,
+                1
+              ],
+              [
+                0,
+                1,
+                6,
+                3,
+                1,
+                0,
+                0,
+                40
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 86,
+              "STANDING": 82,
+              "WALKING": 49,
+              "RUNNING": 31,
+              "CYCLING": 80,
+              "NORDIC_WALK": 81,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 549
+          },
+          "B": {
+            "top1_accuracy": 0.8087431693989071,
+            "macro_f1": 0.8069672628837035,
+            "balanced_accuracy": 0.8128836252077973,
+            "nll": 0.7154404557397569,
+            "brier_score": 0.32005582163361995,
+            "ece": 0.16001856766902445,
+            "mean_entropy": 1.0078003409851028,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                81,
+                2,
+                3,
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                64,
+                4,
+                0,
+                1,
+                13,
+                3,
+                1
+              ],
+              [
+                16,
+                15,
+                35,
+                2,
+                0,
+                9,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                3,
+                45,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                1,
+                25,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0,
+                1,
+                75,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                79,
+                1
+              ],
+              [
+                0,
+                1,
+                6,
+                3,
+                1,
+                0,
+                0,
+                40
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 86,
+              "STANDING": 82,
+              "WALKING": 49,
+              "RUNNING": 31,
+              "CYCLING": 80,
+              "NORDIC_WALK": 81,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 549
+          },
+          "C": {
+            "top1_accuracy": 0.8087431693989071,
+            "macro_f1": 0.8069672628837035,
+            "balanced_accuracy": 0.8128836252077973,
+            "nll": 0.7194408791673069,
+            "brier_score": 0.3222473390023113,
+            "ece": 0.1557281209948682,
+            "mean_entropy": 1.0096339646876875,
+            "tier_metrics": {
+              "BRONZE": {
+                "count": 96,
+                "error_rate": 0.27083333333333337,
+                "mean_nll": 0.9209269226396053,
+                "mean_entropy": 1.009082685301474
+              },
+              "SILVER": {
+                "count": 339,
+                "error_rate": 0.19174041297935107,
+                "mean_nll": 0.7253296390289998,
+                "mean_entropy": 1.0447859414289415
+              },
+              "REJECTED": {
+                "count": 114,
+                "error_rate": 0.1228070175438597,
+                "mean_nll": 0.5322571092861274,
+                "mean_entropy": 0.9055673217560322
+              }
+            },
+            "confusion_matrix": [
+              [
+                81,
+                2,
+                3,
+                1,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                64,
+                4,
+                0,
+                1,
+                13,
+                3,
+                1
+              ],
+              [
+                16,
+                15,
+                35,
+                2,
+                0,
+                9,
+                0,
+                5
+              ],
+              [
+                0,
+                0,
+                3,
+                45,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                5,
+                1,
+                25,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0,
+                1,
+                75,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                79,
+                1
+              ],
+              [
+                0,
+                1,
+                6,
+                3,
+                1,
+                0,
+                0,
+                40
+              ]
+            ],
+            "class_support": {
+              "LYING": 89,
+              "SITTING": 86,
+              "STANDING": 82,
+              "WALKING": 49,
+              "RUNNING": 31,
+              "CYCLING": 80,
+              "NORDIC_WALK": 81,
+              "STAIRS_UP": 51
+            },
+            "n_samples": 549
+          }
+        }
+      },
+      {
+        "test_subject": "subject107",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject103",
+          "subject104",
+          "subject105",
+          "subject106",
+          "subject108"
+        ],
+        "n_train": 2445,
+        "n_cal": 808,
+        "n_test": 512,
+        "global_temp": 3.4000000000000004,
+        "tier_temps": {
+          "BRONZE": 3.2,
+          "SILVER": 3.3000000000000003,
+          "REJECTED": 3.9000000000000004
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.630859375,
+            "macro_f1": 0.6435553954762466,
+            "balanced_accuracy": 0.6674447044611475,
+            "nll": 1.1222239556990663,
+            "brier_score": 0.5305993456235023,
+            "ece": 0.2033570322015104,
+            "mean_entropy": 0.46848768670090335,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                3,
+                94,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                3,
+                40,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                33,
+                1,
+                36,
+                1,
+                0,
+                0,
+                1,
+                22
+              ],
+              [
+                1,
+                0,
+                1,
+                14,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                86,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                91,
+                0
+              ],
+              [
+                2,
+                0,
+                3,
+                1,
+                0,
+                5,
+                6,
+                50
+              ]
+            ],
+            "class_support": {
+              "LYING": 100,
+              "SITTING": 44,
+              "STANDING": 94,
+              "WALKING": 19,
+              "RUNNING": 5,
+              "CYCLING": 89,
+              "NORDIC_WALK": 94,
+              "STAIRS_UP": 67
+            },
+            "n_samples": 512
+          },
+          "B": {
+            "top1_accuracy": 0.630859375,
+            "macro_f1": 0.6435553954762466,
+            "balanced_accuracy": 0.6674447044611475,
+            "nll": 0.9347010913060605,
+            "brier_score": 0.43201286634141983,
+            "ece": 0.16233521015162264,
+            "mean_entropy": 1.1649630600912015,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                3,
+                94,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                3,
+                40,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                33,
+                1,
+                36,
+                1,
+                0,
+                0,
+                1,
+                22
+              ],
+              [
+                1,
+                0,
+                1,
+                14,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                86,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                91,
+                0
+              ],
+              [
+                2,
+                0,
+                3,
+                1,
+                0,
+                5,
+                6,
+                50
+              ]
+            ],
+            "class_support": {
+              "LYING": 100,
+              "SITTING": 44,
+              "STANDING": 94,
+              "WALKING": 19,
+              "RUNNING": 5,
+              "CYCLING": 89,
+              "NORDIC_WALK": 94,
+              "STAIRS_UP": 67
+            },
+            "n_samples": 512
+          },
+          "C": {
+            "top1_accuracy": 0.630859375,
+            "macro_f1": 0.6435553954762466,
+            "balanced_accuracy": 0.6674447044611475,
+            "nll": 0.9298624848726823,
+            "brier_score": 0.42760943343086566,
+            "ece": 0.15082246268273608,
+            "mean_entropy": 1.167859960073871,
+            "tier_metrics": {
+              "BRONZE": {
+                "count": 121,
+                "error_rate": 0.31404958677685946,
+                "mean_nll": 0.8485723922452377,
+                "mean_entropy": 1.1743846495083594
+              },
+              "SILVER": {
+                "count": 260,
+                "error_rate": 0.19999999999999996,
+                "mean_nll": 0.6455227559898854,
+                "mean_entropy": 0.8899976776238306
+              },
+              "REJECTED": {
+                "count": 131,
+                "error_rate": 0.7557251908396947,
+                "mean_nll": 1.5692856201203766,
+                "mean_entropy": 1.71331573118408
+              }
+            },
+            "confusion_matrix": [
+              [
+                3,
+                94,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2
+              ],
+              [
+                3,
+                40,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                33,
+                1,
+                36,
+                1,
+                0,
+                0,
+                1,
+                22
+              ],
+              [
+                1,
+                0,
+                1,
+                14,
+                0,
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                86,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                91,
+                0
+              ],
+              [
+                2,
+                0,
+                3,
+                1,
+                0,
+                5,
+                6,
+                50
+              ]
+            ],
+            "class_support": {
+              "LYING": 100,
+              "SITTING": 44,
+              "STANDING": 94,
+              "WALKING": 19,
+              "RUNNING": 5,
+              "CYCLING": 89,
+              "NORDIC_WALK": 94,
+              "STAIRS_UP": 67
+            },
+            "n_samples": 512
+          }
+        }
+      },
+      {
+        "test_subject": "subject108",
+        "calibration_subjects": [
+          "subject101",
+          "subject102"
+        ],
+        "training_subjects": [
+          "subject103",
+          "subject104",
+          "subject105",
+          "subject106",
+          "subject107"
+        ],
+        "n_train": 2471,
+        "n_cal": 808,
+        "n_test": 486,
+        "global_temp": 3.2,
+        "tier_temps": {
+          "BRONZE": 3.0000000000000004,
+          "SILVER": 3.4000000000000004,
+          "REJECTED": 3.0000000000000004
+        },
+        "results": {
+          "A": {
+            "top1_accuracy": 0.6666666666666666,
+            "macro_f1": 0.519585849518715,
+            "balanced_accuracy": 0.5486226583029029,
+            "nll": 3.3065469607306563,
+            "brier_score": 0.5818019784227637,
+            "ece": 0.2514671882118762,
+            "mean_entropy": 0.227596082824022,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                87,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                73,
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                3,
+                47,
+                32,
+                0,
+                0,
+                6,
+                0,
+                1
+              ],
+              [
+                0,
+                8,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                1,
+                0,
+                0,
+                4,
+                0,
+                4
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                91,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                43,
+                0,
+                0
+              ],
+              [
+                1,
+                8,
+                0,
+                6,
+                0,
+                1,
+                0,
+                31
+              ]
+            ],
+            "class_support": {
+              "LYING": 92,
+              "SITTING": 83,
+              "STANDING": 89,
+              "WALKING": 18,
+              "RUNNING": 15,
+              "CYCLING": 92,
+              "NORDIC_WALK": 50,
+              "STAIRS_UP": 47
+            },
+            "n_samples": 486
+          },
+          "B": {
+            "top1_accuracy": 0.6666666666666666,
+            "macro_f1": 0.519585849518715,
+            "balanced_accuracy": 0.5486226583029029,
+            "nll": 1.427820239544566,
+            "brier_score": 0.5220918606292079,
+            "ece": 0.17923583928626094,
+            "mean_entropy": 0.8890521636531944,
+            "tier_metrics": {},
+            "confusion_matrix": [
+              [
+                87,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                73,
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                3,
+                47,
+                32,
+                0,
+                0,
+                6,
+                0,
+                1
+              ],
+              [
+                0,
+                8,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                1,
+                0,
+                0,
+                4,
+                0,
+                4
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                91,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                43,
+                0,
+                0
+              ],
+              [
+                1,
+                8,
+                0,
+                6,
+                0,
+                1,
+                0,
+                31
+              ]
+            ],
+            "class_support": {
+              "LYING": 92,
+              "SITTING": 83,
+              "STANDING": 89,
+              "WALKING": 18,
+              "RUNNING": 15,
+              "CYCLING": 92,
+              "NORDIC_WALK": 50,
+              "STAIRS_UP": 47
+            },
+            "n_samples": 486
+          },
+          "C": {
+            "top1_accuracy": 0.6666666666666666,
+            "macro_f1": 0.519585849518715,
+            "balanced_accuracy": 0.5486226583029029,
+            "nll": 1.376119559831897,
+            "brier_score": 0.5142345580722324,
+            "ece": 0.1199189929504815,
+            "mean_entropy": 0.8793310913478156,
+            "tier_metrics": {
+              "REJECTED": {
+                "count": 174,
+                "error_rate": 0.16666666666666663,
+                "mean_nll": 0.6622514956620378,
+                "mean_entropy": 1.082798263406222
+              },
+              "SILVER": {
+                "count": 206,
+                "error_rate": 0.5242718446601942,
+                "mean_nll": 2.355327972223162,
+                "mean_entropy": 0.8243554771161415
+              },
+              "BRONZE": {
+                "count": 106,
+                "error_rate": 0.23584905660377353,
+                "mean_nll": 0.644950788255999,
+                "mean_entropy": 0.652177210155006
+              }
+            },
+            "confusion_matrix": [
+              [
+                87,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                73,
+                0,
+                0,
+                0,
+                10,
+                0,
+                0
+              ],
+              [
+                3,
+                47,
+                32,
+                0,
+                0,
+                6,
+                0,
+                1
+              ],
+              [
+                0,
+                8,
+                0,
+                10,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                1,
+                0,
+                0,
+                4,
+                0,
+                4
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                91,
+                0,
+                0
+              ],
+              [
+                0,
+                7,
+                0,
+                0,
+                0,
+                43,
+                0,
+                0
+              ],
+              [
+                1,
+                8,
+                0,
+                6,
+                0,
+                1,
+                0,
+                31
+              ]
+            ],
+            "class_support": {
+              "LYING": 92,
+              "SITTING": 83,
+              "STANDING": 89,
+              "WALKING": 18,
+              "RUNNING": 15,
+              "CYCLING": 92,
+              "NORDIC_WALK": 50,
+              "STAIRS_UP": 47
+            },
+            "n_samples": 486
+          }
+        }
+      }
+    ]
+  },
+  "aggregated_results": {
+    "A": {
+      "top1_accuracy_mean": 0.7057692212720317,
+      "top1_accuracy_std": 0.09405922933230033,
+      "macro_f1_mean": 0.5918818876708698,
+      "macro_f1_std": 0.15884101563682343,
+      "balanced_accuracy_mean": 0.6739623336552685,
+      "balanced_accuracy_std": 0.09165375381534469,
+      "nll_mean": 1.7492267202393907,
+      "nll_std": 0.9341188951805539,
+      "brier_score_mean": 0.4889561646119841,
+      "brier_score_std": 0.15872374382146903,
+      "ece_mean": 0.19670250974039097,
+      "ece_std": 0.08392800924128604,
+      "mean_entropy_mean": 0.3427457269345052,
+      "mean_entropy_std": 0.09207364740132892,
+      "n_folds": 8
+    },
+    "B": {
+      "top1_accuracy_mean": 0.7057692212720317,
+      "top1_accuracy_std": 0.09405922933230033,
+      "macro_f1_mean": 0.5918818876708698,
+      "macro_f1_std": 0.15884101563682343,
+      "balanced_accuracy_mean": 0.6739623336552685,
+      "balanced_accuracy_std": 0.09165375381534469,
+      "nll_mean": 1.1979953081580845,
+      "nll_std": 0.46625570860094273,
+      "brier_score_mean": 0.48030466069980643,
+      "brier_score_std": 0.11340741854035709,
+      "ece_mean": 0.21112937534425,
+      "ece_std": 0.06320344934870739,
+      "mean_entropy_mean": 1.1436848233558239,
+      "mean_entropy_std": 0.23234962266438053,
+      "n_folds": 8
+    },
+    "C": {
+      "top1_accuracy_mean": 0.7057692212720317,
+      "top1_accuracy_std": 0.09405922933230033,
+      "macro_f1_mean": 0.5918818876708698,
+      "macro_f1_std": 0.15884101563682343,
+      "balanced_accuracy_mean": 0.6739623336552685,
+      "balanced_accuracy_std": 0.09165375381534469,
+      "nll_mean": 1.230422436809508,
+      "nll_std": 0.52212489658214,
+      "brier_score_mean": 0.47938559992367874,
+      "brier_score_std": 0.10863124841561808,
+      "ece_mean": 0.1989785865837861,
+      "ece_std": 0.06802847983572392,
+      "mean_entropy_mean": 1.1159573608897044,
+      "mean_entropy_std": 0.2426703689600701,
+      "n_folds": 8
+    }
+  },
+  "tier_analysis": {
+    "SILVER": {
+      "count": 1864,
+      "mean_entropy": 0.3121425660452999,
+      "mean_top_probability": 0.8815025520822407
+    },
+    "BRONZE": {
+      "count": 892,
+      "mean_entropy": 0.34317062529701664,
+      "mean_top_probability": 0.8734757416080797
+    },
+    "REJECTED": {
+      "count": 1009,
+      "mean_entropy": 0.36582121063694245,
+      "mean_top_probability": 0.8732840424602232
+    }
+  }
+}

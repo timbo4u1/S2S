@@ -1,0 +1,8 @@
+{
+ "file": "/Users/timbo/S2S/experiments/cross_embodiment/milestone_realworld/outputs/passports.jsonl.gz",
+ "n_passports": 69941,
+ "n_passports_with_issues": 0,
+ "issue_class_counts": {},
+ "verdict_mismatches": 0,
+ "issue_examples": []
+}
