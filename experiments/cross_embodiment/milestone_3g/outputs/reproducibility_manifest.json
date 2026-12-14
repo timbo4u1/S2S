@@ -1,0 +1,78 @@
+{
+ "milestone": "3G.1",
+ "spec_version": "3g.1.0",
+ "engine": {
+  "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+  "file": "s2s_physics_v1_3.py",
+  "scoring_version": 2,
+  "modification": "none (read-only)"
+ },
+ "data_dir": "/Users/timbo/S2S_data/pamap2",
+ "subjects": [
+  {
+   "subject_id": "subject101",
+   "sha256": "4381cbfbfaa5edf40baa1da3bf857e2bd5d5018fac497e08239c75d7bbe1b2f9",
+   "n_rows_valid": 223187
+  },
+  {
+   "subject_id": "subject102",
+   "sha256": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+   "n_rows_valid": 447000
+  },
+  {
+   "subject_id": "subject103",
+   "sha256": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+   "n_rows_valid": 252833
+  },
+  {
+   "subject_id": "subject104",
+   "sha256": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+   "n_rows_valid": 329576
+  },
+  {
+   "subject_id": "subject105",
+   "sha256": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+   "n_rows_valid": 374783
+  },
+  {
+   "subject_id": "subject106",
+   "sha256": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+   "n_rows_valid": 361817
+  },
+  {
+   "subject_id": "subject107",
+   "sha256": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+   "n_rows_valid": 313599
+  },
+  {
+   "subject_id": "subject108",
+   "sha256": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc",
+   "n_rows_valid": 408031
+  },
+  {
+   "subject_id": "subject109",
+   "sha256": "5109d5cd8334769566b4ae602adf3e5f4bb7b9ee8ca678f0c481d333114b07c7",
+   "n_rows_valid": 8477
+  }
+ ],
+ "window_geometry": {
+  "window_samples": 256,
+  "stride": 256,
+  "overlap": 0
+ },
+ "totals": {
+  "hand": 10617,
+  "chest": 10617,
+  "ankle": 10617,
+  "windows_total": 31851,
+  "engine_runs": 25602,
+  "nan_skipped": 6249,
+  "tail_rows_unwindowed": 1351
+ },
+ "outputs": {
+  "passports": "passports.jsonl.gz",
+  "views": "use_case_views.json",
+  "summary": "assessment_summary.json"
+ },
+ "scope": "evidence assessment only; no model training, no downstream selection-effectiveness claims"
+}

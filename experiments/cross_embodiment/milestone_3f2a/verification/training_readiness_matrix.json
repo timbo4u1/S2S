@@ -1,19 +1,42 @@
 {
+  "correction_note": "Reconciled with the verified w19 acquisition: 4 accelerometer + 4 gyroscope + 1 magnetometer + 1 derived-HR = 10 wearable NPY streams; labels are 26 sets / 258 repetitions / 9 activities. This file is a planning/readiness matrix only; it does not change generated 3F.2B assessment results.",
+  "wearable_stream_counts": {
+    "accelerometer": 4,
+    "gyroscope": 4,
+    "magnetometer": 1,
+    "derived_heart_rate": 1,
+    "total_npy_streams": 10,
+    "per_device_streams_remain_distinct": true
+  },
+  "label_counts": {
+    "sets": 26,
+    "repetitions": 258,
+    "activities": 9,
+    "annotation_level": "set-level; not frame-level or repetition-level"
+  },
+  "synchronization_caveats": {
+    "wearable_clock": "shared unix epoch-millisecond representation across wearable Timestamp fields",
+    "per_sample_timestamp_quality": "DEGRADED on high-rate streams (mixed quantization/held-batch duplication mechanisms); HR comparatively clean; no negative reversals observed",
+    "video_clock": "relative PTS only; no absolute video clock",
+    "frame_index_association": "wearable Frame column to camera frame index with +/-1 frame (~33 ms) boundary uncertainty; zero/one-based indexing unresolved",
+    "sample_exact_synchronization": "NOT_ASSESSED",
+    "drift": "NOT_MEASURED"
+  },
   "A_imu_only": {
     "required": "acc+gyro per device",
-    "available": "5 acc + 5 gyr streams (w19)",
-    "missing": "units documentation",
-    "sync": "verified epoch-ms",
-    "labels": "25 sets",
+    "available": "4 acc + 4 gyr streams (sw_l, sw_r, sp_r, eb_l); per-device streams remain distinct",
+    "missing": "verified units for PhysicsEngine law-level claims; w19 participant mapping",
+    "sync": "shared epoch-ms wearable clock; per-sample timestamp quality DEGRADED on high-rate streams",
+    "labels": "26 sets / 258 reps / 9 activities",
     "split": "10 participants; w19 participant id undocumented - leakage risk until mapping confirmed",
-    "verdict": "CONDITIONAL_GO"
+    "verdict": "CONDITIONAL_GO for bounded utility experiments; NOT_ASSESSED for law-level physics claims"
   },
   "B_video_only": {
     "required": "rgb frames + labels",
-    "available": "one 415MB session verified h264 720p30",
-    "missing": "full 21-session population; pose derived files incomplete",
-    "sync": "frame-index verified w/ boundary uncertainty",
-    "labels": "yes",
+    "available": "one verified h264 1280x720 30fps session (52,561 frames)",
+    "missing": "full 21-session population; pose_2d/pose_3d PARTIAL",
+    "sync": "relative PTS only; no absolute video clock; frame-index association +/-1 frame",
+    "labels": "26 sets / 258 reps / 9 activities",
     "split": "same caveat",
     "verdict": "CONDITIONAL_GO (single session only)"
   },
@@ -21,25 +44,31 @@
     "required": "both + sync",
     "available": "w19 has both",
     "missing": "depth; multi-session coverage",
-    "sync": "frame-index + epoch-ms verified mechanism",
-    "labels": "yes",
+    "sync": "frame-index-conditioned association under +/-1-frame uncertainty; sample-exact sync NOT_ASSESSED",
+    "labels": "26 sets / 258 reps / 9 activities",
     "verdict": "CONDITIONAL_GO"
   },
   "D_imu_video_mag": {
     "required": "mag stream",
-    "available": "sp_r_mag only in w19",
+    "available": "1 magnetometer stream (sp_r_mag) in w19",
     "missing": "other devices' mag absent this session",
+    "sync": "same frame-index-conditioned association caveat as C",
+    "labels": "26 sets / 258 reps / 9 activities",
     "verdict": "CONDITIONAL_GO (sparse)"
   },
   "E_imu_hr": {
-    "required": "hr stream",
-    "available": "sw_l_hr only in w19",
+    "required": "derived HR stream",
+    "available": "1 derived-HR stream (sw_l_hr); BPM is derived, not raw PPG",
     "missing": "sw_r_hr absent",
+    "sync": "wearable epoch-ms; HR timestamps comparatively clean",
+    "labels": "26 sets / 258 reps / 9 activities",
     "verdict": "CONDITIONAL_GO"
   },
   "F_full_multimodal": {
-    "required": "all wearables + video + pose",
-    "available": "partial (no depth, pose incomplete, asymmetric devices)",
+    "required": "all wearables + video + pose + depth",
+    "available": "partial (4 acc + 4 gyr + 1 mag + 1 derived HR + RGB video; depth absent, pose PARTIAL, asymmetric devices)",
+    "sync": "sample-exact synchronization NOT_ASSESSED; depth sync UNVERIFIED",
+    "labels": "26 sets / 258 reps / 9 activities",
     "verdict": "NEEDS_EVIDENCE"
   }
 }

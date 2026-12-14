@@ -1,0 +1,165 @@
+{
+ "artifacts": [
+  {
+   "n_records": 31851,
+   "path": "passports/passports_v2.jsonl.gz",
+   "schema": "3g.2.0",
+   "sha256": "00c0c5802ac4fb14528f5a4d5c2c8ba1ee21e46a9156d0aca8585c28bcc33b25"
+  },
+  {
+   "n_records": null,
+   "path": "views/corpus_views_v2.json",
+   "schema": "3g.2.selection.v1",
+   "sha256": "4b041a1b4780b6d5a97c5dae306ef2fc77d7a50e101894a9137dc24e119bf7ad"
+  },
+  {
+   "n_records": 28357,
+   "path": "graphs/observed_sequence_nodes_v1.jsonl.gz",
+   "schema": "3g.3.0/temporal_nodes_v1",
+   "sha256": "4a4a5a682441f0794d7c9d0fbc486d277f122fefe14e81a7099f12e0380c899a"
+  },
+  {
+   "n_records": 25575,
+   "path": "graphs/observed_sequence_edges_v1.jsonl.gz",
+   "schema": "3g.3.0/temporal_edges_v1",
+   "sha256": "32eca4572e666f3d5728944fc3fe86e0488a5eb8fc6e4bbf628611bd889649b7"
+  },
+  {
+   "n_records": 15013,
+   "path": "graphs/action_transition_candidates_v1.jsonl.gz",
+   "schema": "3g.3.0/action_transition_candidates_v1",
+   "sha256": "6897f6e88d66eb1a4fc7e348827b18a678951bc9046729d0cf92977461d23e7c"
+  },
+  {
+   "n_records": 0,
+   "path": "graphs/action_transition_graph_v1.json",
+   "schema": "3g.3.0/action_transition_graph_v1",
+   "sha256": "94b0d3794989a2c81743e05541e36e7b785e0df4849d15e477d8a99f2ae7c830"
+  },
+  {
+   "n_records": null,
+   "path": "reports/gap_discontinuity_report_v1.json",
+   "schema": "report_v1",
+   "sha256": "e5571d7b99cd70b2d5c8057eb6335d464a275885197706e3a067a7781571e9d2"
+  },
+  {
+   "n_records": null,
+   "path": "reports/transition_status_report_v1.json",
+   "schema": "report_v1",
+   "sha256": "d913a7de7d0fdc5ce2c39460a31464f2e08bdb56914a6357432b8947381cbe93"
+  },
+  {
+   "n_records": null,
+   "path": "manifests/reproducibility_manifest_v2.json",
+   "schema": "manifest_v2",
+   "sha256": "a1acc2db28ed2b3e00dd5b20f35ddf6ad4bb7ba285c9a8429852acc0a16d93f9"
+  },
+  {
+   "n_records": null,
+   "path": "manifests/reproducibility_manifest_v3.json",
+   "schema": "manifest_v3",
+   "sha256": "dc35d912b634adf395888042237fdefa8bd792f98832b9097361517ea29df027"
+  },
+  {
+   "n_records": null,
+   "path": "views/corpus_views_v3_2_2.json",
+   "schema": "3g.2.selection.v3.2.2",
+   "sha256": "f63dc2b12bde6f69968160fb0dc75b3dcc1db3f7092733ed6566ab20d8c51f2b"
+  },
+  {
+   "n_records": null,
+   "path": "manifests/reproducibility_manifest_v4.json",
+   "schema": "manifest_v4",
+   "sha256": "1724545f60e13183818e7e0f10bf8722324ccfb214ee679914f8466263388ca8"
+  },
+  {
+   "n_records": 31851,
+   "path": "passports/passport_record_index_v1.jsonl.gz",
+   "schema": "3g.4.2/passport_record_index_v1",
+   "sha256": "f388e75537c46383d0d2d96f85d50ba5d962fc92d55f67165470c86057cc5754"
+  },
+  {
+   "n_records": 9,
+   "path": "SOURCE_POINTERS.json",
+   "schema": "3g.4.0/source_pointers_v1",
+   "sha256": "a8da38a112a3f7266b6cf66cfac2281cf554d718355161bf4e46b4e9cebc6a73"
+  },
+  {
+   "n_records": 9,
+   "path": "provenance/source_row_maps_v1.json",
+   "schema": "3g.4.1/source_row_map_v1",
+   "sha256": "42d2a0475a87f952f8e8aa176f3af9ae9c114c5664daaa48120d165cea3ff78f"
+  }
+ ],
+ "consumer_contract": {
+  "enforcement": "contractual, not cryptographic; consumers must honor verdicts and restrictions",
+  "integrity": "open(verify=False) permits labelled diagnostic inspection only; all data retrieval requires verified integrity",
+  "member_authorization": "group-level selection never silently authorizes every member; see semantics.member_authorization",
+  "no_universal_score": true
+ },
+ "created_from": {
+  "engine": {
+   "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+   "note": "descriptive provenance only; consumers do not need engine internals",
+   "scoring_version": 2
+  },
+  "graph_spec": "3g.3.0",
+  "legacy_selection": {
+   "artifact": "views/corpus_views_v2.json",
+   "note": "compatibility view only; NOT reinterpreted under v3.2.2 semantics",
+   "policy": "3g.2.selection.v1"
+  },
+  "passport_schema": "3g.2.0",
+  "record_key_index": {
+   "artifact": "passports/passport_record_index_v1.jsonl.gz",
+   "generated_by": "selection._passport_segment_meta_v3_2_2 over the original passport stream, cross-checked against device_window.record_references",
+   "schema": "3g.4.2/passport_record_index_v1"
+  },
+  "selection_input_passport_schema": "3g.2.0",
+  "selection_policy": "3g.2.selection.v3.2.2"
+ },
+ "datasets": [
+  {
+   "dataset_id": "pamap2",
+   "n_passports": 31851,
+   "n_subjects": 9,
+   "source_pointers": "SOURCE_POINTERS.json"
+  }
+ ],
+ "known_limitations": [
+  "PAMAP2 demonstrates human inertial evidence only",
+  "robot_behavior_cloning and contact_aware_manipulation are BLOCKED_NOT_ESTABLISHED for 100% of segments",
+  "G_obs provides chronology, not action semantics",
+  "G_act contains zero supported action transitions",
+  "multi-device temporal association is WARNING; zero bundles ADMISSIBLE",
+  "semantic labels are unverified experimenter protocol annotations",
+  "conditional-use enforcement is contractual, not cryptographic",
+  "raw source data is external; consumers must obtain it separately and verify sha256 via SOURCE_POINTERS.json",
+  "passport exports are sanitized: local absolute filesystem paths are replaced by artifact basenames; source.artifact + sha256 retain full provenance",
+  "v3.2.2 selection evidence is additive; legacy corpus_views_v2 (3g.2.selection.v1) remains the compatibility view",
+  "record_key namespaces are disjoint but a user-supplied segment_id may coincidentally resemble a namespaced key; only index-verified record_keys are authoritative",
+  "member-level training authorization is contractual, not cryptographic",
+  "corpus_views_v3_2_2.json is ~694 MB; consumers should use lazy or indexed access"
+ ],
+ "package_contract_version": "3g.4.2",
+ "package_id": "pamap2-foundation-3g4v2",
+ "semantics": {
+  "association_warning": "shared acquisition timestamps on a merged ~100 Hz timeline; NOT sample-exact synchronization",
+  "blocked_not_established_meaning": "mandatory evidence NOT_ASSESSED; NOT a demonstrated physical failure and silent on other use cases",
+  "candidate_transition_meaning": "assessed transition hypothesis; BLOCKED candidates are not supported graph edges",
+  "conditional_meaning": "usable only under the declared per-record restrictions",
+  "coverage_basis": "coverage_ok=True does NOT imply validated row bounds; coverage_basis distinguishes sample_count_only from sample_count_and_row_span; row_bounds_valid=None is distinct from True; exact row retrieval requires valid row-span evidence and a supported row_index_basis",
+  "fingerprint_contract": "v3.2.2 passport fingerprints use strict JSON-native canonicalization (sorted keys, allow_nan=False, no default=str); unsupported values are rejected",
+  "member_authorization": "a selected group does not authorize every member; single-device profiles authorize only completeness.qualifying_members resolved through member_record_keys; multi-device profiles require completeness.complete plus required-member validity",
+  "no_universal_score": true,
+  "observed_edge_meaning": "chronological ordering only; never action composability",
+  "record_key_vs_segment_id": "v3.2.2 record_key is the authoritative occurrence identifier (sid:v1:<base64url(segment_id)> for unique valid IDs; record:v1:<full-sha256>:<ordinal> for duplicate/conflicting/absent/invalid records). segment_id is preserved separately and is NOT a unique key; consumers must resolve ambiguity via passport_record_index_v1.jsonl.gz"
+ },
+ "use_case_profiles": [
+  "inertial_movement_pretraining",
+  "human_activity_learning",
+  "action_sequence_learning",
+  "robot_behavior_cloning",
+  "contact_aware_manipulation"
+ ]
+}

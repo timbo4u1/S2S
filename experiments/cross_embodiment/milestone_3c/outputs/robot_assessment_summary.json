@@ -1,0 +1,2059 @@
+{
+  "population": {
+    "total_rlds_episodes": 100,
+    "valid_hdf5_containers": 80,
+    "hdf5_raw_unavailable": 20,
+    "verified_rlds_hdf5_pairs": 80,
+    "unresolved_correspondence": 20,
+    "valid_hdf5_without_verified_rlds": 0
+  },
+  "episode_status_counts": {
+    "PASS": 76,
+    "RAW_UNAVAILABLE": 20,
+    "WARNING": 4
+  },
+  "warning_or_fail_findings": [
+    {
+      "episode_id": 38,
+      "status": "WARNING",
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "scope": "SEGMENT",
+      "segment_id": "steps_185_203",
+      "clock_domain": null,
+      "explanation": "Constant measured-state segment with changing command/independent-channel evidence; review required, not automatic rejection"
+    },
+    {
+      "episode_id": 55,
+      "status": "WARNING",
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "scope": "SEGMENT",
+      "segment_id": "steps_158_182",
+      "clock_domain": null,
+      "explanation": "Constant measured-state segment with changing command/independent-channel evidence; review required, not automatic rejection"
+    },
+    {
+      "episode_id": 55,
+      "status": "WARNING",
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "scope": "SEGMENT",
+      "segment_id": "steps_194_205",
+      "clock_domain": null,
+      "explanation": "Constant measured-state segment with changing command/independent-channel evidence; review required, not automatic rejection"
+    },
+    {
+      "episode_id": 61,
+      "status": "WARNING",
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "scope": "SEGMENT",
+      "segment_id": "steps_19_34",
+      "clock_domain": null,
+      "explanation": "Constant measured-state segment with changing command/independent-channel evidence; review required, not automatic rejection"
+    },
+    {
+      "episode_id": 61,
+      "status": "WARNING",
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "scope": "SEGMENT",
+      "segment_id": "steps_36_50",
+      "clock_domain": null,
+      "explanation": "Constant measured-state segment with changing command/independent-channel evidence; review required, not automatic rejection"
+    },
+    {
+      "episode_id": 78,
+      "status": "WARNING",
+      "check_id": "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY",
+      "scope": "EPISODE",
+      "segment_id": null,
+      "clock_domain": null,
+      "explanation": "Length compatibility only; does not prove sample-level alignment; Per-sample RLDS/HDF5 alignment remains NOT_ASSESSED without verified mapping; Unmatched trailing rows excluded from BC eligibility without correspondence"
+    },
+    {
+      "episode_id": 78,
+      "status": "WARNING",
+      "check_id": "ROBOT_CAMERA_TIMESTAMP_INTEGRITY",
+      "scope": "SEGMENT",
+      "segment_id": "steps_202_203",
+      "clock_domain": "cameras/28834630_estimated_capture",
+      "explanation": "Domains are independent clocks; no cross-domain comparison without sync mapping; Raw-domain deltas only; absolute units not assumed"
+    },
+    {
+      "episode_id": 78,
+      "status": "WARNING",
+      "check_id": "ROBOT_CAMERA_TIMESTAMP_INTEGRITY",
+      "scope": "SEGMENT",
+      "segment_id": "steps_202_203",
+      "clock_domain": "cameras/28834630_frame_received",
+      "explanation": "Domains are independent clocks; no cross-domain comparison without sync mapping; Raw-domain deltas only; absolute units not assumed"
+    }
+  ],
+  "results": [
+    {
+      "episode_id": 0,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_000.json"
+    },
+    {
+      "episode_id": 1,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_001.json"
+    },
+    {
+      "episode_id": 2,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_002.json"
+    },
+    {
+      "episode_id": 3,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_003.json"
+    },
+    {
+      "episode_id": 4,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_004.json"
+    },
+    {
+      "episode_id": 5,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_005.json"
+    },
+    {
+      "episode_id": 6,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_006.json"
+    },
+    {
+      "episode_id": 7,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_007.json"
+    },
+    {
+      "episode_id": 8,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_008.json"
+    },
+    {
+      "episode_id": 9,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_009.json"
+    },
+    {
+      "episode_id": 10,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_010.json"
+    },
+    {
+      "episode_id": 11,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_011.json"
+    },
+    {
+      "episode_id": 12,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_012.json"
+    },
+    {
+      "episode_id": 13,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_013.json"
+    },
+    {
+      "episode_id": 14,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_014.json"
+    },
+    {
+      "episode_id": 15,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_015.json"
+    },
+    {
+      "episode_id": 16,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_016.json"
+    },
+    {
+      "episode_id": 17,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_017.json"
+    },
+    {
+      "episode_id": 18,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_018.json"
+    },
+    {
+      "episode_id": 19,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_019.json"
+    },
+    {
+      "episode_id": 20,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_020.json"
+    },
+    {
+      "episode_id": 21,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_021.json"
+    },
+    {
+      "episode_id": 22,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_022.json"
+    },
+    {
+      "episode_id": 23,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_023.json"
+    },
+    {
+      "episode_id": 24,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_024.json"
+    },
+    {
+      "episode_id": 25,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_025.json"
+    },
+    {
+      "episode_id": 26,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_026.json"
+    },
+    {
+      "episode_id": 27,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_027.json"
+    },
+    {
+      "episode_id": 28,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_028.json"
+    },
+    {
+      "episode_id": 29,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_029.json"
+    },
+    {
+      "episode_id": 30,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_030.json"
+    },
+    {
+      "episode_id": 31,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_031.json"
+    },
+    {
+      "episode_id": 32,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_032.json"
+    },
+    {
+      "episode_id": 33,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_033.json"
+    },
+    {
+      "episode_id": 34,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_034.json"
+    },
+    {
+      "episode_id": 35,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_035.json"
+    },
+    {
+      "episode_id": 36,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_036.json"
+    },
+    {
+      "episode_id": 37,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_037.json"
+    },
+    {
+      "episode_id": 38,
+      "status": "WARNING",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 24,
+          "NOT_ASSESSED": 8,
+          "WARNING": 1
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 32,
+          "SEGMENT": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_038.json"
+    },
+    {
+      "episode_id": 39,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_039.json"
+    },
+    {
+      "episode_id": 40,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_040.json"
+    },
+    {
+      "episode_id": 41,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_041.json"
+    },
+    {
+      "episode_id": 42,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_042.json"
+    },
+    {
+      "episode_id": 43,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_043.json"
+    },
+    {
+      "episode_id": 44,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_044.json"
+    },
+    {
+      "episode_id": 45,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_045.json"
+    },
+    {
+      "episode_id": 46,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_046.json"
+    },
+    {
+      "episode_id": 47,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_047.json"
+    },
+    {
+      "episode_id": 48,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_048.json"
+    },
+    {
+      "episode_id": 49,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_049.json"
+    },
+    {
+      "episode_id": 50,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_050.json"
+    },
+    {
+      "episode_id": 51,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_051.json"
+    },
+    {
+      "episode_id": 52,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_052.json"
+    },
+    {
+      "episode_id": 53,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_053.json"
+    },
+    {
+      "episode_id": 54,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_054.json"
+    },
+    {
+      "episode_id": 55,
+      "status": "WARNING",
+      "acquisition": "AVAILABLE",
+      "n_checks": 34,
+      "summary": {
+        "status_counts": {
+          "PASS": 24,
+          "NOT_ASSESSED": 8,
+          "WARNING": 2
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 30
+        },
+        "scope_counts": {
+          "EPISODE": 32,
+          "SEGMENT": 2
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_055.json"
+    },
+    {
+      "episode_id": 56,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_056.json"
+    },
+    {
+      "episode_id": 57,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_057.json"
+    },
+    {
+      "episode_id": 58,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_058.json"
+    },
+    {
+      "episode_id": 59,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_059.json"
+    },
+    {
+      "episode_id": 60,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_060.json"
+    },
+    {
+      "episode_id": 61,
+      "status": "WARNING",
+      "acquisition": "AVAILABLE",
+      "n_checks": 34,
+      "summary": {
+        "status_counts": {
+          "PASS": 24,
+          "NOT_ASSESSED": 8,
+          "WARNING": 2
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 30
+        },
+        "scope_counts": {
+          "EPISODE": 32,
+          "SEGMENT": 2
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_061.json"
+    },
+    {
+      "episode_id": 62,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_062.json"
+    },
+    {
+      "episode_id": 63,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_063.json"
+    },
+    {
+      "episode_id": 64,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_064.json"
+    },
+    {
+      "episode_id": 65,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_065.json"
+    },
+    {
+      "episode_id": 66,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_066.json"
+    },
+    {
+      "episode_id": 67,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_067.json"
+    },
+    {
+      "episode_id": 68,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_068.json"
+    },
+    {
+      "episode_id": 69,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_069.json"
+    },
+    {
+      "episode_id": 70,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_070.json"
+    },
+    {
+      "episode_id": 71,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_071.json"
+    },
+    {
+      "episode_id": 72,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_072.json"
+    },
+    {
+      "episode_id": 73,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_073.json"
+    },
+    {
+      "episode_id": 74,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_074.json"
+    },
+    {
+      "episode_id": 75,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_075.json"
+    },
+    {
+      "episode_id": 76,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_076.json"
+    },
+    {
+      "episode_id": 77,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_077.json"
+    },
+    {
+      "episode_id": 78,
+      "status": "WARNING",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 22,
+          "WARNING": 3,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 31,
+          "SEGMENT": 2
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_078.json"
+    },
+    {
+      "episode_id": 79,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_079.json"
+    },
+    {
+      "episode_id": 80,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_080.json"
+    },
+    {
+      "episode_id": 81,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_081.json"
+    },
+    {
+      "episode_id": 82,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_082.json"
+    },
+    {
+      "episode_id": 83,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_083.json"
+    },
+    {
+      "episode_id": 84,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_084.json"
+    },
+    {
+      "episode_id": 85,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_085.json"
+    },
+    {
+      "episode_id": 86,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_086.json"
+    },
+    {
+      "episode_id": 87,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_087.json"
+    },
+    {
+      "episode_id": 88,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_088.json"
+    },
+    {
+      "episode_id": 89,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_089.json"
+    },
+    {
+      "episode_id": 90,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_090.json"
+    },
+    {
+      "episode_id": 91,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_091.json"
+    },
+    {
+      "episode_id": 92,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_092.json"
+    },
+    {
+      "episode_id": 93,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_093.json"
+    },
+    {
+      "episode_id": 94,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_094.json"
+    },
+    {
+      "episode_id": 95,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_095.json"
+    },
+    {
+      "episode_id": 96,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_096.json"
+    },
+    {
+      "episode_id": 97,
+      "status": "RAW_UNAVAILABLE",
+      "acquisition": "RAW_UNAVAILABLE",
+      "n_checks": 1,
+      "summary": {
+        "status_counts": {
+          "NOT_ASSESSED": 1
+        },
+        "domain_counts": {
+          "COMMON": 1
+        },
+        "scope_counts": {
+          "EPISODE": 1
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_097.json"
+    },
+    {
+      "episode_id": 98,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_098.json"
+    },
+    {
+      "episode_id": 99,
+      "status": "PASS",
+      "acquisition": "AVAILABLE",
+      "n_checks": 33,
+      "summary": {
+        "status_counts": {
+          "PASS": 25,
+          "NOT_ASSESSED": 8
+        },
+        "domain_counts": {
+          "COMMON": 4,
+          "ROBOT": 29
+        },
+        "scope_counts": {
+          "EPISODE": 33
+        }
+      },
+      "report_path": "cross_embodiment/milestone_3c/outputs/reports/ep_099.json"
+    }
+  ]
+}

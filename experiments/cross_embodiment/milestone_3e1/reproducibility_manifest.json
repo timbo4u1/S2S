@@ -1,0 +1,83 @@
+{
+  "milestone": "3E.1_aloha_mobile_cabinet_dataset_selection_audit",
+  "created_for": "S2S Cross-Embodiment Milestone 3E.1",
+  "mode": "read_only_audit_no_adapter_no_engine_changes",
+  "dataset": {
+    "repository": "lerobot/aloha_mobile_cabinet",
+    "hf_url": "https://huggingface.co/datasets/lerobot/aloha_mobile_cabinet",
+    "revision": "7a752b39f7e69de7e38aee485a6bab07528a061a",
+    "last_modified": "2025-10-23T14:03:34.000Z",
+    "license": "apache-2.0",
+    "codebase_version": "v3.0",
+    "robot_type": "aloha",
+    "published_claims": {"episodes": 85, "frames": 127500, "fps": 50, "cameras": 3, "video": "640x480", "state_dim": 14, "action_dim": 14, "effort_dim": 14},
+    "verified": {"episodes": 85, "frames_per_episode": 1500, "total_frames": 127500, "episode_length_frames": "uniform_1500", "timestamp": "float32_seconds_resets_per_episode_monotonic_dt~0.02", "video_verified": "av1_640x480_50fps_on_sampled_file"}
+  },
+  "remote_inventory_bytes": {
+    "README.md": 5905, ".gitattributes": 2419, "meta/info.json": 5416, "meta/stats.json": 11676,
+    "meta/tasks.parquet": 2391, "meta/episodes/chunk-000/file-000.parquet": 163588,
+    "data/chunk-000/file-000.parquet": 9040158,
+    "videos_total_approx": 1731647811,
+    "videos": {
+      "observation.images.cam_high/chunk-000/file-000.mp4": 522399460,
+      "observation.images.cam_high/chunk-000/file-001.mp4": 119913364,
+      "observation.images.cam_left_wrist/chunk-000/file-000.mp4": 521516957,
+      "observation.images.cam_left_wrist/chunk-000/file-001.mp4": 16235223,
+      "observation.images.cam_right_wrist/chunk-000/file-000.mp4": 520132778,
+      "observation.images.cam_right_wrist/chunk-000/file-001.mp4": 32218476
+    }
+  },
+  "metadata_inconsistencies": [
+    "info.json data_files_size_in_mb=100 vs actual data parquet 9,040,158 bytes",
+    "info.json video_files_size_in_mb=500 vs actual video total ~1,731,647,811 bytes",
+    "dataset card homepage/paper/citation are 'More Information Needed'",
+    "stats.json timestamp aggregates are dataset-global and mask per-episode reset"
+  ],
+  "environment": {"python": "3.9.6", "huggingface_hub": "0.36.2", "pyarrow": "21.0.0", "pandas": "2.3.3", "numpy": "1.26.4", "ffprobe": "installed", "platform": "darwin"},
+  "downloaded_files": {
+    "experiments/cross_embodiment/milestone_3e1/downloads/README.md": {"size_bytes": 5905, "sha256": "e10aecfc8b0ca9c62a3879b8e8e35d7b5b81ecabca0352bdf27a6e38ff6e788e"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/meta/info.json": {"size_bytes": 5416, "sha256": "871e09f17cd510dfc71c1d7324ae2d693d6f5e8733a6e80912aeac9a95a483f3"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/meta/stats.json": {"size_bytes": 11676, "sha256": "e781af373235cc8eefef456eea88ffc65c5c69d7426fc6db541d58d5195dc744"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/meta/tasks.parquet": {"size_bytes": 2391, "sha256": "97dad638607d2890a24e208bc38c17646cd9a3aa65849e8e3003215bb84b4f26"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/meta/episodes/chunk-000/file-000.parquet": {"size_bytes": 163588, "sha256": "e83d58c938c717c15be43f5ea51e1f5d4a2ae1dd6df7e8b6897829936327f852"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/data/chunk-000/file-000.parquet": {"size_bytes": 9040158, "sha256": "a3409d3282b2cf9a94d32b301756fbd15dca5862cc1c32973c7316dd8853c57a"},
+    "experiments/cross_embodiment/milestone_3e1/downloads/videos/observation.images.cam_left_wrist/chunk-000/file-001.mp4": {"size_bytes": 16235223, "sha256": "0d0b696e9a13fc31a5f54fd99e5a7a9baf0ddd240b141790c4c5753333148316"}
+  },
+  "commands": [
+    "curl -s https://huggingface.co/api/datasets/lerobot/aloha_mobile_cabinet",
+    "curl -s 'https://huggingface.co/api/datasets/lerobot/aloha_mobile_cabinet/tree/main?recursive=true'",
+    "hf_hub_download(repo_id='lerobot/aloha_mobile_cabinet', repo_type='dataset', revision='7a752b39f7e69de7e38aee485a6bab07528a061a')",
+    "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration,pix_fmt"
+  ],
+  "field_mapping_preview": {
+    "observation.state": {"generic_role": "observation", "shape": [1500, 14], "dtype": "float32", "units": "UNKNOWN", "semantics": "reported_state_units_unverified", "clock": "robot_state/episode_elapsed_s"},
+    "observation.effort": {"generic_role": "observation", "shape": [1500, 14], "dtype": "float32", "units": "UNKNOWN", "semantics": "motor_effort_or_torque_unresolved", "clock": "robot_state/episode_elapsed_s"},
+    "action": {"generic_role": "command", "shape": [1500, 14], "dtype": "float32", "units": "UNKNOWN", "semantics": "action_vector_controller_semantics_unverified", "clock": "robot_state/episode_elapsed_s"},
+    "timestamp": {"generic_role": "clock_domain", "dtype": "float32", "units": "seconds_inferred", "domain": "robot_state/episode_elapsed_s"},
+    "frame_index/episode_index/index/task_index/next.done": {"generic_role": "metadata_or_action_eligibility", "note": "per-step scalars need honest sample_aligned descriptors or episode-level treatment"},
+    "observation.images.cam_high/cam_left_wrist/cam_right_wrist": {"generic_role": "camera", "shape": [480, 640, 3], "codec": "av1", "fps": 50, "clock": "independent_video_clock_no_sync_mapping"}
+  },
+  "motor_channel_order": ["left_waist", "left_shoulder", "left_elbow", "left_forearm_roll", "left_wrist_angle", "left_wrist_rotate", "left_gripper", "right_waist", "right_shoulder", "right_elbow", "right_forearm_roll", "right_wrist_angle", "right_wrist_rotate", "right_gripper"],
+  "diagnostic_compatibility": {
+    "ROBOT_CONTAINER_INTEGRITY": "DIRECTLY_SUPPORTED",
+    "ROBOT_NUMERIC_FINITE": "DIRECTLY_SUPPORTED",
+    "ROBOT_SCHEMA_DIMENSIONS": "SUPPORTED_WITH_ADAPTER_MAPPING",
+    "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY": "NOT_APPLICABLE",
+    "ROBOT_STATE_AVAILABILITY": "SUPPORTED_WITH_ADAPTER_MAPPING",
+    "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY": "DIRECTLY_SUPPORTED_robot_clock",
+    "ROBOT_CAMERA_TIMESTAMP_INTEGRITY": "NOT_ASSESSED_without_video_decode",
+    "ROBOT_SAMPLING_INTERVAL": "SUPPORTED_WITH_ADAPTER_MAPPING_descriptive_only",
+    "ROBOT_JOINT_CARTESIAN_CONTINUITY": "NOT_APPLICABLE_NO_CARTESIAN_FIELD",
+    "ROBOT_JOINT_STATE_SEGMENT_PLATEAU": "SUPPORTED_WITH_ADAPTER_MAPPING_fresh_corroboration_policy_required"
+  },
+  "unresolved_questions": [
+    "units/physical meaning of observation.state per channel",
+    "whether observation.effort is torque, current, or motor effort and its units",
+    "controller semantics of action (executed targets vs policy outputs)",
+    "video-to-robot timestamp synchronization mapping (none published; stream clocks diverge)",
+    "exact episode-to-video-file assignment rule",
+    "whether timestamp is sensor or host clock"
+  ],
+  "acquisition_recommendation": "Reuse downloaded 9.04MB data parquet + 0.18MB episode metadata for 3E.2; defer ~1.715GB remaining video unless a camera-frame experiment requires it",
+  "integrity_notes": ["read-only audit", "no contract/engine/adapter modifications", "no video population downloaded beyond one 16.2MB sample", "no staging or commits", "original S2S data unmodified"]
+}

@@ -1,0 +1,127 @@
+{
+ "artifacts": [
+  {
+   "n_records": 31851,
+   "path": "passports/passports_v2.jsonl.gz",
+   "schema": "3g.2.0",
+   "sha256": "00497ab5773e341473967e4cffe34728881767c508bd153bca23320ac637a430"
+  },
+  {
+   "n_records": null,
+   "path": "views/corpus_views_v2.json",
+   "schema": "3g.2.selection.v1",
+   "sha256": "4b041a1b4780b6d5a97c5dae306ef2fc77d7a50e101894a9137dc24e119bf7ad"
+  },
+  {
+   "n_records": 28357,
+   "path": "graphs/observed_sequence_nodes_v1.jsonl.gz",
+   "schema": "3g.3.0/temporal_nodes_v1",
+   "sha256": "4a4a5a682441f0794d7c9d0fbc486d277f122fefe14e81a7099f12e0380c899a"
+  },
+  {
+   "n_records": 25575,
+   "path": "graphs/observed_sequence_edges_v1.jsonl.gz",
+   "schema": "3g.3.0/temporal_edges_v1",
+   "sha256": "32eca4572e666f3d5728944fc3fe86e0488a5eb8fc6e4bbf628611bd889649b7"
+  },
+  {
+   "n_records": 15013,
+   "path": "graphs/action_transition_candidates_v1.jsonl.gz",
+   "schema": "3g.3.0/action_transition_candidates_v1",
+   "sha256": "6897f6e88d66eb1a4fc7e348827b18a678951bc9046729d0cf92977461d23e7c"
+  },
+  {
+   "n_records": 0,
+   "path": "graphs/action_transition_graph_v1.json",
+   "schema": "3g.3.0/action_transition_graph_v1",
+   "sha256": "94b0d3794989a2c81743e05541e36e7b785e0df4849d15e477d8a99f2ae7c830"
+  },
+  {
+   "n_records": null,
+   "path": "reports/gap_discontinuity_report_v1.json",
+   "schema": "report_v1",
+   "sha256": "e5571d7b99cd70b2d5c8057eb6335d464a275885197706e3a067a7781571e9d2"
+  },
+  {
+   "n_records": null,
+   "path": "reports/transition_status_report_v1.json",
+   "schema": "report_v1",
+   "sha256": "d913a7de7d0fdc5ce2c39460a31464f2e08bdb56914a6357432b8947381cbe93"
+  },
+  {
+   "n_records": null,
+   "path": "manifests/reproducibility_manifest_v2.json",
+   "schema": "manifest_v2",
+   "sha256": "a1acc2db28ed2b3e00dd5b20f35ddf6ad4bb7ba285c9a8429852acc0a16d93f9"
+  },
+  {
+   "n_records": null,
+   "path": "manifests/reproducibility_manifest_v3.json",
+   "schema": "manifest_v3",
+   "sha256": "dc35d912b634adf395888042237fdefa8bd792f98832b9097361517ea29df027"
+  },
+  {
+   "n_records": 9,
+   "path": "SOURCE_POINTERS.json",
+   "schema": "3g.4.0/source_pointers_v1",
+   "sha256": "a8da38a112a3f7266b6cf66cfac2281cf554d718355161bf4e46b4e9cebc6a73"
+  },
+  {
+   "n_records": 9,
+   "path": "provenance/source_row_maps_v1.json",
+   "schema": "3g.4.1/source_row_map_v1",
+   "sha256": "42d2a0475a87f952f8e8aa176f3af9ae9c114c5664daaa48120d165cea3ff78f"
+  }
+ ],
+ "consumer_contract": {
+  "enforcement": "contractual, not cryptographic; consumers must honor verdicts and restrictions",
+  "integrity": "open(verify=False) permits labelled diagnostic inspection only; all data retrieval requires verified integrity",
+  "no_universal_score": true
+ },
+ "created_from": {
+  "engine": {
+   "module": "s2s_standard_v1_3.s2s_physics_v1_3",
+   "note": "descriptive provenance only; consumers do not need engine internals",
+   "scoring_version": 2
+  },
+  "graph_spec": "3g.3.0",
+  "passport_schema": "3g.2.0",
+  "selection_policy": "3g.2.selection.v1"
+ },
+ "datasets": [
+  {
+   "dataset_id": "pamap2",
+   "n_passports": 31851,
+   "n_subjects": 9,
+   "source_pointers": "SOURCE_POINTERS.json"
+  }
+ ],
+ "known_limitations": [
+  "PAMAP2 demonstrates human inertial evidence only",
+  "robot_behavior_cloning and contact_aware_manipulation are BLOCKED_NOT_ESTABLISHED for 100% of segments",
+  "G_obs provides chronology, not action semantics",
+  "G_act contains zero supported action transitions",
+  "multi-device temporal association is WARNING; zero bundles ADMISSIBLE",
+  "semantic labels are unverified experimenter protocol annotations",
+  "conditional-use enforcement is contractual, not cryptographic",
+  "raw source data is external; consumers must obtain it separately and verify sha256 via SOURCE_POINTERS.json",
+  "passport exports are sanitized: local absolute filesystem paths are replaced by artifact basenames; source.artifact + sha256 retain full provenance"
+ ],
+ "package_contract_version": "3g.4.1",
+ "package_id": "pamap2-foundation-3g2v2-3g3v1",
+ "semantics": {
+  "association_warning": "shared acquisition timestamps on a merged ~100 Hz timeline; NOT sample-exact synchronization",
+  "blocked_not_established_meaning": "mandatory evidence NOT_ASSESSED; NOT a demonstrated physical failure and silent on other use cases",
+  "candidate_transition_meaning": "assessed transition hypothesis; BLOCKED candidates are not supported graph edges",
+  "conditional_meaning": "usable only under the declared per-record restrictions",
+  "no_universal_score": true,
+  "observed_edge_meaning": "chronological ordering only; never action composability"
+ },
+ "use_case_profiles": [
+  "inertial_movement_pretraining",
+  "human_activity_learning",
+  "action_sequence_learning",
+  "robot_behavior_cloning",
+  "contact_aware_manipulation"
+ ]
+}

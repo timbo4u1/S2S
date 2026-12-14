@@ -1,0 +1,331 @@
+{
+ "spec_version": "3g.1.0",
+ "n_segments": 31851,
+ "dimension_status_distribution": {
+  "provenance": {
+   "PASS": 31851
+  },
+  "temporal_integrity": {
+   "PASS": 31851
+  },
+  "physical_validity": {
+   "WARNING": 8498,
+   "REJECTED": 10910,
+   "PASS": 6194,
+   "NOT_ASSESSED": 6249
+  },
+  "semantic_observability": {
+   "NOT_ASSESSED": 10254,
+   "WARNING": 21597
+  },
+  "compositional_evidence": {
+   "WARNING": 31851
+  },
+  "uncertainty_missingness": {
+   "WARNING": 31851
+  }
+ },
+ "use_case_verdict_distribution": {
+  "inertial_movement_pretraining": {
+   "CONDITIONAL": 8498,
+   "INADMISSIBLE": 10910,
+   "ADMISSIBLE": 6194,
+   "BLOCKED_NOT_ESTABLISHED": 6249
+  },
+  "human_activity_learning": {
+   "BLOCKED_NOT_ESTABLISHED": 11557,
+   "INADMISSIBLE": 10910,
+   "CONDITIONAL": 9384
+  },
+  "action_sequence_learning": {
+   "BLOCKED_NOT_ESTABLISHED": 11557,
+   "INADMISSIBLE": 10910,
+   "CONDITIONAL": 9384
+  },
+  "robot_behavior_cloning": {
+   "BLOCKED_NOT_ESTABLISHED": 31851
+  },
+  "contact_aware_manipulation": {
+   "BLOCKED_NOT_ESTABLISHED": 31851
+  }
+ },
+ "retention_fractions": {
+  "inertial_movement_pretraining": {
+   "CONDITIONAL": 0.26680480989607863,
+   "INADMISSIBLE": 0.34253241656462907,
+   "ADMISSIBLE": 0.19446799158582148,
+   "BLOCKED_NOT_ESTABLISHED": 0.19619478195347084
+  },
+  "human_activity_learning": {
+   "BLOCKED_NOT_ESTABLISHED": 0.36284575052588613,
+   "INADMISSIBLE": 0.34253241656462907,
+   "CONDITIONAL": 0.2946218329094848
+  },
+  "action_sequence_learning": {
+   "BLOCKED_NOT_ESTABLISHED": 0.36284575052588613,
+   "INADMISSIBLE": 0.34253241656462907,
+   "CONDITIONAL": 0.2946218329094848
+  },
+  "robot_behavior_cloning": {
+   "BLOCKED_NOT_ESTABLISHED": 1.0
+  },
+  "contact_aware_manipulation": {
+   "BLOCKED_NOT_ESTABLISHED": 1.0
+  }
+ },
+ "per_subject_windows": {
+  "subject101": 2613,
+  "subject102": 5238,
+  "subject103": 2961,
+  "subject104": 3861,
+  "subject105": 4389,
+  "subject106": 4239,
+  "subject107": 3672,
+  "subject108": 4779,
+  "subject109": 99
+ },
+ "per_device_windows": {
+  "hand": 10617,
+  "chest": 10617,
+  "ankle": 10617
+ },
+ "per_activity_id_windows": {
+  "0": 10254,
+  "1": 2259,
+  "12": 1374,
+  "13": 1233,
+  "16": 2058,
+  "17": 2796,
+  "2": 2169,
+  "24": 426,
+  "3": 2223,
+  "4": 2538,
+  "5": 900,
+  "6": 1653,
+  "7": 1968
+ },
+ "engine_tier_reference_distribution": {
+  "SILVER": 14325,
+  "GOLD": 7973,
+  "BRONZE": 1074,
+  "REJECTED": 2230
+ },
+ "law_failure_counts": {
+  "innovation_kurtosis": 6083,
+  "temporal_autocorrelation": 4689,
+  "imu_internal_consistency": 4610,
+  "spectral_flatness": 3360,
+  "cross_axis_cohesion": 840,
+  "resonance_frequency": 832,
+  "pointwise_jerk": 352,
+  "rigid_body_kinematics": 84,
+  "intra_window_splice": 41,
+  "jerk_bounds": 11
+ },
+ "top_reason_codes": {
+  "DIM:provenance:PASS": 95553,
+  "DIM:temporal_integrity:PASS": 95553,
+  "DIM:semantic_observability:WARNING": 43194,
+  "DIM:physical_validity:REJECTED": 32730,
+  "DIM:compositional_evidence:WARNING": 31851,
+  "REASON:compositional_evidence:WARNING:ordering and activityID boundaries exist; composition context does not": 31851,
+  "UC_BLOCK:contact_aware_manipulation:EMBODIMENT_SCOPE_UNSUPPORTED:human_wearable": 31851,
+  "UC_BLOCK:robot_behavior_cloning:EMBODIMENT_SCOPE_UNSUPPORTED:human_wearable": 31851,
+  "REASON:semantic_observability:WARNING:PROTOCOL_LABEL_UNVERIFIED": 30168,
+  "DIM:physical_validity:WARNING": 25494,
+  "REASON:physical_validity:WARNING:": 25494,
+  "DIM:semantic_observability:NOT_ASSESSED": 20508,
+  "REASON:semantic_observability:NOT_ASSESSED:UNLABELED_ACTIVITY_ID_0": 20508,
+  "DIM:physical_validity:NOT_ASSESSED": 18747,
+  "REASON:physical_validity:NOT_ASSESSED:INVALID_INPUT_PRESENT": 18747,
+  "DIM:physical_validity:PASS": 18582,
+  "REASON:semantic_observability:WARNING:PROTOCOL_LABEL_UNVERIFIED:UNMAPPED_ACTIVITY_ID": 13026,
+  "UC:action_sequence_learning:BLOCKED_NOT_ESTABLISHED": 11557,
+  "UC:human_activity_learning:BLOCKED_NOT_ESTABLISHED": 11557,
+  "UC:action_sequence_learning:INADMISSIBLE": 10910,
+  "UC:human_activity_learning:INADMISSIBLE": 10910,
+  "UC:inertial_movement_pretraining:INADMISSIBLE": 10910,
+  "UC:action_sequence_learning:CONDITIONAL": 9384,
+  "UC:human_activity_learning:CONDITIONAL": 9384,
+  "UC:inertial_movement_pretraining:CONDITIONAL": 8498,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis": 6513,
+  "UC:inertial_movement_pretraining:BLOCKED_NOT_ESTABLISHED": 6249,
+  "UC:inertial_movement_pretraining:ADMISSIBLE": 6194,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency": 5211,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis,spectral_flatness,temporal_autocorrelation": 2367,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis,spectral_flatness": 2313,
+  "REASON:physical_validity:REJECTED:spectral_flatness,temporal_autocorrelation": 1968,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis": 1902,
+  "REASON:physical_validity:REJECTED:innovation_kurtosis,temporal_autocorrelation": 1536,
+  "REASON:physical_validity:REJECTED:cross_axis_cohesion": 1317,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,spectral_flatness,temporal_autocorrelation": 1185,
+  "REASON:physical_validity:REJECTED:temporal_autocorrelation": 1077,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,innovation_kurtosis,temporal_autocorrelation": 1041,
+  "REASON:physical_validity:REJECTED:pointwise_jerk": 852,
+  "REASON:physical_validity:REJECTED:imu_internal_consistency,temporal_autocorrelation": 669
+ },
+ "subjects": [
+  {
+   "subject_id": "subject101",
+   "artifact": "subject101.dat",
+   "sha256": "4381cbfbfaa5edf40baa1da3bf857e2bd5d5018fac497e08239c75d7bbe1b2f9",
+   "n_rows_valid": 223187,
+   "n_rows_dropped_malformed": 1,
+   "timestamp_audit": {
+    "n": 223187,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject102",
+   "artifact": "subject102.dat",
+   "sha256": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+   "n_rows_valid": 447000,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 447000,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999308784,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject103",
+   "artifact": "subject103.dat",
+   "sha256": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+   "n_rows_valid": 252833,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 252833,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject104",
+   "artifact": "subject104.dat",
+   "sha256": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+   "n_rows_valid": 329576,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 329576,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject105",
+   "artifact": "subject105.dat",
+   "sha256": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+   "n_rows_valid": 374783,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 374783,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject106",
+   "artifact": "subject106.dat",
+   "sha256": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+   "n_rows_valid": 361817,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 361817,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject107",
+   "artifact": "subject107.dat",
+   "sha256": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+   "n_rows_valid": 313599,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 313599,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject108",
+   "artifact": "subject108.dat",
+   "sha256": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc",
+   "n_rows_valid": 408031,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 408031,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.009999999999990905,
+    "min_dt_s": 0.009999999999763531,
+    "max_dt_s": 0.010000000000218279,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  },
+  {
+   "subject_id": "subject109",
+   "artifact": "subject109.dat",
+   "sha256": "5109d5cd8334769566b4ae602adf3e5f4bb7b9ee8ca678f0c481d333114b07c7",
+   "n_rows_valid": 8477,
+   "n_rows_dropped_malformed": 0,
+   "timestamp_audit": {
+    "n": 8477,
+    "monotonic_nondecreasing": true,
+    "n_duplicate_or_reversal": 0,
+    "median_dt_s": 0.00999999999999801,
+    "min_dt_s": 0.009999999999990905,
+    "max_dt_s": 0.010000000000005116,
+    "n_gaps_gt_2x_median": 0,
+    "nominal_hz": 100.0,
+    "caveat": "merged-file timestamps; the three IMUs' real rates differ by <0.4% per official spec \u2014 per-device true sample times are not separately recorded"
+   }
+  }
+ ]
+}

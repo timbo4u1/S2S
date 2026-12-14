@@ -1,0 +1,185 @@
+{
+ "milestone": "3G.3-phase4",
+ "graph_spec_version": "3g.3.2",
+ "selection_policy_version": "3g.2.selection.v3.2.2",
+ "selection_policy_version_v3_1": "3g.2.selection.v3.1",
+ "selection_policy_version_v3": "3g.2.selection.v3",
+ "selection_policy_version_legacy_v2": "3g.2.selection.v2",
+ "engine": {
+  "modification": "none; no engine re-run"
+ },
+ "inputs": {
+  "v2_passports": "outputs/v2/passports_v2.jsonl.gz",
+  "v2_passports_sha256": "352fb6f2da99ece5eb2f6e8823f837ebe089692eca0c37be187a109f35d506b2",
+  "temporal_evidence": "per-window source_row_* and full-interval anomaly counts recomputed in-memory from raw PAMAP2 via pamap2.window_source_rows + temporal_audit.assess_window_temporal; passport files unmodified",
+  "temporal_evidence_sources": [
+   {
+    "participant": "subject101",
+    "artifact": "subject101.dat",
+    "sha256": "4381cbfbfaa5edf40baa1da3bf857e2bd5d5018fac497e08239c75d7bbe1b2f9",
+    "n_source_rows": 223188,
+    "n_rows_valid": 223187,
+    "n_rows_dropped_malformed": 1,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject102",
+    "artifact": "subject102.dat",
+    "sha256": "468f3c6ba3e6e961f383783665265afbcddbbd33a3a84bba0386b7d0d4e3c632",
+    "n_source_rows": 447000,
+    "n_rows_valid": 447000,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject103",
+    "artifact": "subject103.dat",
+    "sha256": "5be64631d085e3efc700728395516da3512ff9de17dab30d253508441a98d3f0",
+    "n_source_rows": 252833,
+    "n_rows_valid": 252833,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject104",
+    "artifact": "subject104.dat",
+    "sha256": "7eb272213cbfe11d9e466a2163b6c9c2ed8d2542fc6f08283fd1bf222cac8994",
+    "n_source_rows": 329576,
+    "n_rows_valid": 329576,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject105",
+    "artifact": "subject105.dat",
+    "sha256": "7837cfede57fe45ec20d553c6c2b0c498ab324daae23bfd202c0ffea9f71a7f6",
+    "n_source_rows": 374783,
+    "n_rows_valid": 374783,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject106",
+    "artifact": "subject106.dat",
+    "sha256": "0da1dda3fa56d75d6413fc9198949d3ebc2102d77574cb5fe0739674687609f2",
+    "n_source_rows": 361817,
+    "n_rows_valid": 361817,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject107",
+    "artifact": "subject107.dat",
+    "sha256": "a02195e9599eb249f79103912d27eb4f62d8a0f59e4763b0dd8250fee5f3f020",
+    "n_source_rows": 313599,
+    "n_rows_valid": 313599,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject108",
+    "artifact": "subject108.dat",
+    "sha256": "81ce6b21b9c1e01dc02099c4f9387699547b08b28b387d09a56e0cb0a8af22fc",
+    "n_source_rows": 408031,
+    "n_rows_valid": 408031,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   },
+   {
+    "participant": "subject109",
+    "artifact": "subject109.dat",
+    "sha256": "5109d5cd8334769566b4ae602adf3e5f4bb7b9ee8ca678f0c481d333114b07c7",
+    "n_source_rows": 8477,
+    "n_rows_valid": 8477,
+    "n_rows_dropped_malformed": 0,
+    "parser": "milestone_3g.pamap2.load_subject/file_sha256 (strict 54-column parser)",
+    "spec_version": "3g.1.0"
+   }
+  ]
+ },
+ "supersedes": {
+  "g_obs": "outputs/v3/ (3g.3.0 artifacts preserved)",
+  "candidates": "outputs/v3/ candidates_v1 preserved",
+  "g_act": "outputs/v3/ graph_v1 preserved",
+  "views": "outputs/v2/corpus_views_v2.json (3g.2.selection.v1 preserved)",
+  "views_v3": "outputs/v4/corpus_views_v3.json (3g.2.selection.v3 preserved)",
+  "views_v3_1": "outputs/v4/corpus_views_v3_1.json (3g.2.selection.v3.1 preserved)",
+  "views_v3_2": "outputs/v4/corpus_views_v3_2.json (3g.2.selection.v3.2 preserved)",
+  "views_v3_2_1": "outputs/v4/corpus_views_v3_2_1.json (3g.2.selection.v3.2.1 preserved)"
+ },
+ "outputs": {
+  "g_obs_nodes": "observed_sequence_nodes_v2.jsonl.gz",
+  "g_obs_edges": "observed_sequence_edges_v2.jsonl.gz",
+  "g_obs_meta": "observed_sequence_graph_v2.json",
+  "candidates": "action_transition_candidates_v2.jsonl.gz",
+  "g_act": "action_transition_graph_v2.json",
+  "views": "corpus_views_v2.json",
+  "views_v3": "corpus_views_v3.json",
+  "views_v3_1": "corpus_views_v3_1.json",
+  "views_v3_2": "corpus_views_v3_2.json",
+  "transition_report": "transition_status_report_v2.json",
+  "g_obs_nodes_sha256": "19f132bba21be60c7e2260c96e58d588d7060e4c0d8077fc499e228431384829",
+  "g_obs_edges_sha256": "b1a1ffc18021b1ac5458d0b08282e4d11110bdd0b2516fc58c8066d6386b141d",
+  "g_obs_meta_sha256": "ecf20b2a45100709e7f00d0c4f66b9fb5f13b4c51ee97b00ba31d8dd393f3440",
+  "candidates_sha256": "9ea1da7b3105336cd08900b7308f8febfc73f0c224982f3748fea5dce132939e",
+  "g_act_sha256": "dd951c951a843cf4977fc2e7d463b68827f1eb19e73a1520f9908fd874290131",
+  "views_sha256": "5dcc690a2ea6f3037a6ade60f708fc463285b89f9f4bc3e22dddb0df8a03009e",
+  "views_v3_sha256": "80364c0cffe152f99ca9850743acf69b5535b43a4eabc56f8d083647fc69a8dd",
+  "views_v3_1_sha256": "67cbf9f2fafdc4b16af8c439bc4923b0ac3be926355035cdb27c384f2ecd43eb",
+  "views_v3_2_sha256": "9fc6d5cddb94fd44391c610f29178104d9d30852ce244ae7ac697992cbe4ee8a",
+  "transition_report_sha256": "f5786dec7e062289db5b26e3e309d64247c77f54272bfd25a0dd0980918fa092",
+  "views_v3_2_1": "corpus_views_v3_2_1.json",
+  "views_v3_2_1_sha256": "9998555830c09f8433870a16357f3bb9fa8d81ee5a62f7bdccfabe8da7ff71b8",
+  "views_v3_2_2": "corpus_views_v3_2_2.json",
+  "views_v3_2_2_sha256": "f63dc2b12bde6f69968160fb0dc75b3dcc1db3f7092733ed6566ab20d8c51f2b"
+ },
+ "totals": {
+  "n_g_obs_nodes": 28357,
+  "n_g_obs_edges": 25575,
+  "n_gap_nodes": 2755,
+  "n_candidates": 15013,
+  "g_act_edges": 0
+ },
+ "selection_policy_version_v3_2": "3g.2.selection.v3.2",
+ "selection_policy_version_v3_2_1": "3g.2.selection.v3.2.1",
+ "record_key_namespace": {
+  "unique_valid_segment_id": "sid:v1:<base64url-encoded UTF-8 segment_id>",
+  "duplicate_conflicting_absent_invalid": "record:v1:<full-sha256>:<ordinal>",
+  "guarantee": "namespaces are disjoint; a user-supplied segment_id cannot occupy the generated record:v1 namespace; every record_key is globally unique or construction fails closed"
+ },
+ "fingerprint_contract": {
+  "canonical_json": "json.dumps(passport, sort_keys=True, separators=(',', ':'), allow_nan=False)",
+  "accepted_types": [
+   "null",
+   "Boolean",
+   "string",
+   "integer",
+   "finite float",
+   "list",
+   "dict(str keys)"
+  ],
+  "rejected_types": [
+   "set",
+   "tuple",
+   "arbitrary objects",
+   "non-string dict keys",
+   "NaN",
+   "infinity"
+  ],
+  "default_str": "not used; unsupported values raise SelectionValidationError"
+ },
+ "coverage_basis_semantics": {
+  "sample_count_only": "valid n_samples; row bounds unavailable; coverage_ok=True does not imply row-span validation",
+  "sample_count_and_row_span": "valid sample count and valid row span",
+  "invalid": "malformed or inconsistent sample/row evidence",
+  "row_bounds_valid_null_distinct": "row_bounds_valid=None is distinct from True"
+ }
+}

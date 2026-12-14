@@ -1,0 +1,1460 @@
+{
+  "metadata": {
+    "version": "0.1",
+    "dataset": "/Users/timbo/droid_data/droid_100/1.0.0",
+    "n_episodes_requested": 10,
+    "n_tfrecord_files": 31,
+    "droid_hz_nominal": 15,
+    "timestamp_verification": "NOT VERIFIED - using nominal 15Hz"
+  },
+  "episodes": [
+    {
+      "episode_idx": 0,
+      "episode_id": "e/nfs/kun2/datasets/r2d2/r2d2-data-full/RAIL/success/2023-04-17/Mon_Apr_17_14",
+      "language_instruction": "Put the marker inside the silver pot",
+      "n_steps": 552,
+      "n_images": 498,
+      "data_integrity": {
+        "n_steps": 552,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              552,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 3306,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 227.16852291801692,
+            "std": 367.85504909292376,
+            "max": 1772.6766467880434
+          },
+          "acceleration": {
+            "mean": 6230.5082076987965,
+            "std": 9218.816226570363,
+            "max": 46151.875740695425
+          },
+          "jerk": {
+            "mean": 176470.34905667053,
+            "std": 245909.76674790945,
+            "max": 1197156.0230616527
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 83.33519302449793,
+            "std": 247.53024282676043,
+            "max": 2107.0065879821777
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 205.24834217950072,
+            "std": 350.0621841438311,
+            "max": 2366.4187261862917
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 15.144568194534461,
+          "max_diff": 118.1784431192029,
+          "std_diff": 24.523669939528254,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 46151.875740695425,
+          "mean_accel": 6230.5082076987965,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1197156.0230616527,
+          "mean_jerk": 176470.34905667053
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 5.5556795349665276,
+          "max_diff": 140.46710586547852,
+          "std_diff": 16.502016188450696,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 498,
+          "image_size_stats": {
+            "mean": 32033.5,
+            "std": 51.34247754053168,
+            "min": 31964,
+            "max": 32112
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 552,
+          "expected_steps_at_15hz": 552,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 1,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/success/2023-10-18/Wed_Oct_18_15",
+      "language_instruction": "Put one green sachet in the grey bowl.",
+      "n_steps": 511,
+      "n_images": 426,
+      "data_integrity": {
+        "n_steps": 511,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              511,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 1,
+        "missing_observations": 3060,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 273.63798657699715,
+            "std": 407.64576327138957,
+            "max": 2131.912792720182
+          },
+          "acceleration": {
+            "mean": 7600.90536611729,
+            "std": 10276.048160830363,
+            "max": 52604.83679611797
+          },
+          "jerk": {
+            "mean": 216564.5269189235,
+            "std": 274969.78417085146,
+            "max": 1439041.1589073706
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 97.98784476241684,
+            "std": 240.9881238543391,
+            "max": 1504.3354797363281
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 259.93560252839177,
+            "std": 376.31301613849183,
+            "max": 1650.345504846349
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 18.24253243846648,
+          "max_diff": 142.12751951467882,
+          "std_diff": 27.176384218092636,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 52604.83679611797,
+          "mean_accel": 7600.90536611729,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1439041.1589073706,
+          "mean_jerk": 216564.5269189235
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 6.532522984161122,
+          "max_diff": 100.28903198242188,
+          "std_diff": 16.06587492362261,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 426,
+          "image_size_stats": {
+            "mean": 26206.0,
+            "std": 40.588175618029446,
+            "min": 26135,
+            "max": 26273
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 511,
+          "expected_steps_at_15hz": 511,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 2,
+      "episode_id": "f/nfs/kun2/datasets/r2d2/r2d2-data-full/WEIRD/success/2024-01-11/Thu_Jan_11_20",
+      "language_instruction": "",
+      "n_steps": 389,
+      "n_images": 1788,
+      "data_integrity": {
+        "n_steps": 389,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              389,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2328,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 337.6524459934264,
+            "std": 511.150600621925,
+            "max": 2733.4718334516874
+          },
+          "acceleration": {
+            "mean": 9512.7288975863,
+            "std": 13287.480520977679,
+            "max": 76498.20099991493
+          },
+          "jerk": {
+            "mean": 274473.8993027604,
+            "std": 364636.6186245526,
+            "max": 2287831.8709097803
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 146.58763489591985,
+            "std": 323.03627534851285,
+            "max": 1479.5332018268527
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 312.9844420926578,
+            "std": 465.022104120604,
+            "max": 2544.856226557185
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 22.510163066228426,
+          "max_diff": 182.23145556344582,
+          "std_diff": 34.076706708128334,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 76498.20099991493,
+          "mean_accel": 9512.7288975863,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 2287831.8709097803,
+          "mean_jerk": 274473.8993027604
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 9.772508993061322,
+          "max_diff": 98.63554678845685,
+          "std_diff": 21.535751689900856,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 1788,
+          "image_size_stats": {
+            "mean": 28815.3,
+            "std": 80.45999005717066,
+            "min": 28716,
+            "max": 28960
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 389,
+          "expected_steps_at_15hz": 389,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 3,
+      "episode_id": "e/nfs/kun2/datasets/r2d2/r2d2-data-full/IPRL/success/2023-09-22/Fri_Sep_22_17",
+      "language_instruction": "Move the glass in the dish washer to the middle row",
+      "n_steps": 385,
+      "n_images": 1212,
+      "data_integrity": {
+        "n_steps": 385,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              385,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2304,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 314.1550105657021,
+            "std": 421.30560466685506,
+            "max": 2141.026253225728
+          },
+          "acceleration": {
+            "mean": 8672.168078634713,
+            "std": 10459.301740274035,
+            "max": 55357.55666834256
+          },
+          "jerk": {
+            "mean": 245613.79693621772,
+            "std": 277541.5230658021,
+            "max": 1494508.5776949218
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 122.15915955330985,
+            "std": 282.9265787413439,
+            "max": 1660.598201751709
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 311.67996570107374,
+            "std": 409.52990165842306,
+            "max": 2044.0159355655817
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 20.943667371046807,
+          "max_diff": 142.73508354838188,
+          "std_diff": 28.08704031112367,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 55357.55666834256,
+          "mean_accel": 8672.168078634713,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1494508.5776949218,
+          "mean_jerk": 245613.79693621772
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 8.143943970220656,
+          "max_diff": 110.70654678344727,
+          "std_diff": 18.86177191608959,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 1212,
+          "image_size_stats": {
+            "mean": 32450.5,
+            "std": 59.84020387665804,
+            "min": 32345,
+            "max": 32537
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 385,
+          "expected_steps_at_15hz": 385,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 4,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/success/2023-11-07/Tue_Nov__7_15",
+      "language_instruction": "",
+      "n_steps": 528,
+      "n_images": 588,
+      "data_integrity": {
+        "n_steps": 528,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              528,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 3162,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 260.9073954793013,
+            "std": 386.0916918415753,
+            "max": 1852.586790304744
+          },
+          "acceleration": {
+            "mean": 7309.88089173466,
+            "std": 9705.221549190785,
+            "max": 53121.07502403877
+          },
+          "jerk": {
+            "mean": 207925.54355515895,
+            "std": 260698.4175633843,
+            "max": 1195254.1974771484
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 72.84342395868092,
+            "std": 203.87747106946682,
+            "max": 1901.9848251342773
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 249.11115488506005,
+            "std": 348.31837449309273,
+            "max": 1759.9129149568205
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 17.39382636528675,
+          "max_diff": 123.50578602031628,
+          "std_diff": 25.73944612277169,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 53121.07502403877,
+          "mean_accel": 7309.88089173466,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1195254.1974771484,
+          "mean_jerk": 207925.54355515895
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 4.856228263912061,
+          "max_diff": 126.79898834228516,
+          "std_diff": 13.59183140463112,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 588,
+          "image_size_stats": {
+            "mean": 28686.4,
+            "std": 78.72128047739062,
+            "min": 28627,
+            "max": 28898
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 528,
+          "expected_steps_at_15hz": 528,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 5,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/success/2024-01-16/Tue_Jan_16_16",
+      "language_instruction": "",
+      "n_steps": 537,
+      "n_images": 519,
+      "data_integrity": {
+        "n_steps": 537,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              537,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 3216,
+        "image_decode_failures": 0,
+        "duplicate_images": 1,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 187.03235170766428,
+            "std": 330.4053664203314,
+            "max": 1943.8253518005006
+          },
+          "acceleration": {
+            "mean": 5186.569783990937,
+            "std": 8355.177169730896,
+            "max": 45324.05796184968
+          },
+          "jerk": {
+            "mean": 147849.69385110552,
+            "std": 223695.1127487305,
+            "max": 1312296.3637083608
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 71.06300834052058,
+            "std": 188.60969879400258,
+            "max": 1450.5825778841972
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 236.60135447676592,
+            "std": 384.81724974755156,
+            "max": 1516.16001104266
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 12.468823447177616,
+          "max_diff": 129.58835678670005,
+          "std_diff": 22.027024428022095,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 45324.05796184968,
+          "mean_accel": 5186.569783990937,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1312296.3637083608,
+          "mean_jerk": 147849.69385110552
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 4.73753388936804,
+          "max_diff": 96.70550519227982,
+          "std_diff": 12.573979919600173,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 519,
+          "image_size_stats": {
+            "mean": 20242.4,
+            "std": 48.53905643911921,
+            "min": 20172,
+            "max": 20330
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 537,
+          "expected_steps_at_15hz": 537,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 6,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/failure/2023-10-18/Wed_Oct_18_17",
+      "language_instruction": "",
+      "n_steps": 351,
+      "n_images": 570,
+      "data_integrity": {
+        "n_steps": 351,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              351,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2100,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 324.81577280214253,
+            "std": 469.13485699871416,
+            "max": 2269.095942331278
+          },
+          "acceleration": {
+            "mean": 9072.856575194248,
+            "std": 11870.462482092526,
+            "max": 60469.995259822645
+          },
+          "jerk": {
+            "mean": 260170.02930306454,
+            "std": 319017.0425273239,
+            "max": 1537354.907007565
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 109.61635718811489,
+            "std": 290.38505031692074,
+            "max": 1751.689052581787
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 309.87059564264126,
+            "std": 386.5839660153124,
+            "max": 1871.762759709514
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 21.654384853476166,
+          "max_diff": 151.2730628220852,
+          "std_diff": 31.27565713324761,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 60469.995259822645,
+          "mean_accel": 9072.856575194248,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1537354.907007565,
+          "mean_jerk": 260170.02930306454
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 7.307757145874327,
+          "max_diff": 116.77927017211914,
+          "std_diff": 19.359003354461382,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 570,
+          "image_size_stats": {
+            "mean": 23002.0,
+            "std": 72.0388783921571,
+            "min": 22916,
+            "max": 23180
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 351,
+          "expected_steps_at_15hz": 351,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 7,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/BVL/success/2024-02-17/Sat_Feb_17_22",
+      "language_instruction": "",
+      "n_steps": 383,
+      "n_images": 513,
+      "data_integrity": {
+        "n_steps": 383,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              383,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2292,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 271.5951906023847,
+            "std": 367.08113697608275,
+            "max": 1697.9767903392442
+          },
+          "acceleration": {
+            "mean": 7636.18795151721,
+            "std": 9204.837709328693,
+            "max": 44679.240910808505
+          },
+          "jerk": {
+            "mean": 219392.31666620492,
+            "std": 245674.05209573967,
+            "max": 1146234.4393336806
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 168.48086438310366,
+            "std": 344.4367973398263,
+            "max": 2023.7553405761719
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 366.0337888525374,
+            "std": 422.42597426772676,
+            "max": 2474.1849765125426
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 18.106346040158982,
+          "max_diff": 113.19845268928295,
+          "std_diff": 24.472075798405516,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 44679.240910808505,
+          "mean_accel": 7636.18795151721,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1146234.4393336806,
+          "mean_jerk": 219392.31666620492
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 11.232057625540246,
+          "max_diff": 134.91702270507812,
+          "std_diff": 22.962453155988417,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 513,
+          "image_size_stats": {
+            "mean": 14194.0,
+            "std": 56.878818553131005,
+            "min": 14111,
+            "max": 14320
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 383,
+          "expected_steps_at_15hz": 383,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 8,
+      "episode_id": "f/nfs/kun2/datasets/r2d2/r2d2-data-full/ILIAD/success/2023-08-30/Wed_Aug_30_09",
+      "language_instruction": "Turn the light off.",
+      "n_steps": 417,
+      "n_images": 744,
+      "data_integrity": {
+        "n_steps": 417,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              417,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2496,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 321.63396428483225,
+            "std": 400.7958866115436,
+            "max": 2196.9891505224114
+          },
+          "acceleration": {
+            "mean": 8957.947464973426,
+            "std": 10076.445990958602,
+            "max": 53960.7367661746
+          },
+          "jerk": {
+            "mean": 255497.0564689868,
+            "std": 269531.08158640703,
+            "max": 1482967.32202153
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 93.22944781039163,
+            "std": 214.00905814372172,
+            "max": 1451.0872542858124
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 352.6539752154385,
+            "std": 440.4190176547804,
+            "max": 2328.3830156700815
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 21.442264285655483,
+          "max_diff": 146.46594336816077,
+          "std_diff": 26.719725774102905,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 53960.7367661746,
+          "mean_accel": 8957.947464973426,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1482967.32202153,
+          "mean_jerk": 255497.0564689868
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 6.2152965206927755,
+          "max_diff": 96.73915028572083,
+          "std_diff": 14.267270542914781,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 744,
+          "image_size_stats": {
+            "mean": 18647.9,
+            "std": 61.00237700286768,
+            "min": 18545,
+            "max": 18720
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 417,
+          "expected_steps_at_15hz": 417,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    },
+    {
+      "episode_idx": 9,
+      "episode_id": "h/nfs/kun2/datasets/r2d2/r2d2-data-full/AUTOLab/success/2023-10-15/Sun_Oct_15_19",
+      "language_instruction": "Put the  cable in the storage box",
+      "n_steps": 389,
+      "n_images": 357,
+      "data_integrity": {
+        "n_steps": 389,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              389,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 2328,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 0,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "cartesian": {
+          "velocity": {
+            "mean": 308.86287788928433,
+            "std": 396.42600864962833,
+            "max": 1919.6170567925908
+          },
+          "acceleration": {
+            "mean": 8643.850259050621,
+            "std": 9721.629089468688,
+            "max": 44944.6320388386
+          },
+          "jerk": {
+            "mean": 244727.39677305712,
+            "std": 257736.95155191346,
+            "max": 1235578.6406037018
+          }
+        },
+        "gripper": {
+          "velocity": {
+            "mean": 133.83996331284825,
+            "std": 307.11802145179337,
+            "max": 2227.9591369628906
+          }
+        },
+        "orientation": {
+          "angular_velocity": {
+            "mean": 377.20861540709865,
+            "std": 425.632969894958,
+            "max": 1568.0382682373986
+          }
+        }
+      },
+      "quality_indicators": {
+        "joint_discontinuities": {},
+        "cartesian_discontinuities": {
+          "mean_diff": 20.590858525952292,
+          "max_diff": 127.97447045283938,
+          "std_diff": 26.42840057664189,
+          "definition": "Euclidean distance between consecutive cartesian positions",
+          "units": "position units (unknown)",
+          "assumptions": [
+            "Actions represent cartesian deltas",
+            "Constant sampling rate"
+          ]
+        },
+        "excessive_acceleration": {
+          "max_accel": 44944.6320388386,
+          "mean_accel": 8643.850259050621,
+          "definition": "Maximum and mean cartesian acceleration magnitude",
+          "units": "position_units/s\u00b2 (assuming constant hz)",
+          "assumptions": [
+            "Constant sampling rate",
+            "Cartesian deltas interpretation"
+          ],
+          "max_jerk": 1235578.6406037018,
+          "mean_jerk": 244727.39677305712
+        },
+        "command_observation_inconsistency": {},
+        "gripper_discontinuities": {
+          "mean_diff": 8.922664220856552,
+          "max_diff": 148.53060913085938,
+          "std_diff": 20.474534763452894,
+          "definition": "Absolute difference in gripper position between consecutive steps",
+          "units": "gripper units (unknown)",
+          "assumptions": [
+            "Gripper is last dimension of action vector"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 357,
+          "image_size_stats": {
+            "mean": 27952.6,
+            "std": 36.85159426673424,
+            "min": 27909,
+            "max": 28030
+          },
+          "definition": "Image size consistency and count",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 389,
+          "expected_steps_at_15hz": 389,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        }
+      },
+      "field_counts": {
+        "obs_joint_position_count": 1,
+        "obs_cartesian_position_count": 1,
+        "obs_gripper_position_count": 1,
+        "obs_exterior_image_1_left_count": 1,
+        "obs_exterior_image_2_left_count": 1,
+        "obs_wrist_image_left_count": 1,
+        "act_joint_position_count": 1,
+        "act_joint_velocity_count": 1,
+        "act_cartesian_position_count": 1,
+        "act_cartesian_velocity_count": 1,
+        "act_gripper_position_count": 1,
+        "act_gripper_velocity_count": 1
+      }
+    }
+  ],
+  "aggregate_stats": {
+    "n_episodes": 10,
+    "steps_stats": {
+      "mean": 444.2,
+      "std": 73.81571648368659,
+      "min": 351,
+      "max": 552
+    },
+    "images_stats": {
+      "mean": 721.5,
+      "std": 421.17745666167843,
+      "min": 357,
+      "max": 1788
+    },
+    "total_nan": 0,
+    "total_inf": 0,
+    "total_repeated": 1
+  }
+}

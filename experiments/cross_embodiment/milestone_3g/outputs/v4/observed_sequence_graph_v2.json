@@ -1,0 +1,22 @@
+{
+ "graph_spec_version": "3g.3.2",
+ "edge_artifact_version": "temporal_edges_v2",
+ "graph_kind": "observed_sequence",
+ "grouping_key": [
+  "dataset_id",
+  "dataset_version",
+  "session_id",
+  "participant_id",
+  "embodiment_id",
+  "device_id",
+  "stream_id"
+ ],
+ "semantics": "chronological ordering evidence only; edges do not assert physical action composability; no edge crosses dataset/session/participant/device boundaries; ADJACENT_CONTIGUOUS requires consecutive source rows, in-band boundary timestamps and anomaly-free endpoints",
+ "n_nodes": 28357,
+ "n_edges": 25575,
+ "n_gap_nodes": 2755,
+ "n_streams": 27,
+ "edge_identity_requirement": "edges require known dataset_id/session_id/participant_id/embodiment_id/device_id/stream_id; dataset_version exempt",
+ "n_edges_suppressed_unknown_identity": 0,
+ "n_edges_suppressed_identity_conflict": 0
+}

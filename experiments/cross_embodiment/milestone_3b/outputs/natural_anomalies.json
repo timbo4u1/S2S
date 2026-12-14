@@ -1,0 +1,397 @@
+{
+  "quality_anomalies": [
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "38",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SUSTAINED_PLATEAU",
+      "domain": "robot_state_combined_ns",
+      "segment_start": "185",
+      "segment_end": "203",
+      "length": "19",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1707436477061743768",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "55",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SUSTAINED_PLATEAU",
+      "domain": "robot_state_combined_ns",
+      "segment_start": "158",
+      "segment_end": "182",
+      "length": "25",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1689093414845680950",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "55",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SUSTAINED_PLATEAU",
+      "domain": "robot_state_combined_ns",
+      "segment_start": "194",
+      "segment_end": "205",
+      "length": "12",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1689093417336748250",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "61",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SUSTAINED_PLATEAU",
+      "domain": "robot_state_combined_ns",
+      "segment_start": "19",
+      "segment_end": "34",
+      "length": "16",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1699576320270888167",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "61",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SUSTAINED_PLATEAU",
+      "domain": "robot_state_combined_ns",
+      "segment_start": "36",
+      "segment_end": "50",
+      "length": "15",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1699576321544990053",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "78",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SINGLE_DUPLICATE",
+      "domain": "cameras_28834630_estimated_capture",
+      "segment_start": "202",
+      "segment_end": "203",
+      "length": "2",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1704787916317000000",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "segment",
+      "kind": "v042_segment_finding",
+      "episode_id": "78",
+      "source": "HDF5",
+      "segment_type": "TIMESTAMP_SINGLE_DUPLICATE",
+      "domain": "cameras_28834630_frame_received",
+      "segment_start": "202",
+      "segment_end": "203",
+      "length": "2",
+      "severity": "WARNING",
+      "payload_changed": "True",
+      "evidence": "1704787916358000000",
+      "action": "WARNING not automatic rejection"
+    },
+    {
+      "level": "SEGMENT",
+      "scope": "SEGMENT",
+      "kind": "fresh_h5_probe",
+      "episode_id": 38,
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "status": "WARNING",
+      "evidence": {
+        "segments_examined": 1,
+        "constant_segments": 1,
+        "corroborated_segments": 1,
+        "inconclusive_segments": 0,
+        "segments": [
+          {
+            "start": 185,
+            "end": 203,
+            "length": 19,
+            "command_changes": true,
+            "independent_channel_changes": false
+          }
+        ]
+      },
+      "clock_domain": null
+    },
+    {
+      "level": "SEGMENT",
+      "scope": "SEGMENT",
+      "kind": "fresh_h5_probe",
+      "episode_id": 55,
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "status": "WARNING",
+      "evidence": {
+        "segments_examined": 2,
+        "constant_segments": 2,
+        "corroborated_segments": 2,
+        "inconclusive_segments": 0,
+        "segments": [
+          {
+            "start": 158,
+            "end": 182,
+            "length": 25,
+            "command_changes": true,
+            "independent_channel_changes": false
+          },
+          {
+            "start": 194,
+            "end": 205,
+            "length": 12,
+            "command_changes": true,
+            "independent_channel_changes": false
+          }
+        ]
+      },
+      "clock_domain": null
+    },
+    {
+      "level": "SEGMENT",
+      "scope": "SEGMENT",
+      "kind": "fresh_h5_probe",
+      "episode_id": 61,
+      "check_id": "ROBOT_JOINT_STATE_SEGMENT_PLATEAU",
+      "status": "WARNING",
+      "evidence": {
+        "segments_examined": 2,
+        "constant_segments": 2,
+        "corroborated_segments": 2,
+        "inconclusive_segments": 0,
+        "segments": [
+          {
+            "start": 19,
+            "end": 34,
+            "length": 16,
+            "command_changes": true,
+            "independent_channel_changes": false
+          },
+          {
+            "start": 36,
+            "end": 50,
+            "length": 15,
+            "command_changes": true,
+            "independent_channel_changes": false
+          }
+        ]
+      },
+      "clock_domain": null
+    },
+    {
+      "level": "EPISODE",
+      "scope": "EPISODE",
+      "kind": "fresh_h5_probe",
+      "episode_id": 78,
+      "check_id": "ROBOT_SEQUENCE_LENGTH_COMPATIBILITY",
+      "status": "WARNING",
+      "evidence": {
+        "h5_steps": 325,
+        "rlds_steps": 323,
+        "delta": 2
+      },
+      "clock_domain": null
+    },
+    {
+      "level": "SEGMENT",
+      "scope": "SEGMENT",
+      "kind": "fresh_h5_probe",
+      "episode_id": 78,
+      "check_id": "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY",
+      "status": "WARNING",
+      "evidence": {
+        "domain": "cameras/28834630_estimated_capture",
+        "n": 325,
+        "decreases": 0,
+        "duplicate_transitions": 1,
+        "max_delta": 9104.0,
+        "min_delta": 0.0,
+        "nonfinite_intervals": 0,
+        "plateau_count": 1,
+        "plateaus": [
+          {
+            "start": 202,
+            "end": 203,
+            "length": 2,
+            "value": 1704787916317
+          }
+        ],
+        "units": "UNKNOWN",
+        "sustained_plateau": false
+      },
+      "clock_domain": "cameras/28834630_estimated_capture"
+    },
+    {
+      "level": "SEGMENT",
+      "scope": "SEGMENT",
+      "kind": "fresh_h5_probe",
+      "episode_id": 78,
+      "check_id": "ROBOT_TIMESTAMP_DOMAIN_INTEGRITY",
+      "status": "WARNING",
+      "evidence": {
+        "domain": "cameras/28834630_frame_received",
+        "n": 325,
+        "decreases": 0,
+        "duplicate_transitions": 1,
+        "max_delta": 9104.0,
+        "min_delta": 0.0,
+        "nonfinite_intervals": 0,
+        "plateau_count": 1,
+        "plateaus": [
+          {
+            "start": 202,
+            "end": 203,
+            "length": 2,
+            "value": 1704787916358
+          }
+        ],
+        "units": "UNKNOWN",
+        "sustained_plateau": false
+      },
+      "clock_domain": "cameras/28834630_frame_received"
+    }
+  ],
+  "acquisition_unavailable": [
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 6,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 11,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 19,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 22,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 23,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 27,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 29,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 30,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 33,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 39,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 40,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 44,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 50,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 56,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 57,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 60,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 73,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 75,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 83,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    },
+    {
+      "kind": "raw_unavailable",
+      "episode_id": 97,
+      "h5_status": "INVALID_CONTAINER",
+      "note": "acquisition unavailable; not quality rejection"
+    }
+  ],
+  "descriptive_observations": [
+    {
+      "kind": "sequence_delta",
+      "episode_id": 78,
+      "h5_minus_rlds_steps": 2
+    }
+  ],
+  "inconclusive_findings": []
+}

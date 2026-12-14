@@ -1,0 +1,1780 @@
+{
+  "metadata": {
+    "version": "0.1.1",
+    "dataset": "/Users/timbo/droid_data/droid_100/1.0.0",
+    "n_episodes_requested": 5,
+    "n_tfrecord_files": 31,
+    "droid_hz_nominal": 15,
+    "timestamp_verification": "NOT VERIFIED - using nominal 15Hz",
+    "schema_corrections": [
+      "action: 7-dim = 6 joint velocities + 1 gripper position (NOT cartesian)",
+      "action_dict.*: Separate fields for joint/cartesian position/velocity",
+      "observation.*: Measured state (joint_position, cartesian_position, gripper_position)",
+      "Proper protobuf parsing required for full field extraction"
+    ]
+  },
+  "episodes": [
+    {
+      "episode_idx": 0,
+      "episode_id": "e/nfs/kun2/datasets/r2d2/r2d2-data-full/RAIL/success/2023-04-17/Mon_Apr_17_14",
+      "language_instruction": "Put the marker inside the silver pot",
+      "n_steps": 61,
+      "n_images": 498,
+      "action_dim": 7,
+      "data_integrity": {
+        "n_steps": 61,
+        "action_dim": 7,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              61,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "dim": 7
+          },
+          "observation_joint_position": {
+            "shape": [
+              11,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 11
+          },
+          "observation_cartesian_position": {
+            "shape": [
+              33,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 33
+          },
+          "observation_gripper_position": {
+            "shape": [
+              5,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 5
+          },
+          "action_dict_joint_position": {
+            "shape": [
+              14,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 14
+          },
+          "action_dict_joint_velocity": {
+            "shape": [
+              17,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 17
+          },
+          "action_dict_cartesian_position": {
+            "shape": [
+              34,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 34
+          },
+          "action_dict_cartesian_velocity": {
+            "shape": [
+              17,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 17
+          },
+          "action_dict_gripper_position": {
+            "shape": [
+              2,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 2
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 7,
+        "missing_observations": 0,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 8,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "action_joint_velocity": {
+          "shape": [
+            61,
+            6
+          ],
+          "mean": 2.5537486065085937,
+          "std": 8.07345331514618,
+          "max": 93.09715270996094,
+          "min": -38.7853889465332,
+          "units": "UNKNOWN - likely rad/s or normalized",
+          "interpretation": "Commanded joint velocities (6 DOF)"
+        },
+        "observation_joint_position": {
+          "shape": [
+            11,
+            7
+          ],
+          "mean": -67.77204774787107,
+          "std": 208.81004230133362,
+          "max": 529.4334716796875,
+          "min": -984.16015625,
+          "units": "UNKNOWN - likely radians",
+          "interpretation": "Measured joint positions (7 DOF)"
+        },
+        "observation_cartesian_position": {
+          "shape": [
+            33,
+            6
+          ],
+          "mean": 19.29514303156577,
+          "std": 228.27118797092058,
+          "max": 835.9412841796875,
+          "min": -979.1600341796875,
+          "units": "UNKNOWN - likely meters",
+          "interpretation": "Measured cartesian position (6 DOF: x,y,z,rx,ry,rz)",
+          "translation": {
+            "mean": -2.681162361962124,
+            "std": 260.96787660848736,
+            "units": "UNKNOWN - likely meters"
+          },
+          "orientation": {
+            "mean": 41.27144842509367,
+            "std": 187.47085612507573,
+            "units": "UNKNOWN - likely radians (Euler angles)",
+            "interpretation": "Orientation representation (Euler angles?)"
+          }
+        },
+        "observation_gripper_position": {
+          "shape": [
+            5,
+            1
+          ],
+          "mean": 6.218509190244276,
+          "std": 12.468217456771823,
+          "max": 31.1549015045166,
+          "min": -0.060164675116539,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Measured gripper position"
+        },
+        "derived_quantities": {
+          "joint_velocity_from_position": {
+            "mean": 2417.0121397477856,
+            "std": 4359.287174940091,
+            "max": 14762.402373931174,
+            "units": "UNKNOWN - assuming rad/s if position is radians",
+            "interpretation": "Derived joint velocity from position differences",
+            "assumption": "Constant 15Hz sampling rate"
+          }
+        },
+        "assumptions": [
+          "action field is 6 joint velocities + 1 gripper position",
+          "observation.joint_position is measured joint angles",
+          "observation.cartesian_position is derived from forward kinematics",
+          "Constant 15Hz sampling rate (NOT VERIFIED)",
+          "Units are consistent across episodes (NOT VERIFIED)"
+        ],
+        "limitations": [
+          "No verified units for any quantity",
+          "No verified sampling rate",
+          "No verified coordinate frames",
+          "No verified Euler angle conventions",
+          "Cartesian position is derived, not independent measurement",
+          "Cannot compare commanded vs observed without unit verification"
+        ],
+        "action_gripper_position": {
+          "shape": [
+            61
+          ],
+          "mean": 3.3452411789117074,
+          "std": 15.47381688026283,
+          "max": 86.30418395996094,
+          "min": -25.1788272857666,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Commanded gripper position"
+        }
+      },
+      "quality_indicators": {
+        "action_joint_velocity_stats": {
+          "mean_abs": 2.5537486065085937,
+          "std": 8.07345331514618,
+          "max_abs": 93.09715270996094,
+          "min": -38.7853889465332,
+          "max": 93.09715270996094,
+          "definition": "Statistics of commanded joint velocities",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "action is 6 joint velocities + 1 gripper"
+          ]
+        },
+        "observation_joint_position_stats": {
+          "mean": -67.77204774787107,
+          "std": 208.81004230133362,
+          "max": 529.4334716796875,
+          "min": -984.16015625,
+          "definition": "Statistics of measured joint positions",
+          "units": "UNKNOWN - likely radians",
+          "assumptions": [
+            "observation.joint_position is measured state"
+          ]
+        },
+        "observation_cartesian_position_stats": {
+          "mean": 19.29514303156577,
+          "std": 228.27118797092058,
+          "max": 835.9412841796875,
+          "min": -979.1600341796875,
+          "definition": "Statistics of measured cartesian position",
+          "units": "UNKNOWN - likely meters + radians",
+          "assumptions": [
+            "observation.cartesian_position is derived from FK"
+          ]
+        },
+        "observation_gripper_position_stats": {
+          "mean": 6.218509190244276,
+          "std": 12.468217456771823,
+          "max": 31.1549015045166,
+          "min": -0.060164675116539,
+          "definition": "Statistics of measured gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "observation.gripper_position is measured state"
+          ]
+        },
+        "command_observation_consistency": {
+          "action_n_steps": 61,
+          "observation_n_steps": 11,
+          "step_count_match": false,
+          "definition": "Step count consistency between commanded and observed",
+          "units": "steps",
+          "assumptions": [
+            "Both fields have same step structure"
+          ],
+          "limitations": [
+            "Cannot compare values without unit verification"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 498,
+          "image_size_stats": {
+            "mean": 32033.5,
+            "std": 51.34247754053168,
+            "min": 31964,
+            "max": 32112
+          },
+          "definition": "Image count and size statistics",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ],
+          "limitations": [
+            "Cannot determine frame rate or resolution without decoding"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 61,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        },
+        "data_completeness": {
+          "field_counts": {
+            "observation_joint_position": 1,
+            "action_dict_joint_position": 1,
+            "observation_cartesian_position": 1,
+            "action_dict_cartesian_position": 1,
+            "observation_gripper_position": 1,
+            "action_dict_gripper_position": 1
+          },
+          "n_steps": 61,
+          "definition": "Field occurrence counts in raw data",
+          "units": "count",
+          "assumptions": [
+            "Field names appear once per step"
+          ],
+          "limitations": [
+            "Counts field names, not actual data points"
+          ]
+        },
+        "action_gripper_position_stats": {
+          "mean": 3.3452411789117074,
+          "std": 15.47381688026283,
+          "max": 86.30418395996094,
+          "min": -25.1788272857666,
+          "definition": "Statistics of commanded gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "gripper is last dimension of action"
+          ]
+        }
+      },
+      "field_counts": {
+        "observation_joint_position": 1,
+        "action_dict_joint_position": 1,
+        "observation_cartesian_position": 1,
+        "action_dict_cartesian_position": 1,
+        "observation_gripper_position": 1,
+        "action_dict_gripper_position": 1
+      },
+      "available_fields": {
+        "actions": 61,
+        "observation_joint_position": 11,
+        "observation_cartesian_position": 33,
+        "observation_gripper_position": 5,
+        "action_dict_joint_position": 14,
+        "action_dict_joint_velocity": 17,
+        "action_dict_cartesian_position": 34,
+        "action_dict_cartesian_velocity": 17,
+        "action_dict_gripper_position": 2,
+        "action_dict_gripper_velocity": 0
+      }
+    },
+    {
+      "episode_idx": 1,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/success/2023-10-18/Wed_Oct_18_15",
+      "language_instruction": "Put one green sachet in the grey bowl.",
+      "n_steps": 33,
+      "n_images": 426,
+      "action_dim": 7,
+      "data_integrity": {
+        "n_steps": 33,
+        "action_dim": 7,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              33,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "dim": 7
+          },
+          "observation_joint_position": {
+            "shape": [
+              8,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 8
+          },
+          "observation_cartesian_position": {
+            "shape": [
+              20,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 20
+          },
+          "observation_gripper_position": {
+            "shape": [
+              36,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 36
+          },
+          "action_dict_joint_position": {
+            "shape": [
+              14,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 14
+          },
+          "action_dict_joint_velocity": {
+            "shape": [
+              14,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 14
+          },
+          "action_dict_cartesian_position": {
+            "shape": [
+              20,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 20
+          },
+          "action_dict_cartesian_velocity": {
+            "shape": [
+              14,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 14
+          },
+          "action_dict_gripper_position": {
+            "shape": [
+              4,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 4
+          },
+          "action_dict_gripper_velocity": {
+            "shape": [
+              30,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 30
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 0,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 9,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "action_joint_velocity": {
+          "shape": [
+            33,
+            6
+          ],
+          "mean": 5.4781185870617986,
+          "std": 17.476336922821424,
+          "max": 93.20848083496094,
+          "min": -93.20848083496094,
+          "units": "UNKNOWN - likely rad/s or normalized",
+          "interpretation": "Commanded joint velocities (6 DOF)"
+        },
+        "observation_joint_position": {
+          "shape": [
+            8,
+            7
+          ],
+          "mean": -42.105962301248454,
+          "std": 206.81920787750238,
+          "max": 649.2927856445312,
+          "min": -852.5662231445312,
+          "units": "UNKNOWN - likely radians",
+          "interpretation": "Measured joint positions (7 DOF)"
+        },
+        "observation_cartesian_position": {
+          "shape": [
+            20,
+            6
+          ],
+          "mean": -50.538653447398275,
+          "std": 312.9770895160074,
+          "max": 977.0506591796875,
+          "min": -959.6756591796875,
+          "units": "UNKNOWN - likely meters",
+          "interpretation": "Measured cartesian position (6 DOF: x,y,z,rx,ry,rz)",
+          "translation": {
+            "mean": -67.94747237085556,
+            "std": 357.72097120055577,
+            "units": "UNKNOWN - likely meters"
+          },
+          "orientation": {
+            "mean": -33.129834523940985,
+            "std": 259.4973794367364,
+            "units": "UNKNOWN - likely radians (Euler angles)",
+            "interpretation": "Orientation representation (Euler angles?)"
+          }
+        },
+        "observation_gripper_position": {
+          "shape": [
+            36,
+            1
+          ],
+          "mean": 2.9330698742935257,
+          "std": 8.71910683100685,
+          "max": 6.766509532928467,
+          "min": -31.153926849365234,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Measured gripper position"
+        },
+        "derived_quantities": {
+          "joint_velocity_from_position": {
+            "mean": 2199.547544193587,
+            "std": 4259.692694622002,
+            "max": 12776.195697784424,
+            "units": "UNKNOWN - assuming rad/s if position is radians",
+            "interpretation": "Derived joint velocity from position differences",
+            "assumption": "Constant 15Hz sampling rate"
+          }
+        },
+        "assumptions": [
+          "action field is 6 joint velocities + 1 gripper position",
+          "observation.joint_position is measured joint angles",
+          "observation.cartesian_position is derived from forward kinematics",
+          "Constant 15Hz sampling rate (NOT VERIFIED)",
+          "Units are consistent across episodes (NOT VERIFIED)"
+        ],
+        "limitations": [
+          "No verified units for any quantity",
+          "No verified sampling rate",
+          "No verified coordinate frames",
+          "No verified Euler angle conventions",
+          "Cartesian position is derived, not independent measurement",
+          "Cannot compare commanded vs observed without unit verification"
+        ],
+        "action_gripper_position": {
+          "shape": [
+            33
+          ],
+          "mean": -0.6778534157547049,
+          "std": 17.930349774370953,
+          "max": 58.3415412902832,
+          "min": -75.2465591430664,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Commanded gripper position"
+        }
+      },
+      "quality_indicators": {
+        "action_joint_velocity_stats": {
+          "mean_abs": 5.4781185870617986,
+          "std": 17.476336922821424,
+          "max_abs": 93.20848083496094,
+          "min": -93.20848083496094,
+          "max": 70.85008239746094,
+          "definition": "Statistics of commanded joint velocities",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "action is 6 joint velocities + 1 gripper"
+          ]
+        },
+        "observation_joint_position_stats": {
+          "mean": -42.105962301248454,
+          "std": 206.81920787750238,
+          "max": 649.2927856445312,
+          "min": -852.5662231445312,
+          "definition": "Statistics of measured joint positions",
+          "units": "UNKNOWN - likely radians",
+          "assumptions": [
+            "observation.joint_position is measured state"
+          ]
+        },
+        "observation_cartesian_position_stats": {
+          "mean": -50.538653447398275,
+          "std": 312.9770895160074,
+          "max": 977.0506591796875,
+          "min": -959.6756591796875,
+          "definition": "Statistics of measured cartesian position",
+          "units": "UNKNOWN - likely meters + radians",
+          "assumptions": [
+            "observation.cartesian_position is derived from FK"
+          ]
+        },
+        "observation_gripper_position_stats": {
+          "mean": 2.9330698742935257,
+          "std": 8.71910683100685,
+          "max": 6.766509532928467,
+          "min": -31.153926849365234,
+          "definition": "Statistics of measured gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "observation.gripper_position is measured state"
+          ]
+        },
+        "command_observation_consistency": {
+          "action_n_steps": 33,
+          "observation_n_steps": 8,
+          "step_count_match": false,
+          "definition": "Step count consistency between commanded and observed",
+          "units": "steps",
+          "assumptions": [
+            "Both fields have same step structure"
+          ],
+          "limitations": [
+            "Cannot compare values without unit verification"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 426,
+          "image_size_stats": {
+            "mean": 26206.0,
+            "std": 40.588175618029446,
+            "min": 26135,
+            "max": 26273
+          },
+          "definition": "Image count and size statistics",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ],
+          "limitations": [
+            "Cannot determine frame rate or resolution without decoding"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 33,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        },
+        "data_completeness": {
+          "field_counts": {
+            "observation_joint_position": 1,
+            "action_dict_joint_position": 1,
+            "observation_cartesian_position": 1,
+            "action_dict_cartesian_position": 1,
+            "observation_gripper_position": 1,
+            "action_dict_gripper_position": 1
+          },
+          "n_steps": 33,
+          "definition": "Field occurrence counts in raw data",
+          "units": "count",
+          "assumptions": [
+            "Field names appear once per step"
+          ],
+          "limitations": [
+            "Counts field names, not actual data points"
+          ]
+        },
+        "action_gripper_position_stats": {
+          "mean": -0.6778534157547049,
+          "std": 17.930349774370953,
+          "max": 58.3415412902832,
+          "min": -75.2465591430664,
+          "definition": "Statistics of commanded gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "gripper is last dimension of action"
+          ]
+        }
+      },
+      "field_counts": {
+        "observation_joint_position": 1,
+        "action_dict_joint_position": 1,
+        "observation_cartesian_position": 1,
+        "action_dict_cartesian_position": 1,
+        "observation_gripper_position": 1,
+        "action_dict_gripper_position": 1
+      },
+      "available_fields": {
+        "actions": 33,
+        "observation_joint_position": 8,
+        "observation_cartesian_position": 20,
+        "observation_gripper_position": 36,
+        "action_dict_joint_position": 14,
+        "action_dict_joint_velocity": 14,
+        "action_dict_cartesian_position": 20,
+        "action_dict_cartesian_velocity": 14,
+        "action_dict_gripper_position": 4,
+        "action_dict_gripper_velocity": 30
+      }
+    },
+    {
+      "episode_idx": 2,
+      "episode_id": "f/nfs/kun2/datasets/r2d2/r2d2-data-full/WEIRD/success/2024-01-11/Thu_Jan_11_20",
+      "language_instruction": "",
+      "n_steps": 1830,
+      "n_images": 1788,
+      "action_dim": 7,
+      "data_integrity": {
+        "n_steps": 1830,
+        "action_dim": 7,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              1830,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "dim": 7
+          },
+          "observation_joint_position": {
+            "shape": [
+              596,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 596
+          },
+          "observation_cartesian_position": {
+            "shape": [
+              98,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 98
+          },
+          "observation_gripper_position": {
+            "shape": [
+              2,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 2
+          },
+          "action_dict_joint_position": {
+            "shape": [
+              596,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 596
+          },
+          "action_dict_joint_velocity": {
+            "shape": [
+              596,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 596
+          },
+          "action_dict_cartesian_position": {
+            "shape": [
+              97,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 97
+          },
+          "action_dict_cartesian_velocity": {
+            "shape": [
+              54,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 54
+          },
+          "action_dict_gripper_position": {
+            "shape": [
+              1,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 1
+          },
+          "action_dict_gripper_velocity": {
+            "shape": [
+              2,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 2
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 0,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 9,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "action_joint_velocity": {
+          "shape": [
+            1830,
+            6
+          ],
+          "mean": 0.865641737881986,
+          "std": 4.862947157285617,
+          "max": 99.06884002685547,
+          "min": -99.06884002685547,
+          "units": "UNKNOWN - likely rad/s or normalized",
+          "interpretation": "Commanded joint velocities (6 DOF)"
+        },
+        "observation_joint_position": {
+          "shape": [
+            596,
+            7
+          ],
+          "mean": -0.1708909008194319,
+          "std": 1.1637337674298969,
+          "max": 2.471298933029175,
+          "min": -2.8000648021698,
+          "units": "UNKNOWN - likely radians",
+          "interpretation": "Measured joint positions (7 DOF)"
+        },
+        "observation_cartesian_position": {
+          "shape": [
+            98,
+            6
+          ],
+          "mean": 16.223252882158878,
+          "std": 149.8618112337396,
+          "max": 965.0194091796875,
+          "min": -854.3865966796875,
+          "units": "UNKNOWN - likely meters",
+          "interpretation": "Measured cartesian position (6 DOF: x,y,z,rx,ry,rz)",
+          "translation": {
+            "mean": 22.262958587296705,
+            "std": 159.54432963137066,
+            "units": "UNKNOWN - likely meters"
+          },
+          "orientation": {
+            "mean": 10.183547177021051,
+            "std": 139.24717492639186,
+            "units": "UNKNOWN - likely radians (Euler angles)",
+            "interpretation": "Orientation representation (Euler angles?)"
+          }
+        },
+        "observation_gripper_position": {
+          "shape": [
+            2,
+            1
+          ],
+          "mean": -0.7181251284127939,
+          "std": 0.7180089715475333,
+          "max": -0.00011615686526056379,
+          "min": -1.4361340999603271,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Measured gripper position"
+        },
+        "derived_quantities": {
+          "joint_velocity_from_position": {
+            "mean": 0.08509579395689741,
+            "std": 0.17459658736054856,
+            "max": 1.3754421472549438,
+            "units": "UNKNOWN - assuming rad/s if position is radians",
+            "interpretation": "Derived joint velocity from position differences",
+            "assumption": "Constant 15Hz sampling rate"
+          }
+        },
+        "assumptions": [
+          "action field is 6 joint velocities + 1 gripper position",
+          "observation.joint_position is measured joint angles",
+          "observation.cartesian_position is derived from forward kinematics",
+          "Constant 15Hz sampling rate (NOT VERIFIED)",
+          "Units are consistent across episodes (NOT VERIFIED)"
+        ],
+        "limitations": [
+          "No verified units for any quantity",
+          "No verified sampling rate",
+          "No verified coordinate frames",
+          "No verified Euler angle conventions",
+          "Cartesian position is derived, not independent measurement",
+          "Cannot compare commanded vs observed without unit verification"
+        ],
+        "action_gripper_position": {
+          "shape": [
+            1830
+          ],
+          "mean": -0.49464479264075806,
+          "std": 5.159651280444308,
+          "max": 88.93701171875,
+          "min": -98.33446502685547,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Commanded gripper position"
+        }
+      },
+      "quality_indicators": {
+        "action_joint_velocity_stats": {
+          "mean_abs": 0.865641737881986,
+          "std": 4.862947157285617,
+          "max_abs": 99.06884002685547,
+          "min": -99.06884002685547,
+          "max": 90.27976989746094,
+          "definition": "Statistics of commanded joint velocities",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "action is 6 joint velocities + 1 gripper"
+          ]
+        },
+        "observation_joint_position_stats": {
+          "mean": -0.1708909008194319,
+          "std": 1.1637337674298969,
+          "max": 2.471298933029175,
+          "min": -2.8000648021698,
+          "definition": "Statistics of measured joint positions",
+          "units": "UNKNOWN - likely radians",
+          "assumptions": [
+            "observation.joint_position is measured state"
+          ]
+        },
+        "observation_cartesian_position_stats": {
+          "mean": 16.223252882158878,
+          "std": 149.8618112337396,
+          "max": 965.0194091796875,
+          "min": -854.3865966796875,
+          "definition": "Statistics of measured cartesian position",
+          "units": "UNKNOWN - likely meters + radians",
+          "assumptions": [
+            "observation.cartesian_position is derived from FK"
+          ]
+        },
+        "observation_gripper_position_stats": {
+          "mean": -0.7181251284127939,
+          "std": 0.7180089715475333,
+          "max": -0.00011615686526056379,
+          "min": -1.4361340999603271,
+          "definition": "Statistics of measured gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "observation.gripper_position is measured state"
+          ]
+        },
+        "command_observation_consistency": {
+          "action_n_steps": 1830,
+          "observation_n_steps": 596,
+          "step_count_match": false,
+          "definition": "Step count consistency between commanded and observed",
+          "units": "steps",
+          "assumptions": [
+            "Both fields have same step structure"
+          ],
+          "limitations": [
+            "Cannot compare values without unit verification"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 1788,
+          "image_size_stats": {
+            "mean": 28815.3,
+            "std": 80.45999005717066,
+            "min": 28716,
+            "max": 28960
+          },
+          "definition": "Image count and size statistics",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ],
+          "limitations": [
+            "Cannot determine frame rate or resolution without decoding"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 1830,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        },
+        "data_completeness": {
+          "field_counts": {
+            "observation_joint_position": 1,
+            "action_dict_joint_position": 1,
+            "observation_cartesian_position": 1,
+            "action_dict_cartesian_position": 1,
+            "observation_gripper_position": 1,
+            "action_dict_gripper_position": 1
+          },
+          "n_steps": 1830,
+          "definition": "Field occurrence counts in raw data",
+          "units": "count",
+          "assumptions": [
+            "Field names appear once per step"
+          ],
+          "limitations": [
+            "Counts field names, not actual data points"
+          ]
+        },
+        "action_gripper_position_stats": {
+          "mean": -0.49464479264075806,
+          "std": 5.159651280444308,
+          "max": 88.93701171875,
+          "min": -98.33446502685547,
+          "definition": "Statistics of commanded gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "gripper is last dimension of action"
+          ]
+        }
+      },
+      "field_counts": {
+        "observation_joint_position": 1,
+        "action_dict_joint_position": 1,
+        "observation_cartesian_position": 1,
+        "action_dict_cartesian_position": 1,
+        "observation_gripper_position": 1,
+        "action_dict_gripper_position": 1
+      },
+      "available_fields": {
+        "actions": 1830,
+        "observation_joint_position": 596,
+        "observation_cartesian_position": 98,
+        "observation_gripper_position": 2,
+        "action_dict_joint_position": 596,
+        "action_dict_joint_velocity": 596,
+        "action_dict_cartesian_position": 97,
+        "action_dict_cartesian_velocity": 54,
+        "action_dict_gripper_position": 1,
+        "action_dict_gripper_velocity": 2
+      }
+    },
+    {
+      "episode_idx": 3,
+      "episode_id": "e/nfs/kun2/datasets/r2d2/r2d2-data-full/IPRL/success/2023-09-22/Fri_Sep_22_17",
+      "language_instruction": "Move the glass in the dish washer to the middle row",
+      "n_steps": 162,
+      "n_images": 1212,
+      "action_dim": 7,
+      "data_integrity": {
+        "n_steps": 162,
+        "action_dim": 7,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              162,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "dim": 7
+          },
+          "observation_joint_position": {
+            "shape": [
+              45,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 45
+          },
+          "observation_cartesian_position": {
+            "shape": [
+              88,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 88
+          },
+          "action_dict_joint_position": {
+            "shape": [
+              39,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 39
+          },
+          "action_dict_joint_velocity": {
+            "shape": [
+              48,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 48
+          },
+          "action_dict_cartesian_position": {
+            "shape": [
+              85,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 85
+          },
+          "action_dict_cartesian_velocity": {
+            "shape": [
+              44,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 44
+          },
+          "action_dict_gripper_position": {
+            "shape": [
+              179,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 179
+          },
+          "action_dict_gripper_velocity": {
+            "shape": [
+              3,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 3
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 0,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 8,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "action_joint_velocity": {
+          "shape": [
+            162,
+            6
+          ],
+          "mean": 4.095865158609477,
+          "std": 13.354893626794908,
+          "max": 98.29930114746094,
+          "min": -65.6098403930664,
+          "units": "UNKNOWN - likely rad/s or normalized",
+          "interpretation": "Commanded joint velocities (6 DOF)"
+        },
+        "observation_joint_position": {
+          "shape": [
+            45,
+            7
+          ],
+          "mean": 5.661680919505919,
+          "std": 186.39781114781778,
+          "max": 775.3787841796875,
+          "min": -649.3944091796875,
+          "units": "UNKNOWN - likely radians",
+          "interpretation": "Measured joint positions (7 DOF)"
+        },
+        "observation_cartesian_position": {
+          "shape": [
+            88,
+            6
+          ],
+          "mean": 30.59269998998542,
+          "std": 127.66501660630881,
+          "max": 968.0662841796875,
+          "min": -621.5350341796875,
+          "units": "UNKNOWN - likely meters",
+          "interpretation": "Measured cartesian position (6 DOF: x,y,z,rx,ry,rz)",
+          "translation": {
+            "mean": 23.708754717562147,
+            "std": 115.44395000587342,
+            "units": "UNKNOWN - likely meters"
+          },
+          "orientation": {
+            "mean": 37.476645262408695,
+            "std": 138.47248799740754,
+            "units": "UNKNOWN - likely radians (Euler angles)",
+            "interpretation": "Orientation representation (Euler angles?)"
+          }
+        },
+        "observation_gripper_position": {},
+        "derived_quantities": {
+          "joint_velocity_from_position": {
+            "mean": 2228.798565156543,
+            "std": 3959.4370159583004,
+            "max": 14374.18716430664,
+            "units": "UNKNOWN - assuming rad/s if position is radians",
+            "interpretation": "Derived joint velocity from position differences",
+            "assumption": "Constant 15Hz sampling rate"
+          }
+        },
+        "assumptions": [
+          "action field is 6 joint velocities + 1 gripper position",
+          "observation.joint_position is measured joint angles",
+          "observation.cartesian_position is derived from forward kinematics",
+          "Constant 15Hz sampling rate (NOT VERIFIED)",
+          "Units are consistent across episodes (NOT VERIFIED)"
+        ],
+        "limitations": [
+          "No verified units for any quantity",
+          "No verified sampling rate",
+          "No verified coordinate frames",
+          "No verified Euler angle conventions",
+          "Cartesian position is derived, not independent measurement",
+          "Cannot compare commanded vs observed without unit verification"
+        ],
+        "action_gripper_position": {
+          "shape": [
+            162
+          ],
+          "mean": 0.12547641518485594,
+          "std": 14.762340808628105,
+          "max": 91.87353515625,
+          "min": -98.95455169677734,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Commanded gripper position"
+        }
+      },
+      "quality_indicators": {
+        "action_joint_velocity_stats": {
+          "mean_abs": 4.095865158609477,
+          "std": 13.354893626794908,
+          "max_abs": 98.29930114746094,
+          "min": -65.6098403930664,
+          "max": 98.29930114746094,
+          "definition": "Statistics of commanded joint velocities",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "action is 6 joint velocities + 1 gripper"
+          ]
+        },
+        "observation_joint_position_stats": {
+          "mean": 5.661680919505919,
+          "std": 186.39781114781778,
+          "max": 775.3787841796875,
+          "min": -649.3944091796875,
+          "definition": "Statistics of measured joint positions",
+          "units": "UNKNOWN - likely radians",
+          "assumptions": [
+            "observation.joint_position is measured state"
+          ]
+        },
+        "observation_cartesian_position_stats": {
+          "mean": 30.59269998998542,
+          "std": 127.66501660630881,
+          "max": 968.0662841796875,
+          "min": -621.5350341796875,
+          "definition": "Statistics of measured cartesian position",
+          "units": "UNKNOWN - likely meters + radians",
+          "assumptions": [
+            "observation.cartesian_position is derived from FK"
+          ]
+        },
+        "observation_gripper_position_stats": {},
+        "command_observation_consistency": {
+          "action_n_steps": 162,
+          "observation_n_steps": 45,
+          "step_count_match": false,
+          "definition": "Step count consistency between commanded and observed",
+          "units": "steps",
+          "assumptions": [
+            "Both fields have same step structure"
+          ],
+          "limitations": [
+            "Cannot compare values without unit verification"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 1212,
+          "image_size_stats": {
+            "mean": 32450.5,
+            "std": 59.84020387665804,
+            "min": 32345,
+            "max": 32537
+          },
+          "definition": "Image count and size statistics",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ],
+          "limitations": [
+            "Cannot determine frame rate or resolution without decoding"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 162,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        },
+        "data_completeness": {
+          "field_counts": {
+            "observation_joint_position": 1,
+            "action_dict_joint_position": 1,
+            "observation_cartesian_position": 1,
+            "action_dict_cartesian_position": 1,
+            "observation_gripper_position": 1,
+            "action_dict_gripper_position": 1
+          },
+          "n_steps": 162,
+          "definition": "Field occurrence counts in raw data",
+          "units": "count",
+          "assumptions": [
+            "Field names appear once per step"
+          ],
+          "limitations": [
+            "Counts field names, not actual data points"
+          ]
+        },
+        "action_gripper_position_stats": {
+          "mean": 0.12547641518485594,
+          "std": 14.762340808628105,
+          "max": 91.87353515625,
+          "min": -98.95455169677734,
+          "definition": "Statistics of commanded gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "gripper is last dimension of action"
+          ]
+        }
+      },
+      "field_counts": {
+        "observation_joint_position": 1,
+        "action_dict_joint_position": 1,
+        "observation_cartesian_position": 1,
+        "action_dict_cartesian_position": 1,
+        "observation_gripper_position": 1,
+        "action_dict_gripper_position": 1
+      },
+      "available_fields": {
+        "actions": 162,
+        "observation_joint_position": 45,
+        "observation_cartesian_position": 88,
+        "observation_gripper_position": 0,
+        "action_dict_joint_position": 39,
+        "action_dict_joint_velocity": 48,
+        "action_dict_cartesian_position": 85,
+        "action_dict_cartesian_velocity": 44,
+        "action_dict_gripper_position": 179,
+        "action_dict_gripper_velocity": 3
+      }
+    },
+    {
+      "episode_idx": 4,
+      "episode_id": "d/nfs/kun2/datasets/r2d2/r2d2-data-full/TRI/success/2023-11-07/Tue_Nov__7_15",
+      "language_instruction": "",
+      "n_steps": 33,
+      "n_images": 588,
+      "action_dim": 7,
+      "data_integrity": {
+        "n_steps": 33,
+        "action_dim": 7,
+        "field_completeness": {
+          "actions": {
+            "shape": [
+              33,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "dim": 7
+          },
+          "observation_joint_position": {
+            "shape": [
+              23,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 23
+          },
+          "observation_cartesian_position": {
+            "shape": [
+              24,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 24
+          },
+          "observation_gripper_position": {
+            "shape": [
+              6,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 6
+          },
+          "action_dict_joint_position": {
+            "shape": [
+              20,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 20
+          },
+          "action_dict_joint_velocity": {
+            "shape": [
+              20,
+              7
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 20
+          },
+          "action_dict_cartesian_position": {
+            "shape": [
+              20,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 20
+          },
+          "action_dict_cartesian_velocity": {
+            "shape": [
+              19,
+              6
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 19
+          },
+          "action_dict_gripper_position": {
+            "shape": [
+              5,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 5
+          },
+          "action_dict_gripper_velocity": {
+            "shape": [
+              52,
+              1
+            ],
+            "nan_count": 0,
+            "inf_count": 0,
+            "n_steps": 52
+          }
+        },
+        "nan_count": 0,
+        "inf_count": 0,
+        "repeated_samples": 0,
+        "missing_observations": 0,
+        "image_decode_failures": 0,
+        "duplicate_images": 0,
+        "frozen_images": 0,
+        "sequence_length_mismatches": 9,
+        "timestamp_availability": false,
+        "sampling_interval_stats": {}
+      },
+      "kinematics": {
+        "action_joint_velocity": {
+          "shape": [
+            33,
+            6
+          ],
+          "mean": 5.778424199160067,
+          "std": 17.94982689554688,
+          "max": 99.8266372680664,
+          "min": -99.8266372680664,
+          "units": "UNKNOWN - likely rad/s or normalized",
+          "interpretation": "Commanded joint velocities (6 DOF)"
+        },
+        "observation_joint_position": {
+          "shape": [
+            23,
+            7
+          ],
+          "mean": -46.84500640595162,
+          "std": 192.4380388956178,
+          "max": 851.253662109375,
+          "min": -964.1365966796875,
+          "units": "UNKNOWN - likely radians",
+          "interpretation": "Measured joint positions (7 DOF)"
+        },
+        "observation_cartesian_position": {
+          "shape": [
+            24,
+            6
+          ],
+          "mean": 31.789802811874836,
+          "std": 251.82307916556334,
+          "max": 987.1444091796875,
+          "min": -828.19140625,
+          "units": "UNKNOWN - likely meters",
+          "interpretation": "Measured cartesian position (6 DOF: x,y,z,rx,ry,rz)",
+          "translation": {
+            "mean": 39.72408053199512,
+            "std": 275.0722027399744,
+            "units": "UNKNOWN - likely meters"
+          },
+          "orientation": {
+            "mean": 23.855525091754547,
+            "std": 225.91835727702522,
+            "units": "UNKNOWN - likely radians (Euler angles)",
+            "interpretation": "Orientation representation (Euler angles?)"
+          }
+        },
+        "observation_gripper_position": {
+          "shape": [
+            6,
+            1
+          ],
+          "mean": -119.47717754543798,
+          "std": 280.68619453359145,
+          "max": 31.154417037963867,
+          "min": -746.5819091796875,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Measured gripper position"
+        },
+        "derived_quantities": {
+          "joint_velocity_from_position": {
+            "mean": 1904.840837736405,
+            "std": 3945.1948692018746,
+            "max": 14462.0489732271,
+            "units": "UNKNOWN - assuming rad/s if position is radians",
+            "interpretation": "Derived joint velocity from position differences",
+            "assumption": "Constant 15Hz sampling rate"
+          }
+        },
+        "assumptions": [
+          "action field is 6 joint velocities + 1 gripper position",
+          "observation.joint_position is measured joint angles",
+          "observation.cartesian_position is derived from forward kinematics",
+          "Constant 15Hz sampling rate (NOT VERIFIED)",
+          "Units are consistent across episodes (NOT VERIFIED)"
+        ],
+        "limitations": [
+          "No verified units for any quantity",
+          "No verified sampling rate",
+          "No verified coordinate frames",
+          "No verified Euler angle conventions",
+          "Cartesian position is derived, not independent measurement",
+          "Cannot compare commanded vs observed without unit verification"
+        ],
+        "action_gripper_position": {
+          "shape": [
+            33
+          ],
+          "mean": -4.603764974636271,
+          "std": 14.823126676952121,
+          "max": 23.707637786865234,
+          "min": -56.5432014465332,
+          "units": "UNKNOWN - likely normalized [0,1] or meters",
+          "interpretation": "Commanded gripper position"
+        }
+      },
+      "quality_indicators": {
+        "action_joint_velocity_stats": {
+          "mean_abs": 5.778424199160067,
+          "std": 17.94982689554688,
+          "max_abs": 99.8266372680664,
+          "min": -99.8266372680664,
+          "max": 99.7123794555664,
+          "definition": "Statistics of commanded joint velocities",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "action is 6 joint velocities + 1 gripper"
+          ]
+        },
+        "observation_joint_position_stats": {
+          "mean": -46.84500640595162,
+          "std": 192.4380388956178,
+          "max": 851.253662109375,
+          "min": -964.1365966796875,
+          "definition": "Statistics of measured joint positions",
+          "units": "UNKNOWN - likely radians",
+          "assumptions": [
+            "observation.joint_position is measured state"
+          ]
+        },
+        "observation_cartesian_position_stats": {
+          "mean": 31.789802811874836,
+          "std": 251.82307916556334,
+          "max": 987.1444091796875,
+          "min": -828.19140625,
+          "definition": "Statistics of measured cartesian position",
+          "units": "UNKNOWN - likely meters + radians",
+          "assumptions": [
+            "observation.cartesian_position is derived from FK"
+          ]
+        },
+        "observation_gripper_position_stats": {
+          "mean": -119.47717754543798,
+          "std": 280.68619453359145,
+          "max": 31.154417037963867,
+          "min": -746.5819091796875,
+          "definition": "Statistics of measured gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "observation.gripper_position is measured state"
+          ]
+        },
+        "command_observation_consistency": {
+          "action_n_steps": 33,
+          "observation_n_steps": 23,
+          "step_count_match": false,
+          "definition": "Step count consistency between commanded and observed",
+          "units": "steps",
+          "assumptions": [
+            "Both fields have same step structure"
+          ],
+          "limitations": [
+            "Cannot compare values without unit verification"
+          ]
+        },
+        "camera_stream_integrity": {
+          "n_images": 588,
+          "image_size_stats": {
+            "mean": 28686.4,
+            "std": 78.72128047739062,
+            "min": 28627,
+            "max": 28898
+          },
+          "definition": "Image count and size statistics",
+          "units": "bytes",
+          "assumptions": [
+            "JPEG images embedded in TFRecord"
+          ],
+          "limitations": [
+            "Cannot determine frame rate or resolution without decoding"
+          ]
+        },
+        "temporal_alignment": {
+          "n_steps": 33,
+          "timestamp_availability": false,
+          "definition": "Step count vs expected duration",
+          "units": "steps",
+          "assumptions": [
+            "Nominal 15Hz frequency",
+            "No explicit timestamps"
+          ],
+          "missing_prerequisites": [
+            "Explicit timestamps",
+            "Verified sampling rate"
+          ]
+        },
+        "data_completeness": {
+          "field_counts": {
+            "observation_joint_position": 1,
+            "action_dict_joint_position": 1,
+            "observation_cartesian_position": 1,
+            "action_dict_cartesian_position": 1,
+            "observation_gripper_position": 1,
+            "action_dict_gripper_position": 1
+          },
+          "n_steps": 33,
+          "definition": "Field occurrence counts in raw data",
+          "units": "count",
+          "assumptions": [
+            "Field names appear once per step"
+          ],
+          "limitations": [
+            "Counts field names, not actual data points"
+          ]
+        },
+        "action_gripper_position_stats": {
+          "mean": -4.603764974636271,
+          "std": 14.823126676952121,
+          "max": 23.707637786865234,
+          "min": -56.5432014465332,
+          "definition": "Statistics of commanded gripper position",
+          "units": "UNKNOWN",
+          "assumptions": [
+            "gripper is last dimension of action"
+          ]
+        }
+      },
+      "field_counts": {
+        "observation_joint_position": 1,
+        "action_dict_joint_position": 1,
+        "observation_cartesian_position": 1,
+        "action_dict_cartesian_position": 1,
+        "observation_gripper_position": 1,
+        "action_dict_gripper_position": 1
+      },
+      "available_fields": {
+        "actions": 33,
+        "observation_joint_position": 23,
+        "observation_cartesian_position": 24,
+        "observation_gripper_position": 6,
+        "action_dict_joint_position": 20,
+        "action_dict_joint_velocity": 20,
+        "action_dict_cartesian_position": 20,
+        "action_dict_cartesian_velocity": 19,
+        "action_dict_gripper_position": 5,
+        "action_dict_gripper_velocity": 52
+      }
+    }
+  ],
+  "aggregate_stats": {
+    "n_episodes": 5,
+    "steps_stats": {
+      "mean": 423.8,
+      "std": 704.700049666523,
+      "min": 33,
+      "max": 1830
+    },
+    "images_stats": {
+      "mean": 902.4,
+      "std": 523.3513542544816,
+      "min": 426,
+      "max": 1788
+    },
+    "action_dim_stats": {
+      "unique_dims": [
+        7
+      ],
+      "all_7_dim": true
+    },
+    "total_nan": 0,
+    "total_inf": 0,
+    "total_repeated": 7
+  },
+  "schema_validation": {
+    "field_availability": {
+      "actions": 5,
+      "observation_joint_position": 5,
+      "observation_cartesian_position": 5,
+      "observation_gripper_position": 4,
+      "action_dict_joint_position": 5,
+      "action_dict_joint_velocity": 5,
+      "action_dict_cartesian_position": 5,
+      "action_dict_cartesian_velocity": 5,
+      "action_dict_gripper_position": 5,
+      "action_dict_gripper_velocity": 4
+    },
+    "n_episodes_with_actions": 5,
+    "n_episodes_with_observations": 5,
+    "n_episodes_with_action_dict": 5
+  }
+}

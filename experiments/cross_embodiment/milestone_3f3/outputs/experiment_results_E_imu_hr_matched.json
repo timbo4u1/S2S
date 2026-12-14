@@ -1,0 +1,6766 @@
+{
+  "fold_validation": {
+    "folds": {
+      "0": {
+        "held_out_sets": 9,
+        "train_sets": 16
+      },
+      "1": {
+        "held_out_sets": 8,
+        "train_sets": 17
+      },
+      "2": {
+        "held_out_sets": 8,
+        "train_sets": 17
+      }
+    },
+    "eligible_sets": 25,
+    "excluded_sets": 1
+  },
+  "matched_population": {
+    "n_windows": 1009,
+    "window_ids_sha256": "fefd8a7b2d5ddaeed9fb6a7bd1e7acbab8a0813cb9bab0d04ff9177efe93c4fc",
+    "excluded_hr_missing": 82,
+    "config_window_id_equality": true,
+    "per_config_usable": {
+      "A": 1009,
+      "C": 1009,
+      "E_IMU_HR_PLANNED": 1009
+    },
+    "fold_coverage": {
+      "0": {
+        "n_test_windows": 367,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      },
+      "1": {
+        "n_test_windows": 328,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      },
+      "2": {
+        "n_test_windows": 314,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      }
+    },
+    "note": "train and test restricted to HR-eligible windows; frozen fold assignment unchanged; folds not rebalanced"
+  },
+  "configs": {
+    "A": {
+      "config": "A",
+      "accounting": {
+        "config": "A",
+        "blocks": [
+          "imu"
+        ],
+        "n_windows_total": 1009,
+        "n_windows_usable": 1009,
+        "excluded_by_block": {}
+      },
+      "models": {
+        "majority": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.10899182561307902,
+              "macro_f1": 0.02457002457002457,
+              "macro_precision": 0.013623978201634877,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 0.10899182561307902,
+                  "recall": 1.0,
+                  "f1": 0.19656019656019655,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  76,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 0.10975609756097561,
+              "macro_f1": 0.024725274725274724,
+              "macro_precision": 0.013719512195121951,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.10975609756097561,
+                  "recall": 1.0,
+                  "f1": 0.1978021978021978,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  55,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 0.13694267515923567,
+              "macro_f1": 0.030112044817927168,
+              "macro_precision": 0.01711783439490446,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 0.13694267515923567,
+                  "recall": 1.0,
+                  "f1": 0.24089635854341734,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  37,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  30,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.11793855302279485,
+            "macro_f1": 0.06139717745359441,
+            "macro_precision": 0.04446132479166129,
+            "macro_recall": 0.10023825778639109,
+            "balanced_accuracy": 0.10023825778639109,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.10975609756097561,
+                "recall": 0.24161073825503357,
+                "f1": 0.1509433962264151,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.13694267515923567,
+                "recall": 0.27044025157232704,
+                "f1": 0.1818181818181818,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 0.10899182561307902,
+                "recall": 0.2898550724637681,
+                "f1": 0.15841584158415842,
+                "support": 138
+              },
+              "situps": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                0,
+                0,
+                37,
+                76,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                27,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                43,
+                0,
+                0,
+                52,
+                48,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                43,
+                66,
+                0,
+                0,
+                0
+              ],
+              [
+                55,
+                0,
+                0,
+                43,
+                40,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                48,
+                50,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                30,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                34,
+                33,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.02646911470440882,
+            "macro_f1_std": 0.002576720203625842,
+            "balanced_accuracy_mean": 0.125,
+            "balanced_accuracy_std": 0.0,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.06139717745359441,
+            "ci95": [
+              0.0,
+              0.1211314180769764
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "logreg": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.9945504087193461,
+              "macro_f1": 0.9964676616915422,
+              "macro_precision": 0.9963235294117647,
+              "macro_recall": 0.9967105263157895,
+              "balanced_accuracy": 0.9967105263157895,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 0.9736842105263158,
+                  "f1": 0.9866666666666666,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.9705882352941176,
+                  "recall": 1.0,
+                  "f1": 0.9850746268656716,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  74,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.998017839444995,
+            "macro_f1": 0.9983741554054054,
+            "macro_precision": 0.9984472049689441,
+            "macro_recall": 0.9983221476510067,
+            "balanced_accuracy": 0.9983221476510067,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 1.0,
+                "recall": 0.9865771812080537,
+                "f1": 0.9932432432432432,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.9875776397515528,
+                "recall": 1.0,
+                "f1": 0.99375,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                147,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                159,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.9988225538971808,
+            "macro_f1_std": 0.0016651602475703448,
+            "balanced_accuracy_mean": 0.9989035087719298,
+            "balanced_accuracy_std": 0.0015506727657599642,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.9983741554054054,
+            "ci95": [
+              0.8684743765635621,
+              1.0
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "hgb": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.9836512261580381,
+              "macro_f1": 0.9880220698345448,
+              "macro_precision": 0.9867553499132447,
+              "macro_recall": 0.9893839712918661,
+              "balanced_accuracy": 0.9893839712918661,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.9605263157894737,
+                  "recall": 0.9605263157894737,
+                  "f1": 0.9605263157894737,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.9692307692307692,
+                  "recall": 0.9545454545454546,
+                  "f1": 0.9618320610687022,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.9642857142857143,
+                  "recall": 1.0,
+                  "f1": 0.9818181818181818,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  73,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0,
+                  63,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.9940535183349851,
+            "macro_f1": 0.9947890692911014,
+            "macro_precision": 0.994464161386302,
+            "macro_recall": 0.9951247309104724,
+            "balanced_accuracy": 0.9951247309104724,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.9798657718120806,
+                "recall": 0.9798657718120806,
+                "f1": 0.9798657718120806,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.9873417721518988,
+                "recall": 0.9811320754716981,
+                "f1": 0.9842271293375394,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.9885057471264368,
+                "recall": 1.0,
+                "f1": 0.9942196531791908,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                156,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.996007356611515,
+            "macro_f1_std": 0.005646450429714865,
+            "balanced_accuracy_mean": 0.9964613237639554,
+            "balanced_accuracy_std": 0.005004443925861715,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.9947890692911014,
+            "ci95": [
+              0.8613479907850363,
+              0.9992788400227847
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        }
+      }
+    },
+    "C": {
+      "config": "C",
+      "accounting": {
+        "config": "C",
+        "blocks": [
+          "imu",
+          "video"
+        ],
+        "n_windows_total": 1009,
+        "n_windows_usable": 1009,
+        "excluded_by_block": {}
+      },
+      "models": {
+        "majority": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.10899182561307902,
+              "macro_f1": 0.02457002457002457,
+              "macro_precision": 0.013623978201634877,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 0.10899182561307902,
+                  "recall": 1.0,
+                  "f1": 0.19656019656019655,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  76,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 0.10975609756097561,
+              "macro_f1": 0.024725274725274724,
+              "macro_precision": 0.013719512195121951,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.10975609756097561,
+                  "recall": 1.0,
+                  "f1": 0.1978021978021978,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  55,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 0.13694267515923567,
+              "macro_f1": 0.030112044817927168,
+              "macro_precision": 0.01711783439490446,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 0.13694267515923567,
+                  "recall": 1.0,
+                  "f1": 0.24089635854341734,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  37,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  30,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.11793855302279485,
+            "macro_f1": 0.06139717745359441,
+            "macro_precision": 0.04446132479166129,
+            "macro_recall": 0.10023825778639109,
+            "balanced_accuracy": 0.10023825778639109,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.10975609756097561,
+                "recall": 0.24161073825503357,
+                "f1": 0.1509433962264151,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.13694267515923567,
+                "recall": 0.27044025157232704,
+                "f1": 0.1818181818181818,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 0.10899182561307902,
+                "recall": 0.2898550724637681,
+                "f1": 0.15841584158415842,
+                "support": 138
+              },
+              "situps": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                0,
+                0,
+                37,
+                76,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                27,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                43,
+                0,
+                0,
+                52,
+                48,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                43,
+                66,
+                0,
+                0,
+                0
+              ],
+              [
+                55,
+                0,
+                0,
+                43,
+                40,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                48,
+                50,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                30,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                34,
+                33,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.02646911470440882,
+            "macro_f1_std": 0.002576720203625842,
+            "balanced_accuracy_mean": 0.125,
+            "balanced_accuracy_std": 0.0,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.06139717745359441,
+            "ci95": [
+              0.0,
+              0.1211314180769764
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "logreg": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  76,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "balanced_accuracy": 1.0,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                149,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                159,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 1.0,
+            "macro_f1_std": 0.0,
+            "balanced_accuracy_mean": 1.0,
+            "balanced_accuracy_std": 0.0,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 1.0,
+            "ci95": [
+              0.875,
+              1.0
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "hgb": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.9427792915531336,
+              "macro_f1": 0.9473101444619543,
+              "macro_precision": 0.9448595042183308,
+              "macro_recall": 0.9555034999113946,
+              "balanced_accuracy": 0.9555034999113946,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.9240506329113924,
+                  "recall": 0.9605263157894737,
+                  "f1": 0.9419354838709677,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 0.9259259259259259,
+                  "recall": 0.9259259259259259,
+                  "f1": 0.9259259259259259,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.9615384615384616,
+                  "recall": 0.7575757575757576,
+                  "f1": 0.8474576271186441,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 0.8163265306122449,
+                  "recall": 1.0,
+                  "f1": 0.898876404494382,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.9310344827586207,
+                  "recall": 1.0,
+                  "f1": 0.9642857142857143,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  73,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  25,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0,
+                  50,
+                  9,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 0.9235668789808917,
+              "macro_f1": 0.8727272727272727,
+              "macro_precision": 0.9552238805970149,
+              "macro_recall": 0.8888888888888888,
+              "balanced_accuracy": 0.8888888888888888,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 0.1111111111111111,
+                  "f1": 0.19999999999999998,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 0.6417910447761194,
+                  "recall": 1.0,
+                  "f1": 0.7818181818181819,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  0,
+                  24,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.9554013875123885,
+            "macro_f1": 0.9502243235565935,
+            "macro_precision": 0.9611037617919229,
+            "macro_recall": 0.9457479786182847,
+            "balanced_accuracy": 0.9457479786182847,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.9605263157894737,
+                "recall": 0.9798657718120806,
+                "f1": 0.9700996677740865,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 0.9661016949152542,
+                "recall": 0.6867469879518072,
+                "f1": 0.8028169014084507,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.8461538461538461,
+                "recall": 0.89937106918239,
+                "f1": 0.8719512195121951,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 0.9387755102040817,
+                "recall": 1.0,
+                "f1": 0.968421052631579,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.9772727272727273,
+                "recall": 1.0,
+                "f1": 0.9885057471264368,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                57,
+                0,
+                26,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                0,
+                0,
+                143,
+                9,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.940012472396409,
+            "macro_f1_std": 0.05221448579364215,
+            "balanced_accuracy_mean": 0.9481307962667612,
+            "balanced_accuracy_std": 0.045659517608490754,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.9502243235565935,
+            "ci95": [
+              0.7557094796839682,
+              0.9930923222454985
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        }
+      }
+    },
+    "E_IMU_HR_PLANNED": {
+      "config": "E_IMU_HR_PLANNED",
+      "accounting": {
+        "config": "E_IMU_HR_PLANNED",
+        "blocks": [
+          "imu",
+          "hr"
+        ],
+        "n_windows_total": 1009,
+        "n_windows_usable": 1009,
+        "excluded_by_block": {}
+      },
+      "models": {
+        "majority": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.10899182561307902,
+              "macro_f1": 0.02457002457002457,
+              "macro_precision": 0.013623978201634877,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 0.10899182561307902,
+                  "recall": 1.0,
+                  "f1": 0.19656019656019655,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  76,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  33,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 0.10975609756097561,
+              "macro_f1": 0.024725274725274724,
+              "macro_precision": 0.013719512195121951,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.10975609756097561,
+                  "recall": 1.0,
+                  "f1": 0.1978021978021978,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  55,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  50,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 0.13694267515923567,
+              "macro_f1": 0.030112044817927168,
+              "macro_precision": 0.01711783439490446,
+              "macro_recall": 0.125,
+              "balanced_accuracy": 0.125,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 0.13694267515923567,
+                  "recall": 1.0,
+                  "f1": 0.24089635854341734,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  37,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  30,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  34,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.11793855302279485,
+            "macro_f1": 0.06139717745359441,
+            "macro_precision": 0.04446132479166129,
+            "macro_recall": 0.10023825778639109,
+            "balanced_accuracy": 0.10023825778639109,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.10975609756097561,
+                "recall": 0.24161073825503357,
+                "f1": 0.1509433962264151,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.13694267515923567,
+                "recall": 0.27044025157232704,
+                "f1": 0.1818181818181818,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 0.10899182561307902,
+                "recall": 0.2898550724637681,
+                "f1": 0.15841584158415842,
+                "support": 138
+              },
+              "situps": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                36,
+                0,
+                0,
+                37,
+                76,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                27,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                43,
+                0,
+                0,
+                52,
+                48,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                43,
+                66,
+                0,
+                0,
+                0
+              ],
+              [
+                55,
+                0,
+                0,
+                43,
+                40,
+                0,
+                0,
+                0
+              ],
+              [
+                50,
+                0,
+                0,
+                48,
+                50,
+                0,
+                0,
+                0
+              ],
+              [
+                29,
+                0,
+                0,
+                30,
+                27,
+                0,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                34,
+                33,
+                0,
+                0,
+                0
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.02646911470440882,
+            "macro_f1_std": 0.002576720203625842,
+            "balanced_accuracy_mean": 0.125,
+            "balanced_accuracy_std": 0.0,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.06139717745359441,
+            "ci95": [
+              0.0,
+              0.1211314180769764
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "logreg": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.9918256130790191,
+              "macro_f1": 0.9933448225619917,
+              "macro_precision": 0.991859243697479,
+              "macro_recall": 0.9950657894736842,
+              "balanced_accuracy": 0.9950657894736842,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 0.9605263157894737,
+                  "f1": 0.9798657718120806,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 0.9642857142857143,
+                  "recall": 1.0,
+                  "f1": 0.9818181818181818,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.9705882352941176,
+                  "recall": 1.0,
+                  "f1": 0.9850746268656716,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  73,
+                  1,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  66,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.9970267591674926,
+            "macro_f1": 0.99719906056531,
+            "macro_precision": 0.9969591097308489,
+            "macro_recall": 0.9974832214765101,
+            "balanced_accuracy": 0.9974832214765101,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 1.0,
+                "recall": 0.9798657718120806,
+                "f1": 0.9898305084745762,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 0.9880952380952381,
+                "recall": 1.0,
+                "f1": 0.9940119760479043,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.9875776397515528,
+                "recall": 1.0,
+                "f1": 0.99375,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                1,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                159,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.9977816075206639,
+            "macro_f1_std": 0.003137280730943566,
+            "balanced_accuracy_mean": 0.9983552631578947,
+            "balanced_accuracy_std": 0.0023260091486399727,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.99719906056531,
+            "ci95": [
+              0.8652247561882577,
+              1.0
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        },
+        "hgb": {
+          "folds": [
+            {
+              "n": 367,
+              "accuracy": 0.9836512261580381,
+              "macro_f1": 0.9880220698345448,
+              "macro_precision": 0.9867553499132447,
+              "macro_recall": 0.9893839712918661,
+              "balanced_accuracy": 0.9893839712918661,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.9605263157894737,
+                  "recall": 0.9605263157894737,
+                  "f1": 0.9605263157894737,
+                  "support": 76
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "lunges": {
+                  "precision": 0.9692307692307692,
+                  "recall": 0.9545454545454546,
+                  "f1": 0.9618320610687022,
+                  "support": 66
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 40
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 0.9642857142857143,
+                  "recall": 1.0,
+                  "f1": 0.9818181818181818,
+                  "support": 27
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 33
+                }
+              },
+              "confusion_matrix": [
+                [
+                  73,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  0,
+                  63,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  40,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  27,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  33
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 0,
+              "n_train_windows": 642,
+              "n_test_windows": 367
+            },
+            {
+              "n": 328,
+              "accuracy": 1.0,
+              "macro_f1": 1.0,
+              "macro_precision": 1.0,
+              "macro_recall": 1.0,
+              "balanced_accuracy": 1.0,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 55
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 50
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 36
+                }
+              },
+              "confusion_matrix": [
+                [
+                  36,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  29,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  55,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  50,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  36
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 1,
+              "n_train_windows": 681,
+              "n_test_windows": 328
+            },
+            {
+              "n": 314,
+              "accuracy": 0.9968152866242038,
+              "macro_f1": 0.9968627450980392,
+              "macro_precision": 0.9967105263157895,
+              "macro_recall": 0.997093023255814,
+              "balanced_accuracy": 0.997093023255814,
+              "per_class": {
+                "bicep_curls": {
+                  "precision": 0.9736842105263158,
+                  "recall": 1.0,
+                  "f1": 0.9866666666666666,
+                  "support": 37
+                },
+                "dumbbell_rows": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 27
+                },
+                "dumbbell_shoulder_press": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 52
+                },
+                "lunges": {
+                  "precision": 1.0,
+                  "recall": 0.9767441860465116,
+                  "f1": 0.988235294117647,
+                  "support": 43
+                },
+                "pushups": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 43
+                },
+                "situps": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 48
+                },
+                "squats": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 30
+                },
+                "tricep_extensions": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 34
+                }
+              },
+              "confusion_matrix": [
+                [
+                  37,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  27,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  52,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  42,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  43,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  30,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  34
+                ]
+              ],
+              "labels": [
+                "bicep_curls",
+                "dumbbell_rows",
+                "dumbbell_shoulder_press",
+                "lunges",
+                "pushups",
+                "situps",
+                "squats",
+                "tricep_extensions"
+              ],
+              "fold": 2,
+              "n_train_windows": 695,
+              "n_test_windows": 314
+            }
+          ],
+          "aggregate_oof": {
+            "n": 1009,
+            "accuracy": 0.9930624380574826,
+            "macro_f1": 0.9939776175211976,
+            "macro_precision": 0.9936375283695731,
+            "macro_recall": 0.9943385673884597,
+            "balanced_accuracy": 0.9943385673884597,
+            "per_class": {
+              "bicep_curls": {
+                "precision": 0.9733333333333334,
+                "recall": 0.9798657718120806,
+                "f1": 0.9765886287625419,
+                "support": 149
+              },
+              "dumbbell_rows": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 83
+              },
+              "dumbbell_shoulder_press": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 143
+              },
+              "lunges": {
+                "precision": 0.9872611464968153,
+                "recall": 0.9748427672955975,
+                "f1": 0.9810126582278481,
+                "support": 159
+              },
+              "pushups": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 138
+              },
+              "situps": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 148
+              },
+              "squats": {
+                "precision": 0.9885057471264368,
+                "recall": 1.0,
+                "f1": 0.9942196531791908,
+                "support": 86
+              },
+              "tricep_extensions": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 103
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                0,
+                0,
+                2,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                83,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                143,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0,
+                155,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                138,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                148,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                86,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                103
+              ]
+            ],
+            "labels": [
+              "bicep_curls",
+              "dumbbell_rows",
+              "dumbbell_shoulder_press",
+              "lunges",
+              "pushups",
+              "situps",
+              "squats",
+              "tricep_extensions"
+            ]
+          },
+          "fold_spread": {
+            "macro_f1_mean": 0.994961604977528,
+            "macro_f1_std": 0.005071387257972819,
+            "balanced_accuracy_mean": 0.9954923315158934,
+            "balanced_accuracy_std": 0.004479336030981121,
+            "n_folds": 3
+          },
+          "set_bootstrap": {
+            "point_macro_f1": 0.9939776175211976,
+            "ci95": [
+              0.8606767688935949,
+              0.9978039479386207
+            ],
+            "n_sets": 25,
+            "n_boot": 1000,
+            "seed": 1234
+          }
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "majority:E_vs_A_matched": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    "majority:E_vs_C_matched": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 0.0,
+          "acc_e": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    "logreg:E_vs_A_matched": {
+      "mean_delta": -0.001025641025641022,
+      "ci95": [
+        -0.003076923076923066,
+        0.0
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 0.9487179487179487,
+          "acc_e": 0.9230769230769231,
+          "delta": -0.02564102564102555
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        }
+      }
+    },
+    "logreg:E_vs_C_matched": {
+      "mean_delta": -0.0030769230769230748,
+      "ci95": [
+        -0.009230769230769225,
+        0.0
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 1.0,
+          "acc_e": 0.9230769230769231,
+          "delta": -0.07692307692307687
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        }
+      }
+    },
+    "hgb:E_vs_A_matched": {
+      "mean_delta": -0.0009302325581395366,
+      "ci95": [
+        -0.0027906976744186095,
+        0.0
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 0.9767441860465116,
+          "delta": -0.023255813953488413
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 0.9487179487179487,
+          "acc_e": 0.9487179487179487,
+          "delta": 0.0
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 0.972972972972973,
+          "acc_e": 0.972972972972973,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 0.9545454545454546,
+          "acc_e": 0.9545454545454546,
+          "delta": 0.0
+        }
+      }
+    },
+    "hgb:E_vs_C_matched": {
+      "mean_delta": 0.045467073839166865,
+      "ci95": [
+        -0.0009302325581395366,
+        0.123436653355258
+      ],
+      "n_sets": 25,
+      "n_boot": 1000,
+      "seed": 1234,
+      "per_set": {
+        "set0": {
+          "n_windows": 27,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set1": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set10": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set11": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 0.9767441860465116,
+          "delta": -0.023255813953488413
+        },
+        "set12": {
+          "n_windows": 27,
+          "acc_a": 0.9259259259259259,
+          "acc_e": 1.0,
+          "delta": 0.07407407407407407
+        },
+        "set13": {
+          "n_windows": 29,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set14": {
+          "n_windows": 27,
+          "acc_a": 0.1111111111111111,
+          "acc_e": 1.0,
+          "delta": 0.8888888888888888
+        },
+        "set15": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set16": {
+          "n_windows": 50,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set17": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set18": {
+          "n_windows": 33,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set19": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set2": {
+          "n_windows": 30,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set20": {
+          "n_windows": 34,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set21": {
+          "n_windows": 39,
+          "acc_a": 0.9487179487179487,
+          "acc_e": 0.9487179487179487,
+          "delta": 0.0
+        },
+        "set22": {
+          "n_windows": 36,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set23": {
+          "n_windows": 37,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set24": {
+          "n_windows": 37,
+          "acc_a": 0.972972972972973,
+          "acc_e": 0.972972972972973,
+          "delta": 0.0
+        },
+        "set3": {
+          "n_windows": 40,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set4": {
+          "n_windows": 55,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set5": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set6": {
+          "n_windows": 48,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set7": {
+          "n_windows": 43,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set8": {
+          "n_windows": 52,
+          "acc_a": 1.0,
+          "acc_e": 1.0,
+          "delta": 0.0
+        },
+        "set9": {
+          "n_windows": 66,
+          "acc_a": 0.7575757575757576,
+          "acc_e": 0.9545454545454546,
+          "delta": 0.19696969696969702
+        }
+      }
+    }
+  }
+}

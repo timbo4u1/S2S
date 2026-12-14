@@ -1,0 +1,92 @@
+{
+  "milestone": "3F.3A.1_E_IMU_HR_CORRECTION",
+  "spec_version": "3f3a.1.0",
+  "purpose": "protocol-conformant planned E = IMU + derived HR; matched A/C comparison on identical HR-eligible windows; separate artifact, original E run preserved",
+  "resolved_data_root": "/Users/timbo/S2S_data/mmfit_3f2",
+  "matched_population": {
+    "n_windows": 1009,
+    "window_ids_sha256": "fefd8a7b2d5ddaeed9fb6a7bd1e7acbab8a0813cb9bab0d04ff9177efe93c4fc",
+    "excluded_hr_missing": 82,
+    "config_window_id_equality": true,
+    "per_config_usable": {
+      "A": 1009,
+      "C": 1009,
+      "E_IMU_HR_PLANNED": 1009
+    },
+    "fold_coverage": {
+      "0": {
+        "n_test_windows": 367,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      },
+      "1": {
+        "n_test_windows": 328,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      },
+      "2": {
+        "n_test_windows": 314,
+        "classes": [
+          "bicep_curls",
+          "dumbbell_rows",
+          "dumbbell_shoulder_press",
+          "lunges",
+          "pushups",
+          "situps",
+          "squats",
+          "tricep_extensions"
+        ],
+        "all_8_classes": true
+      }
+    },
+    "note": "train and test restricted to HR-eligible windows; frozen fold assignment unchanged; folds not rebalanced"
+  },
+  "models": {
+    "logreg": {
+      "family": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "C": 1.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "scaler": "standard"
+    },
+    "hgb": {
+      "family": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "params": {
+        "max_iter": 200,
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "random_state": 42
+      },
+      "scaler": null
+    }
+  },
+  "seed": 42,
+  "bootstrap": {
+    "n": 1000,
+    "seed": 1234,
+    "unit": "label_set"
+  },
+  "results_file": "/Users/timbo/S2S/experiments/cross_embodiment/milestone_3f3/outputs/experiment_results_E_imu_hr_matched.json",
+  "results_sha256": "f015e2653c14ac5992455bcdc66272b60cc6ac2bb468fa5f7fde2ae7c34e370c",
+  "scope": "exploratory within-participant single-session; derived BPM is not raw PPG; no sync/certification claims"
+}

@@ -1,0 +1,23 @@
+{
+  "rlds_episode_count": 100,
+  "h5_files": 100,
+  "valid_h5": 80,
+  "raw_unavailable": 20,
+  "verified_pairs": 80,
+  "unresolved_correspondence": 20,
+  "totals_valid_pairs": {
+    "rlds_steps": 24173,
+    "h5_steps": 24252,
+    "delta": 79
+  },
+  "delta_counts": {
+    "0": 2,
+    "1": 77,
+    "2": 1
+  },
+  "v042_status_counts": {
+    "PASS": 76,
+    "RAW_UNAVAILABLE": 20,
+    "WARNING": 4
+  }
+}
