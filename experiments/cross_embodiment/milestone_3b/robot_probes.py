@@ -8,7 +8,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-import h5py
+try:
+    import h5py
+except ImportError:  # optional: HDF5 episode loading unavailable without it
+    h5py = None
+
 import numpy as np
 
 SUSTAINED_PLATEAU_MIN_LEN = 5
@@ -59,6 +63,9 @@ def _load_dataset(f: h5py.File, path: str):
 
 def load_h5_episode(path: str) -> Dict[str, Any]:
     ev = {"h5_path": path, "available": False, "error": None}
+    if h5py is None:
+        ev["error"] = "h5py_not_installed"
+        return ev
     try:
         with h5py.File(path, "r") as f:
             datasets = {}
