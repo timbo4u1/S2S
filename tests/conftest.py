@@ -113,6 +113,7 @@ _GATED_PATHS = {
     "tests/test_cross_dataset_robot.py::CrossDatasetConsistencyTests::test_same_supported_diagnostics_pass_on_both": ["experiments/cross_embodiment/milestone_3e1/downloads/data/chunk-000/file-000.parquet"],
     "tests/test_cross_dataset_robot.py::CrossDatasetConsistencyTests::test_missing_modality_and_acquisition_states": ["experiments/cross_embodiment/milestone_3e1/downloads/data/chunk-000/file-000.parquet"],
     "tests/test_cross_dataset_robot.py::CrossDatasetConsistencyTests::test_deterministic_serialization_both": ["experiments/cross_embodiment/milestone_3e1/downloads/data/chunk-000/file-000.parquet"],
+    "tests/test_3g_hardening_p1.py::test_builder_rejects_destinations_outside_root": ["$HOME/S2S_data/pamap2"],
 }
 
 
