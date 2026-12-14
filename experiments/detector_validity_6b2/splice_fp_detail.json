@@ -1,0 +1,134 @@
+{
+ "(3, 7, 0)": {
+  "ok": false,
+  "conf": 72,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 6.264,
+   "best_jump_index": 184,
+   "jump_half_score": 2.65,
+   "jump_axes_consistent": 2,
+   "jump_half_index": 184,
+   "boundary_index": 160,
+   "axis": 1,
+   "score": 3.23,
+   "d_mavd_rel": 5.734,
+   "d_zcr": 0.29,
+   "half_score": 2.12,
+   "d_mavd_half": 2.446,
+   "d_zcr_half": 1.349,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.23 at sample 160 on axis 1 (d_mavd=5.73, d_zcr=0.29, rel_jump=6.26@184)"
+  }
+ },
+ "(3, 10, 21)": {
+  "ok": false,
+  "conf": 66,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 2.4,
+   "best_jump_index": 48,
+   "boundary_index": 168,
+   "axis": 1,
+   "score": 2.66,
+   "d_mavd_rel": 1.352,
+   "d_zcr": 0.161,
+   "half_score": 4.11,
+   "d_mavd_half": 3.22,
+   "d_zcr_half": 4.047,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.66 at sample 168 on axis 1 (d_mavd=1.35, d_zcr=0.16, rel_jump=2.40@48)"
+  }
+ },
+ "(5, 8, 15)": {
+  "ok": false,
+  "conf": 65,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 8.875,
+   "best_jump_index": 136,
+   "jump_half_score": 5.0,
+   "jump_axes_consistent": 3,
+   "jump_half_index": 136,
+   "boundary_index": 120,
+   "axis": 1,
+   "score": 2.54,
+   "d_mavd_rel": 1.427,
+   "d_zcr": 0.065,
+   "half_score": 0.88,
+   "d_mavd_half": 0.861,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.54 at sample 120 on axis 1 (d_mavd=1.43, d_zcr=0.06, rel_jump=8.87@136)"
+  }
+ },
+ "(6, 4, 32)": {
+  "ok": false,
+  "conf": 57,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 2.5,
+   "best_jump_index": 88,
+   "boundary_index": 56,
+   "axis": 0,
+   "score": 1.77,
+   "d_mavd_rel": 0.431,
+   "d_zcr": 0.419,
+   "half_score": 3.58,
+   "d_mavd_half": 2.151,
+   "d_zcr_half": 4.047,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.77 at sample 56 on axis 0 (d_mavd=0.43, d_zcr=0.42, rel_jump=2.50@88)"
+  }
+ },
+ "(9, 7, 38)": {
+  "ok": false,
+  "conf": 54,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 6.222,
+   "best_jump_index": 120,
+   "jump_half_score": 3.62,
+   "jump_axes_consistent": 3,
+   "jump_half_index": 120,
+   "boundary_index": 48,
+   "axis": 2,
+   "score": 1.41,
+   "d_mavd_rel": 0.606,
+   "d_zcr": 0.161,
+   "half_score": 4.07,
+   "d_mavd_half": 30.639,
+   "d_zcr_half": 2.361,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.41 at sample 48 on axis 2 (d_mavd=0.61, d_zcr=0.16, rel_jump=6.22@120)"
+  }
+ },
+ "(9, 8, 34)": {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "law": "Intra_Window_Splice",
+   "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+   "implementation": "v1.4 adjacent-window mavd/zcr break",
+   "best_rel_jump": 10.8,
+   "best_jump_index": 112,
+   "jump_half_score": 2.81,
+   "jump_axes_consistent": 2,
+   "jump_half_index": 112,
+   "boundary_index": 88,
+   "axis": 1,
+   "score": 2.98,
+   "d_mavd_rel": 1.884,
+   "d_zcr": 0.194,
+   "half_score": 0.64,
+   "d_mavd_half": 0.831,
+   "d_zcr_half": 0.337,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 88 on axis 1 (d_mavd=1.88, d_zcr=0.19, rel_jump=10.80@112)"
+  }
+ }
+}

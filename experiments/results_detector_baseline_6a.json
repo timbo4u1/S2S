@@ -1,0 +1,1460 @@
+{
+ "engine": {
+  "repo_head": "07bf577fade79a94757ec174fa145ac6bb444f3c",
+  "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+  "scoring_version": 2,
+  "frozen_partb_engine_commit": "25453b3c47780ea502a12d23abaeaff9400e9c64",
+  "note": "Part B pair artifacts were produced under the pre-v2 scoring engine; this baseline runs the current engine (failed laws score 0, GOLD requires zero fails)."
+ },
+ "generated_by": "experiments/detector_baseline_6a.py",
+ "cmhad_subset": {
+  "subset": {
+   "requested": 400,
+   "stride": 128,
+   "candidate_pool": 5299,
+   "selected": 400,
+   "selection_rule": "deterministic every-k-th of the frozen non-gap candidate order"
+  },
+  "conditions": [
+   {
+    "condition": "freeze_k8",
+    "fault_type": "freeze",
+    "severity": "k=8",
+    "role": "fault",
+    "target_laws": [
+     "sensor_freeze"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 8,
+     "rate": 0.02
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 17,
+     "rate": 0.0425
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 281,
+     "GOLD": 119
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "freeze_k16",
+    "fault_type": "freeze",
+    "severity": "k=16",
+    "role": "fault",
+    "target_laws": [
+     "sensor_freeze"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 175,
+     "rate": 0.4375
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 168,
+     "rate": 0.42
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 79,
+     "rate": 0.1975
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 338,
+     "GOLD": 61,
+     "BRONZE": 1
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "freeze_k32",
+    "fault_type": "freeze",
+    "severity": "k=32",
+    "role": "fault",
+    "target_laws": [
+     "sensor_freeze"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 400,
+     "rate": 1.0
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 400,
+     "rate": 1.0
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 137,
+     "rate": 0.3425
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 392,
+     "BRONZE": 8
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "spike_5ms2",
+    "fault_type": "spike",
+    "severity": "5 m/s^2",
+    "role": "fault",
+    "target_laws": [
+     "pointwise_jerk",
+     "jerk_bounds"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 97,
+     "rate": 0.2425
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 54,
+     "rate": 0.135
+    },
+    "faulted_tier_distribution": {
+     "GOLD": 143,
+     "SILVER": 234,
+     "REJECTED": 23
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "spike_20ms2",
+    "fault_type": "spike",
+    "severity": "20 m/s^2",
+    "role": "fault",
+    "target_laws": [
+     "pointwise_jerk",
+     "jerk_bounds"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 268,
+     "rate": 0.67
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 180,
+     "rate": 0.45
+    },
+    "faulted_tier_distribution": {
+     "GOLD": 44,
+     "SILVER": 249,
+     "REJECTED": 104,
+     "BRONZE": 3
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "gap_delete_3",
+    "fault_type": "gap",
+    "severity": "delete 3",
+    "role": "fault",
+    "target_laws": [],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 2,
+     "rate": 0.005
+    },
+    "targeted": {
+     "eligible": 0,
+     "detected": 0,
+     "rate": null
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 3,
+     "rate": 0.0075
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 261,
+     "GOLD": 138,
+     "BRONZE": 1
+    },
+    "original_tier_distribution": {
+     "SILVER": 265,
+     "GOLD": 134,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "scale_x2p0",
+    "fault_type": "scale",
+    "severity": "x2",
+    "role": "fault",
+    "target_laws": [],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 30,
+     "rate": 0.075
+    },
+    "targeted": {
+     "eligible": 0,
+     "detected": 0,
+     "rate": null
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 48,
+     "rate": 0.12
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 316,
+     "GOLD": 83,
+     "BRONZE": 1
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "jitter_sigma3ms",
+    "fault_type": "jitter",
+    "severity": "sigma=3 ms",
+    "role": "fault",
+    "target_laws": [],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "targeted": {
+     "eligible": 0,
+     "detected": 0,
+     "rate": null
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "splice_other_subject",
+    "fault_type": "splice",
+    "severity": "other-subject second half",
+    "role": "fault",
+    "target_laws": [
+     "intra_window_splice"
+    ],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 73,
+     "rate": 0.1825
+    },
+    "targeted": {
+     "eligible": 400,
+     "detected": 0,
+     "rate": 0.0
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 32,
+     "rate": 0.08
+    },
+    "faulted_tier_distribution": {
+     "GOLD": 252,
+     "SILVER": 148
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "accel_divide_9p81",
+    "fault_type": "accel_unit_error",
+    "severity": "accel m/s^2 divided by 9.81",
+    "role": "fault",
+    "target_laws": [],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 53,
+     "rate": 0.1325
+    },
+    "targeted": {
+     "eligible": 0,
+     "detected": 0,
+     "rate": null
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 49,
+     "rate": 0.1225
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 300,
+     "GOLD": 100
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   },
+   {
+    "condition": "gyro_deg_s_as_rad_s",
+    "fault_type": "gyro_unit_error",
+    "severity": "gyro multiplied by 180/pi",
+    "role": "fault",
+    "target_laws": [],
+    "pairs": 400,
+    "errors": 0,
+    "primary": {
+     "eligible": 400,
+     "detected": 24,
+     "rate": 0.06
+    },
+    "targeted": {
+     "eligible": 0,
+     "detected": 0,
+     "rate": null
+    },
+    "tier_deterioration": {
+     "eligible": 400,
+     "detected": 34,
+     "rate": 0.085
+    },
+    "faulted_tier_distribution": {
+     "SILVER": 295,
+     "GOLD": 104,
+     "BRONZE": 1
+    },
+    "original_tier_distribution": {
+     "SILVER": 269,
+     "GOLD": 130,
+     "BRONZE": 1
+    }
+   }
+  ],
+  "engine": {
+   "repo_head": "07bf577fade79a94757ec174fa145ac6bb444f3c",
+   "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+   "scoring_version": 2,
+   "frozen_partb_engine_commit": "25453b3c47780ea502a12d23abaeaff9400e9c64",
+   "note": "Part B pair artifacts were produced under the pre-v2 scoring engine; this baseline runs the current engine (failed laws score 0, GOLD requires zero fails)."
+  },
+  "note": "Subset reproduction under scoring v2; the authoritative historical numbers remain in results_cmhad_part_b_summary.json (pre-v2 engine). Compare per-condition rates, not exact counts."
+ },
+ "synthetic": {
+  "cases": [
+   {
+    "case": "valid_motion_base",
+    "kind": "valid_control",
+    "expected": "not REJECTED; freeze law PASS",
+    "fault": null,
+    "note": "band-limited motion + sensor noise",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "f8883ebdee5c7ad8",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 64,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "inter_window_continuity",
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "NOT_ASSESSED",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 10,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_true_stillness_noisy",
+    "kind": "valid_control",
+    "expected": "not REJECTED; sensor_freeze must NOT fire on noisy rest",
+    "fault": null,
+    "note": "true rest with realistic ADC noise floor",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "37f3da0fb8b33d39",
+    "result": {
+     "tier": "BRONZE",
+     "physics_tier": null,
+     "score": 53,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "spectral_flatness",
+      "temporal_autocorrelation",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "FAIL",
+      "temporal_autocorrelation": "FAIL",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_true_stillness_exact",
+    "kind": "valid_control",
+    "expected": "DOCUMENTED LIMITATION CHECK: exact-constant rest",
+    "fault": null,
+    "note": "bit-exact stillness \u2014 indistinguishable from freeze without external evidence",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "a75fff775819413b",
+    "result": {
+     "tier": "REJECTED",
+     "physics_tier": null,
+     "score": 47,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "cross_axis_cohesion",
+      "spectral_flatness",
+      "sensor_freeze"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "temporal_autocorrelation",
+      "powerline_interference",
+      "innovation_kurtosis",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "FAIL",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "FAIL",
+      "temporal_autocorrelation": "NOT_ASSESSED",
+      "sensor_freeze": "FAIL",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "NOT_ASSESSED",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 9,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_periodic_motion",
+    "kind": "valid_control",
+    "expected": "not REJECTED",
+    "fault": null,
+    "note": "",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "53794cd8ff2c27d4",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_smooth_transition",
+    "kind": "valid_control",
+    "expected": "not REJECTED",
+    "fault": null,
+    "note": "linear crossfade between two motion patterns",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "04e74f96f1c47740",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 65,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_high_plausible_accel",
+    "kind": "valid_control",
+    "expected": "not REJECTED (high but within human-plausible bounds)",
+    "fault": null,
+    "note": "",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "cf4d40d1d53e578a",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "rigid_body_kinematics",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "FAIL",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "valid_orientation_change",
+    "kind": "valid_control",
+    "expected": "not REJECTED (gravity vector rotates smoothly)",
+    "fault": null,
+    "note": "device reorientation ~90 deg over 2.56 s",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "1f2726953c68ff4b",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 57,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "spectral_flatness",
+      "temporal_autocorrelation"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "FAIL",
+      "temporal_autocorrelation": "FAIL",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_pure_sine_with_gravity",
+    "kind": "synthetic_signal",
+    "expected": "INVESTIGATE: pure sinusoid + static gravity offset",
+    "fault": "pure_sine",
+    "note": "",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "99216bad4191fc99",
+    "result": {
+     "tier": "REJECTED",
+     "physics_tier": null,
+     "score": 47,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "cross_axis_cohesion",
+      "spectral_flatness",
+      "sensor_freeze"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "temporal_autocorrelation",
+      "powerline_interference",
+      "innovation_kurtosis",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "FAIL",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "FAIL",
+      "temporal_autocorrelation": "NOT_ASSESSED",
+      "sensor_freeze": "FAIL",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "NOT_ASSESSED",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 9,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_pure_sine_no_gravity",
+    "kind": "synthetic_signal",
+    "expected": "INVESTIGATE: pure sinusoid, no gravity offset",
+    "fault": "pure_sine_no_gravity",
+    "note": "",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "9decf0e9c25cbb2f",
+    "result": {
+     "tier": "GOLD",
+     "physics_tier": null,
+     "score": 75,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "innovation_kurtosis",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "NOT_ASSESSED",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 10,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_spike_1sample_20ms2",
+    "kind": "fault",
+    "expected": "REJECT/FAIL expected (pointwise_jerk/jerk_bounds)",
+    "fault": "fault_spike_1sample_20ms2",
+    "note": "isolated 1-sample +20 m/s^2 accel-x spike",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "753d0fd02ce803a2",
+    "result": {
+     "tier": "REJECTED",
+     "physics_tier": null,
+     "score": 55,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "spectral_flatness",
+      "temporal_autocorrelation"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "FAIL",
+      "temporal_autocorrelation": "FAIL",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_spike_3sample_20ms2",
+    "kind": "fault",
+    "expected": "REJECT/FAIL expected (multi-sample spike)",
+    "fault": "fault_spike_3sample_20ms2",
+    "note": "3-sample +20 m/s^2 accel-x burst",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "a797a2700f68e306",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_step_bias_half",
+    "kind": "fault",
+    "expected": "FAIL expected (bias/offset step)",
+    "fault": "fault_step_bias_half",
+    "note": "+2/-1/+0.5 m/s^2 bias from midpoint onward",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "bad8a4c4570232d8",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 73,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_splice_second_half",
+    "kind": "fault",
+    "expected": "FAIL expected (intra_window_splice / discontinuity)",
+    "fault": "fault_splice_second_half",
+    "note": "second half replaced by independent motion",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "3f23fc1dd6509795",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_freeze_8samples",
+    "kind": "fault",
+    "expected": "FAIL expected for k>=10 in motion (sensor_freeze documented thresholds)",
+    "fault": "fault_freeze_8samples",
+    "note": "8 consecutive identical samples, all channels",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "6f4525a8331531ea",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 68,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_freeze_16samples",
+    "kind": "fault",
+    "expected": "FAIL expected for k>=10 in motion (sensor_freeze documented thresholds)",
+    "fault": "fault_freeze_16samples",
+    "note": "16 consecutive identical samples, all channels",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "949d83dd105159ec",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 70,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_freeze_32samples",
+    "kind": "fault",
+    "expected": "FAIL expected for k>=10 in motion (sensor_freeze documented thresholds)",
+    "fault": "fault_freeze_32samples",
+    "note": "32 consecutive identical samples, all channels",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "b2f05a209a7e84f1",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 67,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "sensor_freeze"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "PASS",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "FAIL",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "PASS",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_timestamp_gap_5samples",
+    "kind": "fault",
+    "expected": "FAIL/flag expected (sampling integrity)",
+    "fault": "timestamp_gap",
+    "note": "one inter-sample interval stretched by 5 missing samples; n stays 256",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "c1a11550a8f07119",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_timestamp_jitter_3ms",
+    "kind": "fault",
+    "expected": "DOCUMENTED: jitter may be undetectable single-window",
+    "fault": "timestamp_jitter",
+    "note": "gaussian timestamp jitter sigma=3 ms, monotonic",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "d6fe80471728f1a8",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_fs_mismatch_50hz",
+    "kind": "fault",
+    "expected": "FAIL expected (sample-rate inconsistency)",
+    "fault": "fs_mismatch",
+    "note": "sensor data unchanged; timestamps imply 50 Hz",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "c5b812fb9ab57d30",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_accel_g_as_ms2",
+    "kind": "fault",
+    "expected": "FAIL expected (accel ~1 g-scale values, missing 9.81)",
+    "fault": "unit_g_vs_ms2",
+    "note": "accel expressed in g but passed as m/s^2",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "0c40138fa68540ed",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 66,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "PASS",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   },
+   {
+    "case": "fault_gyro_deg_as_rad",
+    "kind": "fault",
+    "expected": "FAIL expected (gyro ~57x too large)",
+    "fault": "unit_deg_vs_rad",
+    "note": "gyro deg/s values passed as rad/s",
+    "seed": 20261207,
+    "n_samples": 256,
+    "fs_hz": 100.0,
+    "source": "synthetic",
+    "input_sha256": "787b47dda1adba67",
+    "result": {
+     "tier": "SILVER",
+     "physics_tier": null,
+     "score": 61,
+     "assessment_status": "PARTIAL",
+     "laws_failed": [
+      "rigid_body_kinematics",
+      "imu_internal_consistency",
+      "innovation_kurtosis"
+     ],
+     "laws_not_assessed": [
+      "newton_second_law",
+      "resonance_frequency",
+      "powerline_interference",
+      "ballistocardiography",
+      "joule_heating"
+     ],
+     "law_statuses": {
+      "inter_window_continuity": "PASS",
+      "newton_second_law": "NOT_ASSESSED",
+      "resonance_frequency": "NOT_ASSESSED",
+      "rigid_body_kinematics": "FAIL",
+      "jerk_bounds": "PASS",
+      "imu_internal_consistency": "FAIL",
+      "cross_axis_cohesion": "PASS",
+      "pointwise_jerk": "PASS",
+      "spectral_flatness": "PASS",
+      "temporal_autocorrelation": "PASS",
+      "sensor_freeze": "PASS",
+      "powerline_interference": "NOT_ASSESSED",
+      "intra_window_splice": "PASS",
+      "innovation_kurtosis": "FAIL",
+      "ballistocardiography": "NOT_ASSESSED",
+      "joule_heating": "NOT_ASSESSED"
+     },
+     "n_laws_assessed": 11,
+     "scoring_version": 2
+    }
+   }
+  ],
+  "engine": {
+   "repo_head": "07bf577fade79a94757ec174fa145ac6bb444f3c",
+   "engine_file_sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+   "scoring_version": 2,
+   "frozen_partb_engine_commit": "25453b3c47780ea502a12d23abaeaff9400e9c64",
+   "note": "Part B pair artifacts were produced under the pre-v2 scoring engine; this baseline runs the current engine (failed laws score 0, GOLD requires zero fails)."
+  },
+  "seed": 20261207,
+  "n_samples": 256,
+  "fs_hz": 100.0
+ }
+}

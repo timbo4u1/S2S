@@ -1,0 +1,120 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/numpy/lib/function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/numpy/lib/function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+S1-ADL1: 205 valid windows, 58 deteriorated
+S1-ADL2: 103 valid windows, 38 deteriorated
+S1-ADL3: 113 valid windows, 48 deteriorated
+S1-ADL4: 106 valid windows, 53 deteriorated
+S1-ADL5: 104 valid windows, 46 deteriorated
+S1-Drill: 130 valid windows, 64 deteriorated
+S2-ADL1: 143 valid windows, 53 deteriorated
+S2-ADL2: 95 valid windows, 24 deteriorated
+S2-ADL3: 123 valid windows, 42 deteriorated
+S2-ADL4: 120 valid windows, 40 deteriorated
+S2-ADL5: 97 valid windows, 18 deteriorated
+S2-Drill: 115 valid windows, 44 deteriorated
+S3-ADL1: 156 valid windows, 46 deteriorated
+S3-ADL2: 112 valid windows, 38 deteriorated
+S3-ADL3: 90 valid windows, 24 deteriorated
+S3-ADL4: 113 valid windows, 39 deteriorated
+S3-ADL5: 83 valid windows, 29 deteriorated
+S3-Drill: 264 valid windows, 138 deteriorated
+S4-ADL1: 115 valid windows, 37 deteriorated
+S4-ADL2: 74 valid windows, 27 deteriorated
+S4-ADL3: 73 valid windows, 25 deteriorated
+S4-ADL4: 58 valid windows, 26 deteriorated
+S4-ADL5: 78 valid windows, 21 deteriorated
+S4-Drill: 79 valid windows, 48 deteriorated
+inj S1-ADL1: tested 30
+inj S1-ADL2: tested 30
+inj S1-ADL3: tested 30
+inj S1-ADL4: tested 30
+inj S1-ADL5: tested 30
+inj S1-Drill: tested 30
+inj S2-ADL1: tested 30
+inj S2-ADL2: tested 30
+inj S2-ADL3: tested 30
+inj S2-ADL4: tested 30
+inj S2-ADL5: tested 30
+inj S2-Drill: tested 30
+inj S3-ADL1: tested 30
+inj S3-ADL2: tested 30
+inj S3-ADL3: tested 30
+inj S3-ADL4: tested 30
+inj S3-ADL5: tested 30
+inj S3-Drill: tested 30
+inj S4-ADL1: tested 30
+inj S4-ADL2: tested 30
+inj S4-ADL3: tested 30
+inj S4-ADL4: tested 27
+inj S4-ADL5: tested 30
+inj S4-Drill: tested 30
+
+=== SUMMARY ===
+windows: 2749 subjects: 4
+subject-mean FRR: 0.5013096493489999 CI95: [0.4176383399209486, 0.5787731256085688]
+by_activity: {
+ "stand": {
+  "deteriorated": 639,
+  "windows": 1371,
+  "frr": 0.4660831509846827
+ },
+ "lie": {
+  "deteriorated": 11,
+  "windows": 158,
+  "frr": 0.06962025316455696
+ },
+ "walk": {
+  "deteriorated": 94,
+  "windows": 302,
+  "frr": 0.31125827814569534
+ },
+ "sit": {
+  "deteriorated": 282,
+  "windows": 918,
+  "frr": 0.30718954248366015
+ }
+}
+law_fp: {'intra_window_splice': 822}
+faults: {
+ "spike20": {
+  "detected": 698,
+  "total": 717,
+  "law_na": 0
+ },
+ "spike50": {
+  "detected": 698,
+  "total": 717,
+  "law_na": 0
+ },
+ "step5": {
+  "detected": 0,
+  "total": 717,
+  "law_na": 717
+ },
+ "step2": {
+  "detected": 0,
+  "total": 717,
+  "law_na": 717
+ },
+ "freeze16": {
+  "detected": 717,
+  "total": 717,
+  "law_na": 0
+ },
+ "splice": {
+  "detected": 647,
+  "total": 717,
+  "law_na": 40
+ },
+ "jitter": {
+  "detected": 0,
+  "total": 717,
+  "law_na": 43
+ }
+}
+gap: {'m10_fail': 32, 'm10_total': 32, 'clean_pass': 32, 'clean_total': 32} c11: {'total': 200, 'identical': 200}
+wrote /Users/timbo/S2S/experiments/detector_validity_6b4/opportunity_holdout_6b4.json

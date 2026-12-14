@@ -1,0 +1,44 @@
+{
+ "milestone": "6B.5",
+ "frozen_baselines": {
+  "s2s_physics_v1_3.py": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+  "s2s_physics_v1_4.py": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053",
+  "s2s_physics_v1_4_1.py": "9f2465e840ddac794390d714a1d0d9c820b19221ef947bc6b0bf63fecf5eb6f1",
+  "s2s_physics_v1_4_2.py": "5a750a6302f36f498f161798558f36aa3041dbfce86837c5ccadc08220092ef8",
+  "adapters/column_detect_v1_4_1.py": "f66491b6be26bb863dc4bdbe3278ce6f8b35a7ef338d3f0fb1babba64b23bab5",
+  "adapters/column_detect_v1_4_2.py": "5e650dd373e1e0263fc29b74bcde9818415640bb7c5c2748fdfac5a08ca34ce9",
+  "tests/test_physics_v14_2_6b4.py": "73ce124aef2ebac11b9b7be1405ec7e3ba8e791bdd0dd55366f9f010e8bd21c1"
+ },
+ "candidate_6b5": {
+  "s2s_physics_v1_4_3.py": "cf1f453fb545bfc5eb6b6586827deb2d174d97861fc7ed990f3fa1cdb18a0bbc",
+  "adapters/column_detect_v1_4_3.py": "0ac25459a7e9551b3393e706d331baf60d359efbb8635e835709dda697431b14",
+  "tests/test_physics_v14_3_6b5.py": "3b5ae5f497433ccbf4bf57897d57e7942e1a2e93e36fdb0879064ccc8665fa56",
+  "detector_revision": "6b.4"
+ },
+ "eval_artifacts_6b5": {
+  "subject_agg.py": "7d34f8cc144500d074eb91cc2670168af12ea42c4b71e4686925f46c7d6c476a",
+  "dsads_holdout_eval.py": "cb1595c3e51dd6e62b88bdf305a6786c0d303c91bd0ac510b4121a98ab1be57e",
+  "splice_battery_6b5.py": "0b62d3ef41941ee1299c7e9c067d2c3eee4dda8226572d075042a78ed10beab7",
+  "cmhad_oldnew_6b5.py": "a990aa1ac5d8e7b23a70c214ff163d4b63d7fc353cf8682fcbdb026e2815aa17"
+ },
+ "holdout_source": {
+  "dataset": "DSADS UCI-256",
+  "archive": "/Users/timbo/S2S_data/dsads/data.zip",
+  "archive_sha256": "f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e",
+  "tree_aggregate_sha256": "7908fdc61185fd37ba71ae0f4c20abdf3cfe0ff01392ab12a4cd1643106c898a"
+ },
+ "eval_outputs_6b5": {
+  "dsads_holdout_results_6b5.json": "37fb767c95c879d957dc64ac1f839b52fb35d9555ac703d13b387016801ab006",
+  "dsads_holdout_run.log": "ab7746b80ae75c2e5d84257a1d01d84f807fdb6e014bc0e13bc560d48d296774",
+  "splice_battery_6b5.json": "b0a3f7772d45de639be8a1c31cdcc358180d0f62a36b9dd2f8af5522f367c6a5",
+  "splice_battery_6b5.log": "f428b4fad1842f622c4814163b36f03710197de424396fc153302c0f7d99906b",
+  "cmhad_oldnew_6b5.json": "8aab155f8afe5845d5b69c62f19a0e874742c55457f926ad59f060edf8fdbc5d",
+  "cmhad_oldnew_6b5.log": "0e31457e0661b04859108e1e4075b44a7c44653660796363cb7a523b46b35ae2",
+  "pytest_full_6b5.log": "cd6fdf8d3090192c498b10206fbf7cae96ed69f028bcbba092a949ac5616d812"
+ },
+ "docs_6b5": {
+  "INTRA_WINDOW_SPLICE_AUDIT_6B5.md": "f9db5eea109e45439e8cf1bf6109ab7e4be4f5225f84dc3d57a96260e5f9f9c0",
+  "HOLDOUT_PROTOCOL_6B5.md": "a67e09ba6f79cc0e4bca44438f4a0b944f909bfec455e191d5d2e992a72686b5",
+  "DETECTOR_SPLICE_VALIDATION_6B5_REPORT.md": "8fbc07c20e1dc080ece497409087cf4ec9f4fb950bd81a9c7748d9fa2dd926b8"
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "milestone": "6B.7",
+ "detector": "s2s_physics_v1_4_4",
+ "detector_revision": "6b.5",
+ "dataset_role": "DEVELOPMENT-EXPOSED (DSADS reclassified 6B.6)",
+ "n_sessions": 152,
+ "n_windows": 10792,
+ "arm_A": {
+  "per_subject_v144": {
+   "p1": {
+    "windows": 1349,
+    "deteriorated": 160,
+    "frr": 0.11860637509266123
+   },
+   "p2": {
+    "windows": 1349,
+    "deteriorated": 152,
+    "frr": 0.11267605633802817
+   },
+   "p3": {
+    "windows": 1349,
+    "deteriorated": 81,
+    "frr": 0.060044477390659746
+   },
+   "p4": {
+    "windows": 1349,
+    "deteriorated": 70,
+    "frr": 0.05189028910303929
+   },
+   "p5": {
+    "windows": 1349,
+    "deteriorated": 211,
+    "frr": 0.156412157153447
+   },
+   "p6": {
+    "windows": 1349,
+    "deteriorated": 113,
+    "frr": 0.083765752409192
+   },
+   "p7": {
+    "windows": 1349,
+    "deteriorated": 77,
+    "frr": 0.05707931801334322
+   },
+   "p8": {
+    "windows": 1349,
+    "deteriorated": 121,
+    "frr": 0.08969607116382505
+   }
+  },
+  "subject_mean_frr_v144": {
+   "mean": 0.09127131208302447,
+   "ci95": [
+    0.06931060044477391,
+    0.11564121571534469
+   ],
+   "n_subjects": 8
+  },
+  "per_subject_v143": {
+   "p1": {
+    "windows": 1349,
+    "deteriorated": 168,
+    "frr": 0.1245366938472943
+   },
+   "p2": {
+    "windows": 1349,
+    "deteriorated": 162,
+    "frr": 0.12008895478131949
+   },
+   "p3": {
+    "windows": 1349,
+    "deteriorated": 97,
+    "frr": 0.07190511489992588
+   },
+   "p4": {
+    "windows": 1349,
+    "deteriorated": 74,
+    "frr": 0.05485544848035582
+   },
+   "p5": {
+    "windows": 1349,
+    "deteriorated": 213,
+    "frr": 0.15789473684210525
+   },
+   "p6": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   },
+   "p7": {
+    "windows": 1349,
+    "deteriorated": 169,
+    "frr": 0.12527798369162343
+   },
+   "p8": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   }
+  },
+  "subject_mean_frr_v143": {
+   "mean": 0.10387323943661972,
+   "ci95": [
+    0.08237583395107487,
+    0.12601927353595255
+   ],
+   "n_subjects": 8
+  },
+  "per_activity": {
+   "a01": {
+    "deteriorated": 10,
+    "windows": 568,
+    "frr": 0.017605633802816902
+   },
+   "a02": {
+    "deteriorated": 19,
+    "windows": 568,
+    "frr": 0.03345070422535211
+   },
+   "a03": {
+    "deteriorated": 27,
+    "windows": 568,
+    "frr": 0.04753521126760563
+   },
+   "a04": {
+    "deteriorated": 15,
+    "windows": 568,
+    "frr": 0.02640845070422535
+   },
+   "a05": {
+    "deteriorated": 5,
+    "windows": 568,
+    "frr": 0.008802816901408451
+   },
+   "a06": {
+    "deteriorated": 35,
+    "windows": 568,
+    "frr": 0.061619718309859156
+   },
+   "a07": {
+    "deteriorated": 56,
+    "windows": 568,
+    "frr": 0.09859154929577464
+   },
+   "a08": {
+    "deteriorated": 47,
+    "windows": 568,
+    "frr": 0.08274647887323944
+   },
+   "a09": {
+    "deteriorated": 30,
+    "windows": 568,
+    "frr": 0.0528169014084507
+   },
+   "a10": {
+    "deteriorated": 56,
+    "windows": 568,
+    "frr": 0.09859154929577464
+   },
+   "a11": {
+    "deteriorated": 0,
+    "windows": 568,
+    "frr": 0.0
+   },
+   "a12": {
+    "deteriorated": 126,
+    "windows": 568,
+    "frr": 0.22183098591549297
+   },
+   "a13": {
+    "deteriorated": 65,
+    "windows": 568,
+    "frr": 0.11443661971830986
+   },
+   "a14": {
+    "deteriorated": 134,
+    "windows": 568,
+    "frr": 0.23591549295774647
+   },
+   "a15": {
+    "deteriorated": 2,
+    "windows": 568,
+    "frr": 0.0035211267605633804
+   },
+   "a16": {
+    "deteriorated": 3,
+    "windows": 568,
+    "frr": 0.00528169014084507
+   },
+   "a17": {
+    "deteriorated": 10,
+    "windows": 568,
+    "frr": 0.017605633802816902
+   },
+   "a18": {
+    "deteriorated": 211,
+    "windows": 568,
+    "frr": 0.3714788732394366
+   },
+   "a19": {
+    "deteriorated": 134,
+    "windows": 568,
+    "frr": 0.23591549295774647
+   }
+  },
+  "law_fp_v144": {
+   "pointwise_jerk": 85,
+   "intra_window_splice": 3
+  },
+  "law_fp_v143": {
+   "pointwise_jerk": 316
+  },
+  "law_status_counts_v144": {
+   "pointwise_jerk": {
+    "PASS": 10690,
+    "FAIL": 85,
+    "NOT_ASSESSED": 17
+   },
+   "intra_window_splice": {
+    "NOT_ASSESSED": 5546,
+    "PASS": 5243,
+    "FAIL": 3
+   }
+  }
+ },
+ "arm_B": {
+  "eligible_windows": 1460,
+  "faults": {
+   "spike50": {
+    "eligible": 1460,
+    "detected_v144": 928,
+    "detected_v143": 1025,
+    "na_v144": 3,
+    "na_v143": 0,
+    "law_status_v144": {
+     "FAIL": 928,
+     "PASS": 529,
+     "NOT_ASSESSED": 3
+    },
+    "law_status_v143": {
+     "FAIL": 1025,
+     "PASS": 435
+    }
+   },
+   "spike20": {
+    "eligible": 1460,
+    "detected_v144": 928,
+    "detected_v143": 1023,
+    "na_v144": 2,
+    "na_v143": 0,
+    "law_status_v144": {
+     "FAIL": 928,
+     "PASS": 530,
+     "NOT_ASSESSED": 2
+    },
+    "law_status_v143": {
+     "FAIL": 1023,
+     "PASS": 437
+    }
+   },
+   "step5": {
+    "eligible": 1460,
+    "detected_v144": 0,
+    "detected_v143": 0,
+    "na_v144": 1460,
+    "na_v143": 1460,
+    "law_status_v144": {
+     "NOT_ASSESSED": 1460
+    },
+    "law_status_v143": {
+     "NOT_ASSESSED": 1460
+    }
+   },
+   "step2": {
+    "eligible": 1460,
+    "detected_v144": 0,
+    "detected_v143": 0,
+    "na_v144": 1460,
+    "na_v143": 1460,
+    "law_status_v144": {
+     "NOT_ASSESSED": 1460
+    },
+    "law_status_v143": {
+     "NOT_ASSESSED": 1460
+    }
+   },
+   "freeze32": {
+    "eligible": 1460,
+    "detected_v144": 1460,
+    "detected_v143": 1460,
+    "na_v144": 0,
+    "na_v143": 0,
+    "law_status_v144": {
+     "FAIL": 1460
+    },
+    "law_status_v143": {
+     "FAIL": 1460
+    }
+   },
+   "freeze16": {
+    "eligible": 1460,
+    "detected_v144": 1460,
+    "detected_v143": 1460,
+    "na_v144": 0,
+    "na_v143": 0,
+    "law_status_v144": {
+     "FAIL": 1460
+    },
+    "law_status_v143": {
+     "FAIL": 1460
+    }
+   },
+   "donor_splice": {
+    "eligible": 1460,
+    "detected_v144": 444,
+    "detected_v143": 0,
+    "na_v144": 874,
+    "na_v143": 83,
+    "law_status_v144": {
+     "NOT_ASSESSED": 874,
+     "FAIL": 444,
+     "PASS": 142
+    },
+    "law_status_v143": {
+     "PASS": 1377,
+     "NOT_ASSESSED": 83
+    }
+   },
+   "regime_splice": {
+    "eligible": 1460,
+    "detected_v144": 340,
+    "detected_v143": 0,
+    "na_v144": 976,
+    "na_v143": 41,
+    "law_status_v144": {
+     "FAIL": 340,
+     "NOT_ASSESSED": 976,
+     "PASS": 144
+    },
+    "law_status_v143": {
+     "PASS": 1419,
+     "NOT_ASSESSED": 41
+    }
+   },
+   "jitter": {
+    "eligible": 1460,
+    "detected_v144": 0,
+    "detected_v143": 0,
+    "na_v144": 4,
+    "na_v143": 4,
+    "law_status_v144": {
+     "PASS": 1456,
+     "NOT_ASSESSED": 4
+    },
+    "law_status_v143": {
+     "PASS": 1456,
+     "NOT_ASSESSED": 4
+    }
+   }
+  },
+  "jerk_injection_diagnostics": {
+   "spike50": {
+    "n": 1460,
+    "cov_sum": 38.98889999999997,
+    "cov_max": 0.3524,
+    "unassess_sum": 1968,
+    "na": 3
+   },
+   "spike20": {
+    "n": 1460,
+    "cov_sum": 38.017999999999866,
+    "cov_max": 0.3524,
+    "unassess_sum": 1877,
+    "na": 2
+   }
+  }
+ },
+ "arm_C_c11": {
+  "n": 200,
+  "identical": true
+ },
+ "elapsed_s": 134.49541401863098
+}

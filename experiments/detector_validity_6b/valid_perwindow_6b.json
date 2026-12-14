@@ -1,0 +1,974 @@
+[
+ {
+  "s": 1,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 1,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 6,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 1,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 4,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 6,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 10,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 2,
+  "t": 10,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 3,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 4,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 6,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 7,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 3,
+  "t": 7,
+  "old": "BRONZE",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 3,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 4,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 4,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 6,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 9,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 4,
+  "t": 10,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 3,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 4,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 5,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 5,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 6,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 6,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 1,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 4,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 6,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": true
+ },
+ {
+  "s": 7,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 7,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 1,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 3,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": true
+ },
+ {
+  "s": 8,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 8,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": true
+ },
+ {
+  "s": 8,
+  "t": 8,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 8,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 1,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 5,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 7,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 9,
+  "t": 8,
+  "old": "GOLD",
+  "new": "SILVER",
+  "new_fails": [
+   "intra_window_splice"
+  ],
+  "deteriorated": true
+ },
+ {
+  "s": 9,
+  "t": 9,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 9,
+  "t": 10,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 2,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 5,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 7,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 8,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 9,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 10,
+  "t": 10,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 1,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 2,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 3,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 4,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 5,
+  "old": "GOLD",
+  "new": "GOLD",
+  "new_fails": [],
+  "deteriorated": false
+ },
+ {
+  "s": 11,
+  "t": 6,
+  "old": "SILVER",
+  "new": "SILVER",
+  "new_fails": [],
+  "deteriorated": false
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "milestone": "6B.3",
+ "note": "frozen detector hashes + holdout protocol/report + eval outputs",
+ "sha256": {
+  "docs/research/HOLDOUT_PROTOCOL_6B3.md": "8228cea130521627ef57b11d061cfe5ddb7569067f4eb8d0c8e48d839c93663f",
+  "docs/research/DETECTOR_INDEPENDENT_VALIDATION_6B3_REPORT.md": "c5fdb96cfdfdbeba3f04c0545fa1374a73619e51701e290c9826024e02a09645",
+  "s2s_standard_v1_3/s2s_physics_v1_4_1.py": "9f2465e840ddac794390d714a1d0d9c820b19221ef947bc6b0bf63fecf5eb6f1",
+  "s2s_standard_v1_3/adapters/column_detect_v1_4_1.py": "f66491b6be26bb863dc4bdbe3278ce6f8b35a7ef338d3f0fb1babba64b23bab5",
+  "s2s_standard_v1_3/s2s_physics_v1_3.py": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2",
+  "s2s_standard_v1_3/s2s_physics_v1_4.py": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053",
+  "experiments/detector_validity_6b3/DATASET_EXPOSURE_INVENTORY_6B3.json": "f4252a7484ab153d23ee6028a002393a02fe33280c213ceded8288b45d4a6497",
+  "experiments/detector_validity_6b3/activity_frr_6b3.json": "d1a71ad9b6ff58fd9d80f654bdc5e0212bdefcf3e41b0ad4a53b94bfa48c4c75",
+  "experiments/detector_validity_6b3/adapter_unit_eval_6b3.json": "420fd6497768ee3f811d5e8a580e4be910ad27c4fdecbf807452f8f7aeefedbf",
+  "experiments/detector_validity_6b3/adapter_unit_eval_6b3.py": "3987b33c2e9c7ac61da04136b1ee90162ad16a32f075ffcba4433460aea3777d",
+  "experiments/detector_validity_6b3/wisdm_holdout_6b3.json": "18e13f85ad0844aa1aacde87771a58c1e4c286752185899a317d81ff2c25b052",
+  "experiments/detector_validity_6b3/wisdm_holdout_eval.py": "a9a682123fdac44d7f6a497a625bd622c7a590587e87dd5eb224d27751a3e86d",
+  "experiments/detector_validity_6b3/wisdm_holdout_run.log": "1fa5f999e7134d19ce03598855215b33b09b8b93fa0f82b0ef0d2b9b4a1c6b4f"
+ }
+}

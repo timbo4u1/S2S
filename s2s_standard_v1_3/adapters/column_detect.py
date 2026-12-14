@@ -130,6 +130,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
     if sensor == "gyro" and not columns:
         return {
             "unit": "not_present",
+            "original_unit": None,
+            "canonical_unit": None,
             "status": "not_detected",
             "source": None,
             "scale_to_si": None,
@@ -138,6 +140,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
     if len(columns) != 3:
         return {
             "unit": "unit_unknown",
+            "original_unit": None,
+            "canonical_unit": None,
             "status": "unit_unknown",
             "source": None,
             "scale_to_si": None,
@@ -148,6 +152,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
         if canonical is None:
             return {
                 "unit": "unit_unknown",
+                "original_unit": str(explicit_unit).strip(),
+                "canonical_unit": None,
                 "status": "invalid_explicit",
                 "source": "argument",
                 "scale_to_si": None,
@@ -155,6 +161,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
 
         return {
             "unit": canonical,
+            "original_unit": str(explicit_unit).strip(),
+            "canonical_unit": canonical,
             "status": "explicit",
             "source": "argument",
             "scale_to_si": float(_UNIT_SCALES[sensor][canonical]),
@@ -175,6 +183,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
             canonical = header_units[0]
             return {
                 "unit": canonical,
+                "original_unit": canonical,
+                "canonical_unit": canonical,
                 "status": "inferred_from_header",
                 "source": "column_headers",
                 "scale_to_si": float(_UNIT_SCALES[sensor][canonical]),
@@ -182,6 +192,8 @@ def _resolve_unit(explicit_unit, header_names, columns, sensor):
 
     return {
         "unit": "unit_unknown",
+        "original_unit": None,
+        "canonical_unit": None,
         "status": "unit_unknown",
         "source": None,
         "scale_to_si": None,
@@ -457,7 +469,8 @@ def certify_file(filepath: str, segment: str = "forearm",
                  delimiter: str = None, max_windows: int = 100,
                  accel_unit: str = None, gyro_unit: str = None,
                  accel_columns: List[int] = None,
-                 gyro_columns: List[int] = None) -> dict:
+                 gyro_columns: List[int] = None,
+                 engine_version: str = "v1.3") -> dict:
     """
     Certify any sensor file with zero configuration.
     Auto-detects accel, gyro, EMG columns from data statistics.
@@ -478,7 +491,18 @@ def certify_file(filepath: str, segment: str = "forearm",
     """
     import sys
     sys.path.insert(0, ".")
-    from s2s_standard_v1_3.s2s_physics_v1_3 import PhysicsEngine
+    if engine_version == "v1.4":
+        from s2s_standard_v1_3.s2s_physics_v1_4 import PhysicsEngineV14
+        _engine_cls = PhysicsEngineV14
+    elif engine_version == "v1.3":
+        from s2s_standard_v1_3.s2s_physics_v1_3 import PhysicsEngine
+        _engine_cls = PhysicsEngine
+    else:
+        return {
+            "error": "Unsupported engine_version: {}".format(
+                engine_version),
+            "tier": "N/A",
+        }
 
     # Resolve delimiter ONCE for consistent use across detection,
     # header parsing, data loading, and certification.
@@ -708,7 +732,7 @@ def certify_file(filepath: str, segment: str = "forearm",
         gyro_raw = np.asarray(data[:, gyro_cols], dtype=float)
         gyro = gyro_raw * gyro_metadata["scale_to_si"]
 
-    engine = PhysicsEngine()
+    engine = _engine_cls()
     window = 256
     step   = 256
 
@@ -886,4 +910,5 @@ def certify_file(filepath: str, segment: str = "forearm",
         "timestamp_unit": timestamp_unit,
         "timestamp_column": ts_col,
         "windows_skipped_invalid_timestamps": skipped_invalid_timestamps,
+        "engine_version":    engine_version,
     }

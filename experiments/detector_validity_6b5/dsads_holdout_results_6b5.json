@@ -1,0 +1,332 @@
+{
+ "milestone": "6B.5",
+ "detector": "s2s_physics_v1_4_3",
+ "detector_revision": "6b.4",
+ "holdout": "DSADS UCI-256",
+ "n_sessions": 152,
+ "n_windows": 10792,
+ "arm_A": {
+  "per_subject_v143": {
+   "p1": {
+    "windows": 1349,
+    "deteriorated": 168,
+    "frr": 0.1245366938472943
+   },
+   "p2": {
+    "windows": 1349,
+    "deteriorated": 162,
+    "frr": 0.12008895478131949
+   },
+   "p3": {
+    "windows": 1349,
+    "deteriorated": 97,
+    "frr": 0.07190511489992588
+   },
+   "p4": {
+    "windows": 1349,
+    "deteriorated": 74,
+    "frr": 0.05485544848035582
+   },
+   "p5": {
+    "windows": 1349,
+    "deteriorated": 213,
+    "frr": 0.15789473684210525
+   },
+   "p6": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   },
+   "p7": {
+    "windows": 1349,
+    "deteriorated": 169,
+    "frr": 0.12527798369162343
+   },
+   "p8": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   }
+  },
+  "subject_mean_frr_v143": {
+   "mean": 0.10387323943661972,
+   "ci95": [
+    0.08237583395107487,
+    0.12601927353595255
+   ],
+   "n_subjects": 8
+  },
+  "per_subject_v142": {
+   "p1": {
+    "windows": 1349,
+    "deteriorated": 168,
+    "frr": 0.1245366938472943
+   },
+   "p2": {
+    "windows": 1349,
+    "deteriorated": 162,
+    "frr": 0.12008895478131949
+   },
+   "p3": {
+    "windows": 1349,
+    "deteriorated": 97,
+    "frr": 0.07190511489992588
+   },
+   "p4": {
+    "windows": 1349,
+    "deteriorated": 74,
+    "frr": 0.05485544848035582
+   },
+   "p5": {
+    "windows": 1349,
+    "deteriorated": 213,
+    "frr": 0.15789473684210525
+   },
+   "p6": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   },
+   "p7": {
+    "windows": 1349,
+    "deteriorated": 169,
+    "frr": 0.12527798369162343
+   },
+   "p8": {
+    "windows": 1349,
+    "deteriorated": 119,
+    "frr": 0.08821349147516679
+   }
+  },
+  "subject_mean_frr_v142": {
+   "mean": 0.10387323943661972,
+   "ci95": [
+    0.08237583395107487,
+    0.12601927353595255
+   ],
+   "n_subjects": 8
+  },
+  "per_activity": {
+   "a01": {
+    "deteriorated": 6,
+    "windows": 568,
+    "frr": 0.01056338028169014
+   },
+   "a02": {
+    "deteriorated": 6,
+    "windows": 568,
+    "frr": 0.01056338028169014
+   },
+   "a03": {
+    "deteriorated": 9,
+    "windows": 568,
+    "frr": 0.01584507042253521
+   },
+   "a04": {
+    "deteriorated": 2,
+    "windows": 568,
+    "frr": 0.0035211267605633804
+   },
+   "a05": {
+    "deteriorated": 5,
+    "windows": 568,
+    "frr": 0.008802816901408451
+   },
+   "a06": {
+    "deteriorated": 35,
+    "windows": 568,
+    "frr": 0.061619718309859156
+   },
+   "a07": {
+    "deteriorated": 52,
+    "windows": 568,
+    "frr": 0.09154929577464789
+   },
+   "a08": {
+    "deteriorated": 46,
+    "windows": 568,
+    "frr": 0.08098591549295775
+   },
+   "a09": {
+    "deteriorated": 30,
+    "windows": 568,
+    "frr": 0.0528169014084507
+   },
+   "a10": {
+    "deteriorated": 55,
+    "windows": 568,
+    "frr": 0.09683098591549295
+   },
+   "a11": {
+    "deteriorated": 1,
+    "windows": 568,
+    "frr": 0.0017605633802816902
+   },
+   "a12": {
+    "deteriorated": 214,
+    "windows": 568,
+    "frr": 0.3767605633802817
+   },
+   "a13": {
+    "deteriorated": 68,
+    "windows": 568,
+    "frr": 0.11971830985915492
+   },
+   "a14": {
+    "deteriorated": 149,
+    "windows": 568,
+    "frr": 0.2623239436619718
+   },
+   "a15": {
+    "deteriorated": 2,
+    "windows": 568,
+    "frr": 0.0035211267605633804
+   },
+   "a16": {
+    "deteriorated": 2,
+    "windows": 568,
+    "frr": 0.0035211267605633804
+   },
+   "a17": {
+    "deteriorated": 15,
+    "windows": 568,
+    "frr": 0.02640845070422535
+   },
+   "a18": {
+    "deteriorated": 267,
+    "windows": 568,
+    "frr": 0.47007042253521125
+   },
+   "a19": {
+    "deteriorated": 157,
+    "windows": 568,
+    "frr": 0.2764084507042254
+   }
+  },
+  "law_fp_v143": {
+   "pointwise_jerk": 316
+  },
+  "law_fp_v142": {
+   "pointwise_jerk": 316
+  }
+ },
+ "arm_B": {
+  "eligible_windows": 1460,
+  "faults": {
+   "spike50": {
+    "eligible": 1460,
+    "detected_v143": 1025,
+    "detected_v142": 1025,
+    "law_status_v143": {
+     "FAIL": 1025,
+     "PASS": 435
+    },
+    "law_status_v142": {
+     "FAIL": 1025,
+     "PASS": 435
+    }
+   },
+   "spike20": {
+    "eligible": 1460,
+    "detected_v143": 1023,
+    "detected_v142": 1023,
+    "law_status_v143": {
+     "FAIL": 1023,
+     "PASS": 437
+    },
+    "law_status_v142": {
+     "FAIL": 1023,
+     "PASS": 437
+    }
+   },
+   "step5": {
+    "eligible": 1460,
+    "detected_v143": 0,
+    "detected_v142": 0,
+    "law_status_v143": {
+     "NOT_ASSESSED": 1460
+    },
+    "law_status_v142": {
+     "NOT_ASSESSED": 1460
+    }
+   },
+   "step2": {
+    "eligible": 1460,
+    "detected_v143": 0,
+    "detected_v142": 0,
+    "law_status_v143": {
+     "NOT_ASSESSED": 1460
+    },
+    "law_status_v142": {
+     "NOT_ASSESSED": 1460
+    }
+   },
+   "freeze32": {
+    "eligible": 1460,
+    "detected_v143": 1460,
+    "detected_v142": 1460,
+    "law_status_v143": {
+     "FAIL": 1460
+    },
+    "law_status_v142": {
+     "FAIL": 1460
+    }
+   },
+   "freeze16": {
+    "eligible": 1460,
+    "detected_v143": 1460,
+    "detected_v142": 1460,
+    "law_status_v143": {
+     "FAIL": 1460
+    },
+    "law_status_v142": {
+     "FAIL": 1460
+    }
+   },
+   "donor_splice": {
+    "eligible": 1460,
+    "detected_v143": 0,
+    "detected_v142": 0,
+    "law_status_v143": {
+     "PASS": 1377,
+     "NOT_ASSESSED": 83
+    },
+    "law_status_v142": {
+     "PASS": 1377,
+     "NOT_ASSESSED": 83
+    }
+   },
+   "regime_splice": {
+    "eligible": 1460,
+    "detected_v143": 0,
+    "detected_v142": 0,
+    "law_status_v143": {
+     "PASS": 1419,
+     "NOT_ASSESSED": 41
+    },
+    "law_status_v142": {
+     "PASS": 1419,
+     "NOT_ASSESSED": 41
+    }
+   },
+   "jitter": {
+    "eligible": 1460,
+    "detected_v143": 0,
+    "detected_v142": 0,
+    "law_status_v143": {
+     "PASS": 1456,
+     "NOT_ASSESSED": 4
+    },
+    "law_status_v142": {
+     "PASS": 1456,
+     "NOT_ASSESSED": 4
+    }
+   }
+  }
+ },
+ "arm_C_c11": {
+  "n": 200,
+  "identical": true
+ },
+ "elapsed_s": 114.53107190132141
+}

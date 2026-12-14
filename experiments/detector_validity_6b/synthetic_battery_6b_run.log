@@ -1,0 +1,31 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/numpy/lib/function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/numpy/lib/function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+valid_motion_base                old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+valid_true_stillness_noisy       old=BRONZE    new=BRONZE    new_failed=['spectral_flatness', 'temporal_autocorrelation', 'innovation_kurtosis']
+valid_true_stillness_exact       old=REJECTED  new=BRONZE    new_failed=['cross_axis_cohesion', 'spectral_flatness']
+valid_periodic_motion            old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+valid_smooth_transition          old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+valid_high_plausible_accel       old=SILVER    new=SILVER    new_failed=['rigid_body_kinematics', 'innovation_kurtosis']
+valid_orientation_change         old=SILVER    new=SILVER    new_failed=['spectral_flatness', 'temporal_autocorrelation']
+fault_pure_sine_with_gravity     old=REJECTED  new=REJECTED  new_failed=['cross_axis_cohesion', 'spectral_flatness', 'sensor_freeze']
+fault_pure_sine_no_gravity       old=SILVER    new=SILVER    new_failed=[]
+fault_spike_1sample_20ms2        old=REJECTED  new=REJECTED  new_failed=['imu_internal_consistency', 'pointwise_jerk', 'spectral_flatness', 'temporal_autocorrelation']
+fault_spike_1sample_5ms2         old=SILVER    new=SILVER    new_failed=['imu_internal_consistency']
+fault_spike_3sample_20ms2        old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'pointwise_jerk']
+fault_step_p2_z                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency']
+fault_step_p5_z                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'step_discontinuity']
+fault_step_vec5                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'step_discontinuity']
+fault_splice_second_half         old=GOLD      new=SILVER    new_failed=['intra_window_splice']
+fault_freeze_8                   old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+fault_freeze_16                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'sensor_freeze', 'innovation_kurtosis']
+fault_freeze_24                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'sensor_freeze', 'innovation_kurtosis']
+fault_freeze_32                  old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'sensor_freeze', 'innovation_kurtosis']
+fault_jitter_3ms                 old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+fault_fs_mismatch_50hz           old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+fault_accel_g_as_ms2             old=SILVER    new=SILVER    new_failed=['imu_internal_consistency', 'innovation_kurtosis']
+fault_gyro_deg_as_rad            old=SILVER    new=SILVER    new_failed=['rigid_body_kinematics', 'imu_internal_consistency', 'innovation_kurtosis']
+wrote /Users/timbo/S2S/experiments/detector_validity_6b/synthetic_battery_6b.json

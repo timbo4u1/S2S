@@ -1,0 +1,102 @@
+{
+ "n_windows": 120,
+ "n_subjects": 11,
+ "subject_rates": {
+  "1": 0.0,
+  "2": 0.0,
+  "3": 0.1818,
+  "4": 0.0,
+  "5": 0.0909,
+  "6": 0.0909,
+  "7": 0.0833,
+  "8": 0.1818,
+  "9": 0.1818,
+  "10": 0.0,
+  "11": 0.0
+ },
+ "subject_mean_frr": 0.07369146005509641,
+ "window_frr": 0.075,
+ "ci95": [
+  0.032369146005509636,
+  0.11570247933884299
+ ],
+ "seed": 20260714,
+ "reps": 10000,
+ "deteriorated": [
+  [
+   3,
+   7,
+   "GOLD",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ],
+  [
+   3,
+   10,
+   "SILVER",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ],
+  [
+   5,
+   8,
+   "SILVER",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ],
+  [
+   6,
+   4,
+   "SILVER",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ],
+  [
+   7,
+   6,
+   "GOLD",
+   "SILVER",
+   []
+  ],
+  [
+   8,
+   3,
+   "GOLD",
+   "SILVER",
+   []
+  ],
+  [
+   8,
+   8,
+   "GOLD",
+   "SILVER",
+   []
+  ],
+  [
+   9,
+   7,
+   "GOLD",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ],
+  [
+   9,
+   8,
+   "GOLD",
+   "SILVER",
+   [
+    "intra_window_splice"
+   ]
+  ]
+ ]
+}

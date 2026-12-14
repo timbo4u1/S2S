@@ -1,0 +1,2346 @@
+{
+ "rows": [
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.47) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.08) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.12) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.98) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.17) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.27) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.40) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.47) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.43) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.28,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=2.62 (s_mv=4.79, s_z=0.34, rel_jump=2.28, local_score=1.51, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.82) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.28,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=5.00 (s_mv=9.22, s_z=4.05, rel_jump=2.28, local_score=3.55, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 66
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.28,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=5.00 (s_mv=45.62, s_z=32258.06, rel_jump=2.28, local_score=2.66, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.51) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.25) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "best_rel_jump": 2.29,
+     "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 184 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.29)"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 81
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.29,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=5.00 (s_mv=7.66, s_z=3.78, rel_jump=2.29, local_score=4.11, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.357,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=2.95 (s_mv=5.43, s_z=0.67, rel_jump=2.36, local_score=1.55, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.12) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 4.074,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 400 with half_score=0.00 (s_mv=0.00, s_z=0.00, rel_jump=4.07, local_score=1.85, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.66) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 77
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 2.756,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 416 with half_score=3.62 (s_mv=12.95, s_z=1.69, rel_jump=2.76, local_score=3.71, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.06) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 200.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.70) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.12) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.20) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.68) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 27.476,
+     "jump_local_score": 1.58,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=0.66 (s_mv=0.76, s_z=0.42, rel_jump=27.48, local_score=2.73, jump_local=1.58) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 68
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 5.039,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=3.19 (s_mv=2.79, s_z=2.70, rel_jump=5.04, local_score=2.82, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.20) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.00) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.16) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.66) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 1.252,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=1.93 (s_mv=1.31, s_z=1.91, rel_jump=1.25, local_score=2.98, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 68
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 1.596,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 88 with half_score=4.07 (s_mv=43.34, s_z=2.36, rel_jump=1.60, local_score=2.82, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.16) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.11) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.19) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 70
+   },
+   "splice_v4": {
+    "ok": false,
+    "conf": 70,
+    "detail": {
+     "best_rel_jump": 29.217,
+     "jump_local_score": 2.64,
+     "score": 3.06,
+     "half_score": 4.01
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 67
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 6.095,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=5.00 (s_mv=52.16, s_z=96774.19, rel_jump=6.10, local_score=2.74, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.20) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.35) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.54) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 70
+   },
+   "splice_v4": {
+    "ok": false,
+    "conf": 70,
+    "detail": {
+     "best_rel_jump": 47.82,
+     "jump_local_score": 3.02,
+     "score": 3.06,
+     "half_score": 5.0
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 66
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 9.507,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 192 with half_score=5.00 (s_mv=45.41, s_z=32258.06, rel_jump=9.51, local_score=2.66, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.46) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.21) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.81) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 76
+   },
+   "splice_v4": {
+    "ok": false,
+    "conf": 76,
+    "detail": {
+     "best_rel_jump": 36.181,
+     "jump_local_score": 3.63,
+     "score": 3.63,
+     "half_score": 4.48
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 59
+   },
+   "splice_v4": {
+    "ok": false,
+    "conf": 59,
+    "detail": {
+     "best_rel_jump": 16.203,
+     "jump_local_score": 1.87,
+     "score": 1.99,
+     "half_score": 2.95
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.64) \u2014 consistent with a localized motion artifact; a true splice affects all axes"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "stillness",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "result": "NO_STATISTICAL_BREAK"
+    }
+   },
+   "engine_v142": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "smooth_motion",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "best_rel_jump": 2.547,
+     "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 584 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.55)"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "ramp_transition",
+   "splice_v3": {
+    "ok": true,
+    "conf": 75
+   },
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "detail": {
+     "best_rel_jump": 2.786,
+     "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 584 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.79)"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "fast_transition",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 5.94,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 800 with half_score=0.00 (s_mv=0.00, s_z=0.00, rel_jump=5.94, local_score=2.16, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "impact",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 5.946,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 776 with half_score=0.00 (s_mv=0.00, s_z=0.00, rel_jump=5.95, local_score=2.74, jump_local=0.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "regime_splice",
+   "splice_v3": {
+    "ok": false,
+    "conf": 78
+   },
+   "splice_v4": {
+    "ok": false,
+    "conf": 78,
+    "detail": {
+     "best_rel_jump": 41.703,
+     "jump_local_score": 3.85,
+     "score": 3.85,
+     "half_score": 4.07
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "donor_splice",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 21.41,
+     "jump_local_score": 0.42,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 784 with half_score=2.21 (s_mv=0.83, s_z=2.70, rel_jump=21.41, local_score=1.86, jump_local=0.42) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 200.0,
+   "case": "step_discontinuity",
+   "splice_v3": {
+    "ok": null,
+    "conf": 0
+   },
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "detail": {
+     "best_rel_jump": 40.554,
+     "jump_local_score": 0.43,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 792 with half_score=0.00 (s_mv=0.00, s_z=0.00, rel_jump=40.55, local_score=2.27, jump_local=0.43) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice"
+    }
+   },
+   "engine_v142": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   },
+   "engine_v143": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  }
+ ]
+}

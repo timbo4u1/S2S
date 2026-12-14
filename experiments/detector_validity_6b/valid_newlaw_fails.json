@@ -1,0 +1,204 @@
+[
+ {
+  "s": 1,
+  "t": 6,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 1,
+  "t": 7,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 2,
+  "t": 1,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 2,
+  "t": 4,
+  "tier": "SILVER",
+  "fails": [
+   "pointwise_jerk"
+  ]
+ },
+ {
+  "s": 2,
+  "t": 10,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 3,
+  "t": 1,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 3,
+  "t": 4,
+  "tier": "SILVER",
+  "fails": [
+   "step_discontinuity"
+  ]
+ },
+ {
+  "s": 3,
+  "t": 7,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 3,
+  "t": 10,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 4,
+  "t": 5,
+  "tier": "SILVER",
+  "fails": [
+   "pointwise_jerk"
+  ]
+ },
+ {
+  "s": 4,
+  "t": 9,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 5,
+  "t": 2,
+  "tier": "SILVER",
+  "fails": [
+   "step_discontinuity"
+  ]
+ },
+ {
+  "s": 5,
+  "t": 8,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 6,
+  "t": 2,
+  "tier": "SILVER",
+  "fails": [
+   "pointwise_jerk",
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 6,
+  "t": 4,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 6,
+  "t": 10,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 7,
+  "t": 10,
+  "tier": "SILVER",
+  "fails": [
+   "pointwise_jerk"
+  ]
+ },
+ {
+  "s": 8,
+  "t": 1,
+  "tier": "SILVER",
+  "fails": [
+   "pointwise_jerk",
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 8,
+  "t": 2,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 8,
+  "t": 3,
+  "tier": "SILVER",
+  "fails": [
+   "step_discontinuity"
+  ]
+ },
+ {
+  "s": 9,
+  "t": 2,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 9,
+  "t": 7,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 9,
+  "t": 8,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 10,
+  "t": 7,
+  "tier": "SILVER",
+  "fails": [
+   "intra_window_splice"
+  ]
+ },
+ {
+  "s": 11,
+  "t": 2,
+  "tier": "SILVER",
+  "fails": [
+   "step_discontinuity"
+  ]
+ }
+]

@@ -1,0 +1,1246 @@
+{
+  "subset": {
+    "requested": 400,
+    "selected": 400,
+    "candidate_pool": 5299,
+    "selection_rule": "deterministic every-k-th (same as 6A)"
+  },
+  "conditions": [
+    {
+      "condition": "freeze_k8",
+      "fault_type": "freeze",
+      "severity": "k=8",
+      "role": "fault",
+      "target_laws": [
+        "sensor_freeze"
+      ],
+      "v14_extra_targets": [
+        "sensor_freeze"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 8,
+            "rate": 0.02
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 17,
+            "rate": 0.0425
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 9,
+            "rate": 0.0225
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 27,
+            "rate": 0.0675
+          },
+          "new_law_fired": 1
+        }
+      }
+    },
+    {
+      "condition": "freeze_k16",
+      "fault_type": "freeze",
+      "severity": "k=16",
+      "role": "fault",
+      "target_laws": [
+        "sensor_freeze"
+      ],
+      "v14_extra_targets": [
+        "sensor_freeze"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 175,
+            "rate": 0.4375
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 168,
+            "rate": 0.42
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 79,
+            "rate": 0.1975
+          },
+          "new_law_fired": 168
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 107,
+            "rate": 0.2675
+          },
+          "new_law_fired": 400
+        }
+      }
+    },
+    {
+      "condition": "freeze_k32",
+      "fault_type": "freeze",
+      "severity": "k=32",
+      "role": "fault",
+      "target_laws": [
+        "sensor_freeze"
+      ],
+      "v14_extra_targets": [
+        "sensor_freeze"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 137,
+            "rate": 0.3425
+          },
+          "new_law_fired": 400
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 109,
+            "rate": 0.2725
+          },
+          "new_law_fired": 400
+        }
+      }
+    },
+    {
+      "condition": "spike_5ms2",
+      "fault_type": "spike",
+      "severity": "5 m/s^2",
+      "role": "fault",
+      "target_laws": [
+        "pointwise_jerk",
+        "jerk_bounds"
+      ],
+      "v14_extra_targets": [
+        "pointwise_jerk"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 97,
+            "rate": 0.2425
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 54,
+            "rate": 0.135
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 101,
+            "rate": 0.2525
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 57,
+            "rate": 0.1425
+          },
+          "new_law_fired": 4
+        }
+      }
+    },
+    {
+      "condition": "spike_20ms2",
+      "fault_type": "spike",
+      "severity": "20 m/s^2",
+      "role": "fault",
+      "target_laws": [
+        "pointwise_jerk",
+        "jerk_bounds"
+      ],
+      "v14_extra_targets": [
+        "pointwise_jerk"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 268,
+            "rate": 0.67
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 180,
+            "rate": 0.45
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 395,
+            "rate": 0.9875
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 394,
+            "rate": 0.985
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 282,
+            "rate": 0.705
+          },
+          "new_law_fired": 394
+        }
+      }
+    },
+    {
+      "condition": "spike_50ms2",
+      "fault_type": "spike",
+      "severity": "50 m/s^2",
+      "role": "fault",
+      "target_laws": [
+        "pointwise_jerk",
+        "jerk_bounds"
+      ],
+      "v14_extra_targets": [
+        "pointwise_jerk"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 398,
+            "rate": 0.995
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 321,
+            "rate": 0.8025
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 394,
+            "rate": 0.985
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 391,
+            "rate": 0.9775
+          },
+          "new_law_fired": 394
+        }
+      }
+    },
+    {
+      "condition": "gap_delete_1",
+      "fault_type": "gap",
+      "severity": "delete 1",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 1,
+            "rate": 0.0025
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 8,
+            "rate": 0.02
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "gap_delete_3",
+      "fault_type": "gap",
+      "severity": "delete 3",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 3,
+            "rate": 0.0075
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 4,
+            "rate": 0.01
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 4,
+            "rate": 0.01
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 104,
+            "rate": 0.26
+          },
+          "new_law_fired": 1
+        }
+      }
+    },
+    {
+      "condition": "gap_delete_10",
+      "fault_type": "gap",
+      "severity": "delete 10",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 5,
+            "rate": 0.0125
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 11,
+            "rate": 0.0275
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 400,
+            "rate": 1.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 110,
+            "rate": 0.275
+          },
+          "new_law_fired": 400
+        }
+      }
+    },
+    {
+      "condition": "scale_x1p2",
+      "fault_type": "scale",
+      "severity": "x1.2",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 26,
+            "rate": 0.065
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 30,
+            "rate": 0.075
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 35,
+            "rate": 0.0875
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 35,
+            "rate": 0.0875
+          },
+          "new_law_fired": 9
+        }
+      }
+    },
+    {
+      "condition": "scale_x2p0",
+      "fault_type": "scale",
+      "severity": "x2",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 30,
+            "rate": 0.075
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 48,
+            "rate": 0.12
+          },
+          "new_law_fired": 2
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 49,
+            "rate": 0.1225
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 52,
+            "rate": 0.13
+          },
+          "new_law_fired": 20
+        }
+      }
+    },
+    {
+      "condition": "scale_x9p81",
+      "fault_type": "scale",
+      "severity": "x9.81",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 91,
+            "rate": 0.2275
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 99,
+            "rate": 0.2475
+          },
+          "new_law_fired": 66
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 249,
+            "rate": 0.6225
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 105,
+            "rate": 0.2625
+          },
+          "new_law_fired": 242
+        }
+      }
+    },
+    {
+      "condition": "clip_p95",
+      "fault_type": "clip",
+      "severity": "p95",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 83,
+            "rate": 0.2075
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 57,
+            "rate": 0.1425
+          },
+          "new_law_fired": 40
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 111,
+            "rate": 0.2775
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 65,
+            "rate": 0.1625
+          },
+          "new_law_fired": 75
+        }
+      }
+    },
+    {
+      "condition": "clip_p90",
+      "fault_type": "clip",
+      "severity": "p90",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 166,
+            "rate": 0.415
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 90,
+            "rate": 0.225
+          },
+          "new_law_fired": 118
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 284,
+            "rate": 0.71
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 97,
+            "rate": 0.2425
+          },
+          "new_law_fired": 262
+        }
+      }
+    },
+    {
+      "condition": "clip_p80",
+      "fault_type": "clip",
+      "severity": "p80",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 275,
+            "rate": 0.6875
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 123,
+            "rate": 0.3075
+          },
+          "new_law_fired": 223
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 378,
+            "rate": 0.945
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 111,
+            "rate": 0.2775
+          },
+          "new_law_fired": 368
+        }
+      }
+    },
+    {
+      "condition": "jitter_sigma1ms",
+      "fault_type": "jitter",
+      "severity": "sigma=1 ms",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [
+        "timestamp_integrity"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "jitter_sigma3ms",
+      "fault_type": "jitter",
+      "severity": "sigma=3 ms",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [
+        "timestamp_integrity"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 22,
+            "rate": 0.055
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "jitter_sigma6ms",
+      "fault_type": "jitter",
+      "severity": "sigma=6 ms",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [
+        "timestamp_integrity"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 4,
+            "rate": 0.01
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 22,
+            "rate": 0.055
+          },
+          "new_law_fired": 4
+        }
+      }
+    },
+    {
+      "condition": "splice_other_subject",
+      "fault_type": "splice",
+      "severity": "other-subject second half",
+      "role": "fault",
+      "target_laws": [
+        "intra_window_splice"
+      ],
+      "v14_extra_targets": [
+        "intra_window_splice"
+      ],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 79,
+            "rate": 0.1975
+          },
+          "targeted": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 32,
+            "rate": 0.08
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 173,
+            "rate": 0.4325
+          },
+          "targeted": {
+            "eligible": 79,
+            "detected": 62,
+            "rate": 0.7848101265822784
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 67,
+            "rate": 0.1675
+          },
+          "new_law_fired": 131
+        }
+      }
+    },
+    {
+      "condition": "axis_swap_joint_xz",
+      "fault_type": "axis_swap_joint",
+      "severity": "swap X/Z in accel and gyro",
+      "role": "invariance_control",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "axis_swap_accel_only_xz",
+      "fault_type": "axis_swap_accel_only",
+      "severity": "swap X/Z in accel only",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 0,
+            "rate": 0.0
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "accel_divide_9p81",
+      "fault_type": "accel_unit_error",
+      "severity": "accel m/s^2 divided by 9.81",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 53,
+            "rate": 0.1325
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 49,
+            "rate": 0.1225
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 53,
+            "rate": 0.1325
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 39,
+            "rate": 0.0975
+          },
+          "new_law_fired": 0
+        }
+      }
+    },
+    {
+      "condition": "gyro_deg_s_as_rad_s",
+      "fault_type": "gyro_unit_error",
+      "severity": "gyro multiplied by 180/pi",
+      "role": "fault",
+      "target_laws": [],
+      "v14_extra_targets": [],
+      "engines": {
+        "v1.3_old": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 24,
+            "rate": 0.06
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 34,
+            "rate": 0.085
+          },
+          "new_law_fired": 0
+        },
+        "v1.4_new": {
+          "pairs": 400,
+          "errors": 0,
+          "primary": {
+            "eligible": 400,
+            "detected": 24,
+            "rate": 0.06
+          },
+          "targeted": {
+            "eligible": 0,
+            "detected": 0,
+            "rate": null
+          },
+          "tier_deterioration": {
+            "eligible": 400,
+            "detected": 34,
+            "rate": 0.085
+          },
+          "new_law_fired": 0
+        }
+      }
+    }
+  ],
+  "valid_controls": {
+    "n_windows": 120,
+    "v1.3_old": {
+      "tiers": {
+        "SILVER": 82,
+        "GOLD": 37,
+        "BRONZE": 1
+      },
+      "law_fails": {
+        "cross_axis_cohesion": 4,
+        "rigid_body_kinematics": 10,
+        "imu_internal_consistency": 6,
+        "spectral_flatness": 1,
+        "temporal_autocorrelation": 1
+      }
+    },
+    "v1.4_new": {
+      "tiers": {
+        "SILVER": 89,
+        "GOLD": 31
+      },
+      "law_fails": {
+        "intra_window_splice": 6,
+        "cross_axis_cohesion": 4,
+        "rigid_body_kinematics": 10,
+        "imu_internal_consistency": 6,
+        "spectral_flatness": 1,
+        "temporal_autocorrelation": 1
+      }
+    }
+  },
+  "engine_sources": {
+    "v1.3_old": {
+      "file": "s2s_standard_v1_3/s2s_physics_v1_3.py",
+      "sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2"
+    },
+    "v1.4_new": {
+      "file": "s2s_standard_v1_3/s2s_physics_v1_4.py",
+      "sha256": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053"
+    },
+    "harness": {
+      "file": "experiments/detector_validity_6b/cmhad_oldnew_6b.py",
+      "sha256": "8c09be8e41f3ccdbb7ffca9dbf0ad00cc5cb82783d546c6c6b693958d88541c3"
+    },
+    "part_b": {
+      "file": "experiments/cmhad_part_b.py",
+      "sha256": "f5ce770190fd5943fc0a7e35e30b6f40e057a57c3c5a23e9e353cbf1742f463f"
+    }
+  }
+}

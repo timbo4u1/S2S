@@ -324,6 +324,19 @@ See the [S2S value validation protocol](docs/S2S_value_validation_protocol.md) f
 ## Status & Roadmap
 
 The repository contains prototype components for a 7-layer pipeline; validation maturity varies by layer and input modality.
+
+**Milestone 6A (detector validity baseline):** reproducible detector
+baseline, deterministic fault-injection spec, dataset exposure audit,
+and a preregistered detector-validity protocol are documented under
+`docs/research/` (`DETECTOR_BASELINE_6A_REPORT.md`,
+`FAULT_INJECTION_PROTOCOL_V1.md`,
+`DETECTOR_VALIDITY_PREREGISTRATION_V1.md`,
+`DATASET_EXPOSURE_INVENTORY_6A.json`, `ML_EXPERIMENT_PROTOCOL_V1.md`,
+`CI_DESIGN_6A.md`). These are research-validation artifacts: they
+measure where the current detector does and does not detect
+injected corruption, and lock acceptance criteria before any
+detector change. They do not change detector behavior and do not
+claim improved downstream performance.
 Next development direction depends on what real users need.
 
 If you are using S2S on your data — even just experimenting —

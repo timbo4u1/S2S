@@ -1,0 +1,98 @@
+{
+  "detector": "6b.3 (s2s_physics_v1_4_2)",
+  "baseline": "6b.2 (s2s_physics_v1_4_1)",
+  "dataset": "WISDM (dev-exposed post-6B.3)",
+  "subject_stride": 3,
+  "windows": 5636,
+  "valid_deteriorated_vs_v13_new": 348,
+  "valid_frr_new": 0.061745919091554295,
+  "new_law_fail_windows_vs_v13": 28,
+  "pointwise_jerk_fp_new": 228,
+  "pointwise_jerk_fp_old": 0,
+  "new_law_fail_counts": {
+    "pointwise_jerk": 228,
+    "intra_window_splice": 36,
+    "timestamp_integrity": 2,
+    "step_discontinuity": 1
+  },
+  "injected_spike": {
+    "20": [
+      810,
+      982
+    ],
+    "50": [
+      824,
+      982
+    ]
+  },
+  "per_subj": {
+    "1600": {
+      "windows": 234,
+      "deteriorated": 3
+    },
+    "1603": {
+      "windows": 309,
+      "deteriorated": 35
+    },
+    "1606": {
+      "windows": 234,
+      "deteriorated": 7
+    },
+    "1609": {
+      "windows": 225,
+      "deteriorated": 14
+    },
+    "1612": {
+      "windows": 234,
+      "deteriorated": 14
+    },
+    "1615": {
+      "windows": 234,
+      "deteriorated": 22
+    },
+    "1618": {
+      "windows": 222,
+      "deteriorated": 14
+    },
+    "1621": {
+      "windows": 308,
+      "deteriorated": 18
+    },
+    "1624": {
+      "windows": 234,
+      "deteriorated": 2
+    },
+    "1627": {
+      "windows": 593,
+      "deteriorated": 17
+    },
+    "1630": {
+      "windows": 234,
+      "deteriorated": 2
+    },
+    "1633": {
+      "windows": 321,
+      "deteriorated": 7
+    },
+    "1636": {
+      "windows": 234,
+      "deteriorated": 8
+    },
+    "1639": {
+      "windows": 252,
+      "deteriorated": 31
+    },
+    "1642": {
+      "windows": 544,
+      "deteriorated": 54
+    },
+    "1645": {
+      "windows": 612,
+      "deteriorated": 61
+    },
+    "1648": {
+      "windows": 612,
+      "deteriorated": 39
+    }
+  }
+}

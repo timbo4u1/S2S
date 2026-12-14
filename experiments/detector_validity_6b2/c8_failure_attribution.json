@@ -1,0 +1,76 @@
+{
+ "splice_fp_6b1": {
+  "windows": [
+   [
+    3,
+    7,
+    0
+   ],
+   [
+    3,
+    10,
+    21
+   ],
+   [
+    5,
+    8,
+    15
+   ],
+   [
+    6,
+    4,
+    32
+   ],
+   [
+    9,
+    7,
+    38
+   ],
+   [
+    9,
+    8,
+    34
+   ]
+  ],
+  "classification": "unresolved-real-transition-or-impact",
+  "evidence": "experiments/detector_validity_6b2/splice_fp_detail.json + valid_perwindow_audit_6b1.json",
+  "notes": {
+   "3_10_21": "regime-path FAIL driven by zcr on low-activity window (mavd~0.05); persists in 6b.2",
+   "6_4_32": "decisive solely via s_zcr=4.05 on near-stillness (|a-dev|max 0.59); resolved by ZCR activity gate in 6b.2",
+   "3_10_21_alt": "also low-activity but median block mavd marginally above floor",
+   "9_7_38": "gradual activity wind-down (mavd 0.65->0.1 over ~100 samples); resolved by local-break requirement",
+   "3_7_0_5_8_15_9_8_34": "jump-path FPs: sharp real events rel_jump 6.3-10.8 with multi-axis regime persistence but no local break; resolved by jump-site local-break requirement"
+  }
+ },
+ "gold_to_silver_dilution": {
+  "windows": [
+   [
+    7,
+    6,
+    11
+   ],
+   [
+    8,
+    3,
+    22
+   ],
+   [
+    8,
+    8,
+    0
+   ]
+  ],
+  "mechanism": "score = mean confidence over assessed laws (scoring_version 2, unchanged). v1.4 rewrote laws with different confidences and NA coverage: old intra_window_splice PASS(conf~75) -> NA removes it from numerator+denominator; pointwise_jerk conf 89->80 (spike_v2 fixed 80); timestamp_integrity adds PASS conf 80. Net -1 point at the GOLD>=75 boundary on windows already at score 75.",
+  "classification": "aggregation dilution, NOT a physical-law failure; no law FAILed",
+  "decision": "scoring semantics frozen (scoring_version 2); no aggregation change made \u2014 borderline 75->74 flips reported honestly",
+  "evidence": "experiments/detector_validity_6b2/dilution_detail_6b1.json"
+ },
+ "c8_6b2_result": {
+  "subject_mean_frr": 0.0324,
+  "ci95": [
+   0.0,
+   0.073
+  ],
+  "verdict": "PASS"
+ }
+}

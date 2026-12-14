@@ -1,0 +1,168 @@
+{
+  "inventory_version": "6b.4",
+  "milestone": "6B.4",
+  "files": {
+    "detector_6b3": {
+      "path": "s2s_standard_v1_3/s2s_physics_v1_4_2.py",
+      "sha256": "5a750a6302f36f498f161798558f36aa3041dbfce86837c5ccadc08220092ef8"
+    },
+    "adapter_6b4": {
+      "path": "s2s_standard_v1_3/adapters/column_detect_v1_4_2.py",
+      "sha256": "5e650dd373e1e0263fc29b74bcde9818415640bb7c5c2748fdfac5a08ca34ce9"
+    },
+    "tests_6b4": {
+      "path": "tests/test_physics_v14_2_6b4.py",
+      "sha256": "73ce124aef2ebac11b9b7be1405ec7e3ba8e791bdd0dd55366f9f010e8bd21c1"
+    },
+    "audit_doc": {
+      "path": "docs/research/POINTWISE_JERK_RATE_AUDIT_6B4.md",
+      "sha256": "8573b2f7e68deb9194bb1e23c7065b60a2f44547b75ac461aee30d07b2f51d98"
+    },
+    "protocol": {
+      "path": "docs/research/HOLDOUT_PROTOCOL_6B4.md",
+      "sha256": "85f7ef33360ee794a22d51d623609ffa00525682712283a80f66b2dbaaf5dc80"
+    },
+    "eval_script": {
+      "path": "experiments/detector_validity_6b4/opportunity_holdout_eval.py",
+      "sha256": "96216631141b03d89792886cc05f99d0456bbf9614207663563114d3e0e889ae"
+    },
+    "rate_battery": {
+      "path": "experiments/detector_validity_6b4/rate_battery_6b4.py",
+      "sha256": "6f17ba964dca4417535116bc8889a326389b2d602b5f6f0048c8aa8a3389d525"
+    },
+    "wisdm_dev_eval": {
+      "path": "experiments/detector_validity_6b4/wisdm_dev_eval_6b4.py",
+      "sha256": "fd70cc851777552fb3db1d7127665175fefac73f106318b9a06fe8383baec111"
+    },
+    "holdout_json": {
+      "path": "experiments/detector_validity_6b4/opportunity_holdout_6b4.json",
+      "sha256": "9cad849fd69aaf7847736c5541977f6bf00f3416abbf46ab312b925c7aa0aed9"
+    },
+    "rate_battery_json": {
+      "path": "experiments/detector_validity_6b4/rate_battery_6b4.json",
+      "sha256": "4fe685a42488f3805c4766d72f4e1f9f425392724fecbffa0fff5c2554008020"
+    },
+    "wisdm_dev_json": {
+      "path": "experiments/detector_validity_6b4/wisdm_dev_eval_6b4.json",
+      "sha256": "4d0be44f3979f514b9a97b3083963c82512a1514d4658f3d48312a06e17f9e4f"
+    },
+    "v13": {
+      "path": "s2s_standard_v1_3/s2s_physics_v1_3.py",
+      "sha256": "5f4539de4493f320ca0bd9bfc843d970b762835b11c40c2a8b1e670c61c8ddc2"
+    },
+    "v14": {
+      "path": "s2s_standard_v1_3/s2s_physics_v1_4.py",
+      "sha256": "a5dfe6f9adc81968aa612ba0ccd00b840eac2c405ec7d30b95b7f6703505b053"
+    },
+    "v141": {
+      "path": "s2s_standard_v1_3/s2s_physics_v1_4_1.py",
+      "sha256": "9f2465e840ddac794390d714a1d0d9c820b19221ef947bc6b0bf63fecf5eb6f1"
+    },
+    "adapter_v141": {
+      "path": "s2s_standard_v1_3/adapters/column_detect_v1_4_1.py",
+      "sha256": "f66491b6be26bb863dc4bdbe3278ce6f8b35a7ef338d3f0fb1babba64b23bab5"
+    }
+  },
+  "holdout_sources": {
+    "dataset": "Opportunity UCIDataset",
+    "root": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset",
+    "files": {
+      "S1-ADL1.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-ADL1.dat",
+        "sha256": "2b247432acbe4d3970f052c1e3e7ff8d2fc98ba5c49f95e2a0d63a32c553aab8"
+      },
+      "S1-ADL2.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-ADL2.dat",
+        "sha256": "cb7951936acb4637e27b3c8c95480341354a93ba90a5cce232526279d2f127ba"
+      },
+      "S1-ADL3.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-ADL3.dat",
+        "sha256": "118378e10af6bf042a65f7d14234993b9e1229ef12b4dc75afff1a79760f7132"
+      },
+      "S1-ADL4.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-ADL4.dat",
+        "sha256": "283cf48e4114b4fb05a7def13c29b5497a0e02947ca5855d831fc68b72eec1c8"
+      },
+      "S1-ADL5.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-ADL5.dat",
+        "sha256": "8519f3a4c09ee10c67215aef53520152355ddadf0d70b5b708998478b0c53a1c"
+      },
+      "S1-Drill.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S1-Drill.dat",
+        "sha256": "26b5e4d9f40243cc64471592bf86a5a282b0bde864b1efcdd5699d5a7f00bf42"
+      },
+      "S2-ADL1.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-ADL1.dat",
+        "sha256": "38d76a30b49b6fff3dcc77cec676a19de5c252ed14c10b7400b4666997fa7f1f"
+      },
+      "S2-ADL2.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-ADL2.dat",
+        "sha256": "b30f15e8a1927cd19427e2b1028bc787df06810466fd548523fc6a11e2d01aed"
+      },
+      "S2-ADL3.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-ADL3.dat",
+        "sha256": "64eca28aa6cefc38e6362510f95d2a770d3a4e6c8b2326fd6608d7c10707240e"
+      },
+      "S2-ADL4.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-ADL4.dat",
+        "sha256": "25cd0d6eb7e0fd9a9786d213ffdac131f06a5279e24d78ff50b1621a3fa205d1"
+      },
+      "S2-ADL5.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-ADL5.dat",
+        "sha256": "2300842180e2640aa9512d602c0a7ba6ee1a4ef1999889b34bceb110dc5c5c0d"
+      },
+      "S2-Drill.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S2-Drill.dat",
+        "sha256": "98e7ed170e860457198fd1346f4b284d7ae5983e5de78d3924273ec47fa8e78f"
+      },
+      "S3-ADL1.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-ADL1.dat",
+        "sha256": "1b15fc4766ba9a79f8ec97c15bb4cb128e7a2fd2c08f8dcb60dec65ca543e699"
+      },
+      "S3-ADL2.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-ADL2.dat",
+        "sha256": "a61b0418486f07114719d30ea6bf119e530f233d36d8eee7da542946b0358f4a"
+      },
+      "S3-ADL3.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-ADL3.dat",
+        "sha256": "ad976087c3c428f75d5a83df82640935323b3923eb8256466c99e7d2c556590a"
+      },
+      "S3-ADL4.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-ADL4.dat",
+        "sha256": "e2502620983c38ecb78b21ca232516decc64753ad476ea242d3cbebcba20e637"
+      },
+      "S3-ADL5.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-ADL5.dat",
+        "sha256": "8c66c65e561c4b2a8fb36d40cbca36cee246d6fad6072b097fcb3ee0ed8620fa"
+      },
+      "S3-Drill.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S3-Drill.dat",
+        "sha256": "3f5c13d4e52ea96f218040480e68bdf279818e7ea99d7dba7a78c12f2e21f7f1"
+      },
+      "S4-ADL1.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-ADL1.dat",
+        "sha256": "9a9a6fedd1889f9210ff3ecc0d9ee9da602bd11a3a86f629ac06273a9b8bb98a"
+      },
+      "S4-ADL2.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-ADL2.dat",
+        "sha256": "022be538306b443096667f37909d2a4a6f69222ddd2381a63160efc6ef146a04"
+      },
+      "S4-ADL3.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-ADL3.dat",
+        "sha256": "f81f5d19cf3f76e531e2af5aab2333f6a776d82202869c740ee7791c1095fd7f"
+      },
+      "S4-ADL4.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-ADL4.dat",
+        "sha256": "d2f5bd0e2f770ef8cbc0e1b11cab1ea9fe537d1bef3586dc92c395fd47b1426d"
+      },
+      "S4-ADL5.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-ADL5.dat",
+        "sha256": "1ace7199f8a5285691a58326ded0a2932ea56d8f43da537ff23db0ad359e7ef6"
+      },
+      "S4-Drill.dat": {
+        "path": "/Users/timbo/S2S_data/OpportunityUCIDataset/dataset/S4-Drill.dat",
+        "sha256": "9076c861d9b5ad94345abf61659064f8e7b94e73d29518ab30e156a30555a3bd"
+      }
+    }
+  }
+}

@@ -1,0 +1,3304 @@
+{
+ "rows": [
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "BRONZE",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 40 with half_score=4.89 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.47) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.54) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 22 with half_score=2.03 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 40 with half_score=3.38 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 58 with half_score=3.40 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 22 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 40 with half_score=2.50 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 84,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 58 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 84
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.08) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 48 with half_score=1.88 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.98) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.17) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 32 did not persist as a block-level distribution shift (half_score=0.66, rel_jump=1.14)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 71,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 28 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 52 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 105,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 68 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 105
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.27) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.83) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.06) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 34 with half_score=2.58 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 71,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 84 with half_score=3.85 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 34 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 64 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 126,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: too few blocks",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 84 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 126
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "BRONZE",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.43) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.43) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.82) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.82) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=3.10 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=3.10 (s_",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=4.31 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=4.31 (s",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 210,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 144 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.28)",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 144 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.28)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=5.00 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 210,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=5.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 210,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 144 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.28)",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 144 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.28)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 210
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.25) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.62) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=3.33 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=2.36 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=3.55 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 420,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 288 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.31)",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 288 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.29)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=2.95 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 420,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=2.95 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 208 with half_score=2.95 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 4.2,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 420,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 288 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.29)",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 288 did not persist as a block-level distribution shift (half_score=0.00, rel_jump=2.29)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 420
+    },
+    "n_blocks": 6
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "BRONZE",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.12) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 76 with half_score=1.34 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.68) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.33) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 160,
+   "splice_v4": {
+    "ok": false,
+    "conf": 72,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 46 with half_score=1.36 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=1.30 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 79 with half_score=2.77 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=2.22 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=3.98 (s",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 40 with half_score=3.90 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 43 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=3.28 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 79 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 20.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 160,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=2.59 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 109 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 20.0,
+     "W": 13,
+     "BS": 13,
+     "stride": 3,
+     "n_samples": 160
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.00) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_PERSISTENT_REGIME_BREAK: local break at sample 92 did not persist as a block-level distribution shift (half_score=0.39, rel_jump=3.70)",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.66) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.33) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=3.50 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 84 with half_score=1.79 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=4.51 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 70,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 136 with half_score=5.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 70,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=3.85 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 88 with half_score=4.07 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 25.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 200,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 136 with half_score=3.62 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 140 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 25.0,
+     "W": 16,
+     "BS": 16,
+     "stride": 4,
+     "n_samples": 200
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.11) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.74) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=3.06) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 240,
+   "splice_v4": {
+    "ok": false,
+    "conf": 70,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 69 with half_score=3.49 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": false,
+    "conf": 68,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 119 with half_score=4.33 (s",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 240,
+   "splice_v4": {
+    "ok": false,
+    "conf": 69,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 72,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 240,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=5.00 (s_",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 69 with half_score=5.00 (s_",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 240,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=5.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 119 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 30.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 240,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 168 with half_score=5.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 164 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 30.0,
+     "W": 19,
+     "BS": 19,
+     "stride": 5,
+     "n_samples": 240
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.35) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.35) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 400,
+   "splice_v4": {
+    "ok": false,
+    "conf": 81,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 81,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": false,
+    "conf": 75,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 75,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 400,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 280 with half_score=0.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 280 with half_score=0.00 (s",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 400,
+   "splice_v4": {
+    "ok": false,
+    "conf": 66,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 66,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 400,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 192 with half_score=5.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 192 with half_score=5.00 (s",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 50.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 400,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 280 with half_score=0.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 280 with half_score=0.00 (s",
+    "grid": {
+     "fs_eff_hz": 50.0,
+     "W": 32,
+     "BS": 32,
+     "stride": 8,
+     "n_samples": 400
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "stillness",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "REJECTED",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "smooth_motion",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "ramp_transition",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=1.21) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": true,
+    "conf": 75,
+    "result": "NO_STATISTICAL_BREAK",
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "PASS"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "impact",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.90) \u2014 consi",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "SINGLE_AXIS_BREAK_ONLY: statistical discontinuity on 1 axis (score=2.70) \u2014 consi",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": null
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.3,
+   "n": 800,
+   "splice_v4": {
+    "ok": false,
+    "conf": 78,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 76,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": false,
+    "conf": 73,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 71,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "regime_splice",
+   "pos": 0.7,
+   "n": 800,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 560 with half_score=0.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 560 with half_score=0.00 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "GOLD",
+    "splice": "NOT_ASSESSED"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.3,
+   "n": 800,
+   "splice_v4": {
+    "ok": false,
+    "conf": 61,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 54,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.5,
+   "n": 800,
+   "splice_v4": {
+    "ok": false,
+    "conf": 60,
+    "result": null,
+    "skip": "",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": false,
+    "conf": 55,
+    "result": null,
+    "skip": "",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "FAIL"
+   }
+  },
+  {
+   "dur_s": 8.0,
+   "fs": 100.0,
+   "case": "donor_splice",
+   "pos": 0.7,
+   "n": 800,
+   "splice_v4": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 552 with half_score=0.00 (s",
+    "grid": null,
+    "n_blocks": null
+   },
+   "splice_v5": {
+    "ok": null,
+    "conf": 0,
+    "result": null,
+    "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 560 with half_score=0.00 (s",
+    "grid": {
+     "fs_eff_hz": 100.0,
+     "W": 64,
+     "BS": 64,
+     "stride": 16,
+     "n_samples": 800
+    },
+    "n_blocks": 12
+   },
+   "engine_v144": {
+    "tier": "SILVER",
+    "splice": "NOT_ASSESSED"
+   }
+  }
+ ]
+}

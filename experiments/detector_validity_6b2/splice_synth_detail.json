@@ -1,0 +1,1626 @@
+[
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 3.167,
+   "best_jump_index": 152,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 40 with half_score=2.33 (s_mv=1.07, s_z=2.70, rel_jump=3.17) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 1,
+    "boundary": 40,
+    "d_mavd": 1.6278222869628498,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.04628330995792484,
+    "mavd_r": 0.203015427769987,
+    "zcr_l": 0.16129032258064516,
+    "zcr_r": 0.3225806451612903,
+    "half_score": 2.33,
+    "d_mavd_half": 1.072,
+    "d_zcr_half": 2.698
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 23.542,
+   "best_jump_index": 128,
+   "jump_half_score": 2.11,
+   "jump_axes_consistent": 2,
+   "boundary_index": 120,
+   "score": 2.91,
+   "half_score": 2.11,
+   "d_mavd_half": 2.425,
+   "d_zcr_half": 1.349,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.91 at sample 120 on axis 2 (d_mavd=1.46, d_zcr=0.19, rel_jump=23.54@128)"
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 167.571,
+   "best_jump_index": 128,
+   "jump_half_score": 3.62,
+   "jump_axes_consistent": 3,
+   "boundary_index": 168,
+   "score": 2.98,
+   "half_score": 2.5,
+   "d_mavd_half": 6.234,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 168 on axis 0 (d_mavd=2.15, d_zcr=0.19, rel_jump=167.57@128)"
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 109.8,
+   "best_jump_index": 128,
+   "jump_half_score": 2.95,
+   "jump_axes_consistent": 2,
+   "boundary_index": 112,
+   "score": 2.9,
+   "half_score": 0.75,
+   "d_mavd_half": 1.491,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.90 at sample 112 on axis 0 (d_mavd=2.78, d_zcr=0.16, rel_jump=109.80@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 2.877,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=1.99 (s_mv=1.28, s_z=2.02, rel_jump=2.88) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.8225806451612905,
+    "axis": 2,
+    "boundary": 112,
+    "d_mavd": 2.043245055313442,
+    "d_zcr": 0.12903225806451613,
+    "mavd_l": 0.15918653576437589,
+    "mavd_r": 0.5866058906030854,
+    "zcr_l": 0.12903225806451613,
+    "zcr_r": 0.25806451612903225,
+    "half_score": 1.99,
+    "d_mavd_half": 1.28,
+    "d_zcr_half": 2.023
+   }
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 54.8,
+   "best_jump_index": 128,
+   "jump_half_score": 1.48,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=1.32 (s_mv=0.83, s_z=1.35, rel_jump=54.80) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 104,
+    "d_mavd": 1.9334650856389914,
+    "d_zcr": 0.19354838709677422,
+    "mavd_l": 0.05645161290322598,
+    "mavd_r": 0.26227208976157057,
+    "zcr_l": 0.2903225806451613,
+    "zcr_r": 0.0967741935483871,
+    "half_score": 1.32,
+    "d_mavd_half": 0.832,
+    "d_zcr_half": 1.349
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 70,
+  "d": {
+   "best_rel_jump": 12.959,
+   "best_jump_index": 128,
+   "jump_half_score": 2.06,
+   "jump_axes_consistent": 3,
+   "boundary_index": 104,
+   "score": 3.06,
+   "half_score": 1.18,
+   "d_mavd_half": 1.463,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.06 at sample 104 on axis 2 (d_mavd=1.59, d_zcr=0.23, rel_jump=12.96@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 71,
+  "d": {
+   "best_rel_jump": 90.111,
+   "best_jump_index": 128,
+   "jump_half_score": 2.95,
+   "jump_axes_consistent": 3,
+   "boundary_index": 112,
+   "score": 3.15,
+   "half_score": 2.95,
+   "d_mavd_half": 32.376,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.15 at sample 112 on axis 2 (d_mavd=5.59, d_zcr=0.26, rel_jump=90.11@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 26.738,
+   "best_jump_index": 128,
+   "jump_half_score": 0.42,
+   "jump_axes_consistent": 0,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 48 with half_score=1.28 (s_mv=1.66, s_z=0.67, rel_jump=26.74) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.7419354838709675,
+    "axis": 2,
+    "boundary": 48,
+    "d_mavd": 1.5712290502793291,
+    "d_zcr": 0.0967741935483871,
+    "mavd_l": 0.10063113604488076,
+    "mavd_r": 0.3373071528751752,
+    "zcr_l": 0.06451612903225806,
+    "zcr_r": 0.16129032258064516,
+    "half_score": 1.28,
+    "d_mavd_half": 1.664,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 110.4,
+   "best_jump_index": 128,
+   "jump_half_score": 2.52,
+   "jump_axes_consistent": 3,
+   "boundary_index": 112,
+   "score": 2.9,
+   "half_score": 1.08,
+   "d_mavd_half": 0.358,
+   "d_zcr_half": 1.349,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.90 at sample 112 on axis 1 (d_mavd=2.18, d_zcr=0.16, rel_jump=110.40@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 68,
+  "d": {
+   "best_rel_jump": 14.209,
+   "best_jump_index": 128,
+   "jump_half_score": 3.8,
+   "jump_axes_consistent": 3,
+   "boundary_index": 216,
+   "score": 2.82,
+   "half_score": 2.58,
+   "d_mavd_half": 1.114,
+   "d_zcr_half": 3.035,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.82 at sample 216 on axis 0 (d_mavd=1.65, d_zcr=0.13, rel_jump=14.21@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 78.077,
+   "best_jump_index": 128,
+   "jump_half_score": 4.06,
+   "jump_axes_consistent": 3,
+   "boundary_index": 120,
+   "score": 2.9,
+   "half_score": 2.7,
+   "d_mavd_half": 4.502,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.90 at sample 120 on axis 2 (d_mavd=2.03, d_zcr=0.16, rel_jump=78.08@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 41.838,
+   "best_jump_index": 128,
+   "jump_half_score": 0.42,
+   "jump_axes_consistent": 0,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 168 with half_score=0.22 (s_mv=0.45, s_z=0.00, rel_jump=41.84) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 0,
+    "boundary": 168,
+    "d_mavd": 1.5467759970182628,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.1381486676016831,
+    "mavd_r": 0.4291725105189342,
+    "zcr_l": 0.03225806451612903,
+    "zcr_r": 0.1935483870967742,
+    "half_score": 0.22,
+    "d_mavd_half": 0.449,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 64,
+  "d": {
+   "best_rel_jump": 8.125,
+   "best_jump_index": 96,
+   "jump_half_score": 2.54,
+   "jump_axes_consistent": 2,
+   "boundary_index": 40,
+   "score": 2.43,
+   "half_score": 0.25,
+   "d_mavd_half": 0.502,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.43 at sample 40 on axis 0 (d_mavd=1.22, d_zcr=0.16, rel_jump=8.12@96)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 59,
+  "d": {
+   "best_rel_jump": 69.136,
+   "best_jump_index": 128,
+   "jump_half_score": 2.95,
+   "jump_axes_consistent": 3,
+   "boundary_index": 64,
+   "score": 1.95,
+   "half_score": 0.4,
+   "d_mavd_half": 0.357,
+   "d_zcr_half": 0.337,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.95 at sample 64 on axis 1 (d_mavd=1.08, d_zcr=0.06, rel_jump=69.14@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 55,
+  "d": {
+   "best_rel_jump": 22.909,
+   "best_jump_index": 128,
+   "jump_half_score": 3.17,
+   "jump_axes_consistent": 3,
+   "boundary_index": 144,
+   "score": 1.56,
+   "half_score": 3.05,
+   "d_mavd_half": 2.049,
+   "d_zcr_half": 3.035,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.56 at sample 144 on axis 2 (d_mavd=0.55, d_zcr=0.26, rel_jump=22.91@128)"
+  }
+ },
+ {
+  "ok": true,
+  "conf": 75,
+  "d": {
+   "result": "NO_PERSISTENT_REGIME_BREAK: boundary at block edge"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 28.077,
+   "best_jump_index": 128,
+   "jump_half_score": 1.03,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 128 with half_score=0.35 (s_mv=0.25, s_z=0.34, rel_jump=28.08) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 1,
+    "boundary": 128,
+    "d_mavd": 5.2304361274358175,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.17671809256661997,
+    "mavd_r": 1.362552594670407,
+    "zcr_l": 0.16129032258064516,
+    "zcr_r": 0.3225806451612903,
+    "half_score": 0.35,
+    "d_mavd_half": 0.252,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 5.077,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=1.10 (s_mv=1.90, s_z=0.22, rel_jump=5.08) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 0,
+    "boundary": 120,
+    "d_mavd": 3.9937943262411326,
+    "d_zcr": 0.22580645161290322,
+    "mavd_l": 0.029102384291725143,
+    "mavd_r": 0.3450210378681627,
+    "zcr_l": 0.3225806451612903,
+    "zcr_r": 0.0967741935483871,
+    "half_score": 1.1,
+    "d_mavd_half": 1.896,
+    "d_zcr_half": 0.225
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 61.429,
+   "best_jump_index": 128,
+   "jump_half_score": 1.08,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=1.08 (s_mv=0.81, s_z=1.01, rel_jump=61.43) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 2,
+    "boundary": 112,
+    "d_mavd": 1.8667157584683343,
+    "d_zcr": 0.22580645161290322,
+    "mavd_l": 0.045231416549789655,
+    "mavd_r": 0.22300140252454415,
+    "zcr_l": 0.25806451612903225,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 1.08,
+    "d_mavd_half": 0.809,
+    "d_zcr_half": 1.012
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 70,
+  "d": {
+   "best_rel_jump": 32.214,
+   "best_jump_index": 128,
+   "jump_half_score": 2.83,
+   "jump_axes_consistent": 3,
+   "boundary_index": 120,
+   "score": 3.06,
+   "half_score": 2.83,
+   "d_mavd_half": 4.764,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.06 at sample 120 on axis 1 (d_mavd=2.34, d_zcr=0.23, rel_jump=32.21@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 152.833,
+   "best_jump_index": 128,
+   "jump_half_score": 3.15,
+   "jump_axes_consistent": 2,
+   "boundary_index": 104,
+   "score": 2.98,
+   "half_score": 0.9,
+   "d_mavd_half": 0.0,
+   "d_zcr_half": 1.349,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 104 on axis 1 (d_mavd=3.03, d_zcr=0.19, rel_jump=152.83@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 25.271,
+   "best_jump_index": 128,
+   "jump_half_score": 0.88,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 200 with half_score=2.28 (s_mv=4.56, s_z=0.00, rel_jump=25.27) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.225806451612903,
+    "axis": 2,
+    "boundary": 200,
+    "d_mavd": 7.121173792056668,
+    "d_zcr": 0.29032258064516125,
+    "mavd_l": 0.22720897615708271,
+    "mavd_r": 2.201262272089762,
+    "zcr_l": 0.03225806451612903,
+    "zcr_r": 0.3225806451612903,
+    "half_score": 2.28,
+    "d_mavd_half": 4.564,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 76,
+  "d": {
+   "best_rel_jump": 34.359,
+   "best_jump_index": 128,
+   "jump_half_score": 2.14,
+   "jump_axes_consistent": 2,
+   "boundary_index": 112,
+   "score": 3.63,
+   "half_score": 1.09,
+   "d_mavd_half": 1.276,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.63 at sample 112 on axis 0 (d_mavd=3.90, d_zcr=0.45, rel_jump=34.36@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 14.961,
+   "best_jump_index": 128,
+   "jump_half_score": 0.94,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 64 with half_score=0.43 (s_mv=0.42, s_z=0.34, rel_jump=14.96) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.273260540220964,
+    "axis": 2,
+    "boundary": 64,
+    "d_mavd": 1.2671821305841913,
+    "d_zcr": 0.06451612903225806,
+    "mavd_l": 0.11325385694249651,
+    "mavd_r": 0.320126227208976,
+    "zcr_l": 0.16129032258064516,
+    "zcr_r": 0.22580645161290322,
+    "half_score": 0.43,
+    "d_mavd_half": 0.419,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 72,
+  "d": {
+   "best_rel_jump": 116.091,
+   "best_jump_index": 128,
+   "jump_half_score": 2.6,
+   "jump_axes_consistent": 3,
+   "boundary_index": 112,
+   "score": 3.23,
+   "half_score": 2.29,
+   "d_mavd_half": 3.69,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.23 at sample 112 on axis 2 (d_mavd=6.72, d_zcr=0.29, rel_jump=116.09@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 68.813,
+   "best_jump_index": 128,
+   "jump_half_score": 0.89,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.55 (s_mv=0.21, s_z=0.67, rel_jump=68.81) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.862036334882405,
+    "axis": 1,
+    "boundary": 112,
+    "d_mavd": 1.4752863170584751,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.18267882187938203,
+    "mavd_r": 0.5259467040673205,
+    "zcr_l": 0.1935483870967742,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.55,
+    "d_mavd_half": 0.206,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 63,
+  "d": {
+   "best_rel_jump": 67.333,
+   "best_jump_index": 128,
+   "jump_half_score": 2.65,
+   "jump_axes_consistent": 3,
+   "boundary_index": 88,
+   "score": 2.35,
+   "half_score": 1.95,
+   "d_mavd_half": 3.223,
+   "d_zcr_half": 0.506,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.35 at sample 88 on axis 1 (d_mavd=1.31, d_zcr=0.06, rel_jump=67.33@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 14.056,
+   "best_jump_index": 128,
+   "jump_half_score": 1.56,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 192 with half_score=1.11 (s_mv=0.42, s_z=1.35, rel_jump=14.06) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 1,
+    "boundary": 192,
+    "d_mavd": 1.735641891891892,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.11605890603085559,
+    "mavd_r": 0.40427769985974776,
+    "zcr_l": 0.0967741935483871,
+    "zcr_r": 0.25806451612903225,
+    "half_score": 1.11,
+    "d_mavd_half": 0.416,
+    "d_zcr_half": 1.349
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 22.075,
+   "best_jump_index": 128,
+   "jump_half_score": 1.78,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 136 with half_score=2.43 (s_mv=3.29, s_z=1.18, rel_jump=22.08) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.5620014735560765,
+    "axis": 0,
+    "boundary": 136,
+    "d_mavd": 1.4597815292949363,
+    "d_zcr": 0.4516129032258065,
+    "mavd_l": 0.2324684431977559,
+    "mavd_r": 0.6448106591865358,
+    "zcr_l": 0.03225806451612903,
+    "zcr_r": 0.4838709677419355,
+    "half_score": 2.43,
+    "d_mavd_half": 3.291,
+    "d_zcr_half": 1.18
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 71,
+  "d": {
+   "best_rel_jump": 64.0,
+   "best_jump_index": 128,
+   "jump_half_score": 2.29,
+   "jump_axes_consistent": 2,
+   "boundary_index": 176,
+   "score": 3.15,
+   "half_score": 1.73,
+   "d_mavd_half": 1.666,
+   "d_zcr_half": 1.349,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.15 at sample 176 on axis 0 (d_mavd=2.63, d_zcr=0.26, rel_jump=64.00@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 45.684,
+   "best_jump_index": 128,
+   "jump_half_score": 1.83,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=1.83 (s_mv=3.49, s_z=0.13, rel_jump=45.68) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.1451612903225805,
+    "axis": 2,
+    "boundary": 120,
+    "d_mavd": 5.00725689404933,
+    "d_zcr": 0.25806451612903225,
+    "mavd_l": 0.046633941093969476,
+    "mavd_r": 0.530504908835905,
+    "zcr_l": 0.3548387096774194,
+    "zcr_r": 0.0967741935483871,
+    "half_score": 1.83,
+    "d_mavd_half": 3.49,
+    "d_zcr_half": 0.135
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 8.692,
+   "best_jump_index": 128,
+   "jump_half_score": 1.68,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 56 with half_score=0.66 (s_mv=0.72, s_z=0.45, rel_jump=8.69) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.8225806451612905,
+    "axis": 1,
+    "boundary": 56,
+    "d_mavd": 1.8687038280725239,
+    "d_zcr": 0.12903225806451613,
+    "mavd_l": 0.15883590462833158,
+    "mavd_r": 0.5490883590462833,
+    "zcr_l": 0.06451612903225806,
+    "zcr_r": 0.1935483870967742,
+    "half_score": 0.66,
+    "d_mavd_half": 0.724,
+    "d_zcr_half": 0.45
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 109.375,
+   "best_jump_index": 128,
+   "jump_half_score": 1.1,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.30 (s_mv=0.00, s_z=0.45, rel_jump=109.38) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.1451612903225805,
+    "axis": 1,
+    "boundary": 112,
+    "d_mavd": 3.211596385542165,
+    "d_zcr": 0.25806451612903225,
+    "mavd_l": 0.0431276297335202,
+    "mavd_r": 0.34221598877980275,
+    "zcr_l": 0.2903225806451613,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.3,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 0.45
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 55.0,
+   "best_jump_index": 128,
+   "jump_half_score": 1.17,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=1.03 (s_mv=0.27, s_z=1.35, rel_jump=55.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.661290322580645,
+    "axis": 2,
+    "boundary": 120,
+    "d_mavd": 1.9575016097875075,
+    "d_zcr": 0.06451612903225806,
+    "mavd_l": 0.058906030855540005,
+    "mavd_r": 0.27208976157082754,
+    "zcr_l": 0.0967741935483871,
+    "zcr_r": 0.16129032258064516,
+    "half_score": 1.03,
+    "d_mavd_half": 0.27,
+    "d_zcr_half": 1.349
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 4.173,
+   "best_jump_index": 136,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 128 with half_score=0.49 (s_mv=0.08, s_z=0.67, rel_jump=4.17) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 128,
+    "d_mavd": 1.8541250356836978,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.19565217391304335,
+    "mavd_r": 0.6511220196353428,
+    "zcr_l": 0.03225806451612903,
+    "zcr_r": 0.22580645161290322,
+    "half_score": 0.49,
+    "d_mavd_half": 0.077,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 15.846,
+   "best_jump_index": 128,
+   "jump_half_score": 0.88,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 128 with half_score=0.88 (s_mv=1.09, s_z=0.51, rel_jump=15.85) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 2,
+    "boundary": 128,
+    "d_mavd": 1.6184844502847133,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.11009817671809259,
+    "mavd_r": 0.36921458625525955,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.88,
+    "d_mavd_half": 1.088,
+    "d_zcr_half": 0.506
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 57,
+  "d": {
+   "best_rel_jump": 8.462,
+   "best_jump_index": 128,
+   "jump_half_score": 3.25,
+   "jump_axes_consistent": 3,
+   "boundary_index": 128,
+   "score": 1.78,
+   "half_score": 3.17,
+   "d_mavd_half": 5.682,
+   "d_zcr_half": 1.012,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.78 at sample 128 on axis 0 (d_mavd=0.78, d_zcr=0.19, rel_jump=8.46@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 14.649,
+   "best_jump_index": 128,
+   "jump_half_score": 0.95,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 104 with half_score=0.03 (s_mv=0.05, s_z=0.00, rel_jump=14.65) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.567112150221684,
+    "axis": 1,
+    "boundary": 104,
+    "d_mavd": 1.3467189030362359,
+    "d_zcr": 0.12903225806451613,
+    "mavd_l": 0.16479663394109445,
+    "mavd_r": 0.45406732117812104,
+    "zcr_l": 0.25806451612903225,
+    "zcr_r": 0.12903225806451613,
+    "half_score": 0.03,
+    "d_mavd_half": 0.054,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 67,
+  "d": {
+   "best_rel_jump": 40.1,
+   "best_jump_index": 128,
+   "jump_half_score": 2.56,
+   "jump_axes_consistent": 2,
+   "boundary_index": 120,
+   "score": 2.74,
+   "half_score": 0.48,
+   "d_mavd_half": 0.057,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.74 at sample 120 on axis 2 (d_mavd=1.55, d_zcr=0.10, rel_jump=40.10@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 27.966,
+   "best_jump_index": 128,
+   "jump_half_score": 1.65,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 88 with half_score=0.86 (s_mv=1.59, s_z=0.10, rel_jump=27.97) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.426906624476284,
+    "axis": 2,
+    "boundary": 88,
+    "d_mavd": 1.4271117166212544,
+    "d_zcr": 0.4193548387096774,
+    "mavd_l": 0.05294530154277697,
+    "mavd_r": 0.19985974754558208,
+    "zcr_l": 0.03225806451612903,
+    "zcr_r": 0.45161290322580644,
+    "half_score": 0.86,
+    "d_mavd_half": 1.592,
+    "d_zcr_half": 0.096
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 37.333,
+   "best_jump_index": 128,
+   "jump_half_score": 1.8,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=1.80 (s_mv=0.00, s_z=2.70, rel_jump=37.33) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 1.9184040924159076,
+    "axis": 2,
+    "boundary": 112,
+    "d_mavd": 0.8607198748043832,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.039621318373071514,
+    "mavd_r": 0.11676016830294539,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 1.8,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 2.698
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 73.053,
+   "best_jump_index": 128,
+   "jump_half_score": 0.94,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 160 with half_score=0.07 (s_mv=0.14, s_z=0.00, rel_jump=73.05) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.8225806451612905,
+    "axis": 0,
+    "boundary": 160,
+    "d_mavd": 2.3147581139007976,
+    "d_zcr": 0.12903225806451615,
+    "mavd_l": 0.064516129032258,
+    "mavd_r": 0.3295932678821879,
+    "zcr_l": 0.16129032258064516,
+    "zcr_r": 0.2903225806451613,
+    "half_score": 0.07,
+    "d_mavd_half": 0.137,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 10.077,
+   "best_jump_index": 128,
+   "jump_half_score": 1.35,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=0.13 (s_mv=0.26, s_z=0.00, rel_jump=10.08) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 0,
+    "boundary": 96,
+    "d_mavd": 2.376785139052935,
+    "d_zcr": 0.16129032258064518,
+    "mavd_l": 0.6030855539971951,
+    "mavd_r": 2.1553295932678815,
+    "zcr_l": 0.1935483870967742,
+    "zcr_r": 0.3548387096774194,
+    "half_score": 0.13,
+    "d_mavd_half": 0.256,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 111.25,
+   "best_jump_index": 128,
+   "jump_half_score": 4.68,
+   "jump_axes_consistent": 3,
+   "boundary_index": 112,
+   "score": 2.98,
+   "half_score": 0.99,
+   "d_mavd_half": 1.08,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 112 on axis 2 (d_mavd=1.74, d_zcr=0.19, rel_jump=111.25@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 3.263,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 200 with half_score=1.23 (s_mv=1.57, s_z=0.67, rel_jump=3.26) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 0,
+    "boundary": 200,
+    "d_mavd": 3.6118186449312306,
+    "d_zcr": 0.22580645161290322,
+    "mavd_l": 0.08765778401122017,
+    "mavd_r": 0.5848527349228614,
+    "zcr_l": 0.3225806451612903,
+    "zcr_r": 0.0967741935483871,
+    "half_score": 1.23,
+    "d_mavd_half": 1.566,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 7.0,
+   "best_jump_index": 128,
+   "jump_half_score": 0.67,
+   "jump_axes_consistent": 0,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=0.04 (s_mv=0.08, s_z=0.00, rel_jump=7.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.7419354838709675,
+    "axis": 0,
+    "boundary": 72,
+    "d_mavd": 1.5263770364623748,
+    "d_zcr": 0.0967741935483871,
+    "mavd_l": 0.13078541374474045,
+    "mavd_r": 0.40673211781206164,
+    "zcr_l": 0.0967741935483871,
+    "zcr_r": 0.1935483870967742,
+    "half_score": 0.04,
+    "d_mavd_half": 0.081,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 26.727,
+   "best_jump_index": 128,
+   "jump_half_score": 0.82,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 128 with half_score=0.66 (s_mv=1.31, s_z=0.00, rel_jump=26.73) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 2,
+    "boundary": 128,
+    "d_mavd": 2.284852914306594,
+    "d_zcr": 0.16129032258064518,
+    "mavd_l": 0.33380084151472655,
+    "mavd_r": 1.2107293127629726,
+    "zcr_l": 0.12903225806451613,
+    "zcr_r": 0.2903225806451613,
+    "half_score": 0.66,
+    "d_mavd_half": 1.315,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 10.615,
+   "best_jump_index": 128,
+   "jump_half_score": 2.01,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=1.37 (s_mv=1.83, s_z=0.67, rel_jump=10.62) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 1.5056094899700683,
+    "axis": 2,
+    "boundary": 96,
+    "d_mavd": 0.8065915004336538,
+    "d_zcr": 0.06451612903225806,
+    "mavd_l": 0.03085553997194913,
+    "mavd_r": 0.09607293127629686,
+    "zcr_l": 0.0967741935483871,
+    "zcr_r": 0.16129032258064516,
+    "half_score": 1.37,
+    "d_mavd_half": 1.835,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 60.593,
+   "best_jump_index": 128,
+   "jump_half_score": 1.13,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.48 (s_mv=0.50, s_z=0.34, rel_jump=60.59) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 2,
+    "boundary": 112,
+    "d_mavd": 4.031198686371082,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.035413744740533236,
+    "mavd_r": 0.3797335203366057,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.48,
+    "d_mavd_half": 0.501,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 78.293,
+   "best_jump_index": 128,
+   "jump_half_score": 3.17,
+   "jump_axes_consistent": 2,
+   "boundary_index": 224,
+   "score": 2.9,
+   "half_score": 3.17,
+   "d_mavd_half": 49.607,
+   "d_zcr_half": 1.012,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.90 at sample 224 on axis 1 (d_mavd=6.48, d_zcr=0.16, rel_jump=78.29@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 43.25,
+   "best_jump_index": 128,
+   "jump_half_score": 1.82,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.93 (s_mv=0.97, s_z=0.67, rel_jump=43.25) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 112,
+    "d_mavd": 4.663757700205315,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.08660589060308607,
+    "mavd_r": 0.7237026647966338,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.93,
+    "d_mavd_half": 0.966,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 5.772,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 216 with half_score=2.91 (s_mv=0.82, s_z=48387.10, rel_jump=5.77) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.661290322580645,
+    "axis": 0,
+    "boundary": 216,
+    "d_mavd": 2.1664139499620934,
+    "d_zcr": 0.06451612903225806,
+    "mavd_l": 0.1349929873772791,
+    "mavd_r": 0.535764375876578,
+    "zcr_l": 0.1935483870967742,
+    "zcr_r": 0.12903225806451613,
+    "half_score": 2.91,
+    "d_mavd_half": 0.821,
+    "d_zcr_half": 48387.097
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 12.811,
+   "best_jump_index": 128,
+   "jump_half_score": 1.85,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 184 with half_score=1.36 (s_mv=1.81, s_z=0.67, rel_jump=12.81) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 184,
+    "d_mavd": 8.201326570425286,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.12973352033660585,
+    "mavd_r": 1.6037868162692848,
+    "zcr_l": 0.12903225806451613,
+    "zcr_r": 0.3225806451612903,
+    "half_score": 1.36,
+    "d_mavd_half": 1.813,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 21.375,
+   "best_jump_index": 128,
+   "jump_half_score": 1.26,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 72 with half_score=0.36 (s_mv=0.72, s_z=0.00, rel_jump=21.37) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.7419354838709675,
+    "axis": 2,
+    "boundary": 72,
+    "d_mavd": 1.6968147856861966,
+    "d_zcr": 0.0967741935483871,
+    "mavd_l": 0.12833099579242632,
+    "mavd_r": 0.4309256661991583,
+    "zcr_l": 0.06451612903225806,
+    "zcr_r": 0.16129032258064516,
+    "half_score": 0.36,
+    "d_mavd_half": 0.72,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 71,
+  "d": {
+   "best_rel_jump": 15.5,
+   "best_jump_index": 128,
+   "jump_half_score": 2.72,
+   "jump_axes_consistent": 3,
+   "boundary_index": 136,
+   "score": 3.15,
+   "half_score": 2.5,
+   "d_mavd_half": 40.621,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.15 at sample 136 on axis 0 (d_mavd=2.34, d_zcr=0.26, rel_jump=15.50@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 28.074,
+   "best_jump_index": 128,
+   "jump_half_score": 1.98,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=0.82 (s_mv=1.64, s_z=0.00, rel_jump=28.07) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 1.992272087063885,
+    "axis": 2,
+    "boundary": 120,
+    "d_mavd": 1.0502019619157503,
+    "d_zcr": 0.0967741935483871,
+    "mavd_l": 0.07152875175315575,
+    "mavd_r": 0.19915848527349211,
+    "zcr_l": 0.06451612903225806,
+    "zcr_r": 0.16129032258064516,
+    "half_score": 0.82,
+    "d_mavd_half": 1.643,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 16.333,
+   "best_jump_index": 128,
+   "jump_half_score": 3.59,
+   "jump_axes_consistent": 2,
+   "boundary_index": 40,
+   "score": 2.98,
+   "half_score": 0.23,
+   "d_mavd_half": 0.451,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 40 on axis 0 (d_mavd=2.15, d_zcr=0.19, rel_jump=16.33@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 92.235,
+   "best_jump_index": 128,
+   "jump_half_score": 2.5,
+   "jump_axes_consistent": 3,
+   "boundary_index": 64,
+   "score": 2.98,
+   "half_score": 1.2,
+   "d_mavd_half": 2.407,
+   "d_zcr_half": 0.0,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 64 on axis 0 (d_mavd=2.05, d_zcr=0.19, rel_jump=92.24@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 4.872,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 80 with half_score=2.72 (s_mv=7.06, s_z=0.34, rel_jump=4.87) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 1.963021155262017,
+    "axis": 0,
+    "boundary": 80,
+    "d_mavd": 0.7423288221894683,
+    "d_zcr": 0.29032258064516125,
+    "mavd_l": 0.4733520336605893,
+    "mavd_r": 0.08485273492286108,
+    "zcr_l": 0.3225806451612903,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 2.72,
+    "d_mavd_half": 7.055,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 145.6,
+   "best_jump_index": 128,
+   "jump_half_score": 0.3,
+   "jump_axes_consistent": 0,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=0.22 (s_mv=0.00, s_z=0.34, rel_jump=145.60) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 2,
+    "boundary": 120,
+    "d_mavd": 2.3637702503681908,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.045231416549789544,
+    "mavd_r": 0.27033660589060304,
+    "zcr_l": 0.25806451612903225,
+    "zcr_r": 0.06451612903225806,
+    "half_score": 0.22,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 200.0,
+   "best_jump_index": 128,
+   "jump_half_score": 0.96,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 80 with half_score=0.39 (s_mv=0.63, s_z=0.11, rel_jump=200.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 0,
+    "boundary": 80,
+    "d_mavd": 1.6197783461210569,
+    "d_zcr": 0.22580645161290325,
+    "mavd_l": 0.03225806451612906,
+    "mavd_r": 0.16549789621318378,
+    "zcr_l": 0.41935483870967744,
+    "zcr_r": 0.1935483870967742,
+    "half_score": 0.39,
+    "d_mavd_half": 0.63,
+    "d_zcr_half": 0.112
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 6.692,
+   "best_jump_index": 128,
+   "jump_half_score": 1.67,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 64 with half_score=0.71 (s_mv=0.74, s_z=0.51, rel_jump=6.69) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.3668152912615232,
+    "axis": 1,
+    "boundary": 64,
+    "d_mavd": 1.3717020779827205,
+    "d_zcr": 0.032258064516129004,
+    "mavd_l": 0.25035063113604505,
+    "mavd_r": 0.6623422159887796,
+    "zcr_l": 0.3548387096774194,
+    "zcr_r": 0.3870967741935484,
+    "half_score": 0.71,
+    "d_mavd_half": 0.742,
+    "d_zcr_half": 0.506
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 35.946,
+   "best_jump_index": 128,
+   "jump_half_score": 2.59,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 80 with half_score=2.72 (s_mv=7.98, s_z=0.34, rel_jump=35.95) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.687832688559878,
+    "axis": 0,
+    "boundary": 80,
+    "d_mavd": 1.467538322813346,
+    "d_zcr": 0.0967741935483871,
+    "mavd_l": 0.10553997194950905,
+    "mavd_r": 0.33380084151472644,
+    "zcr_l": 0.16129032258064516,
+    "zcr_r": 0.25806451612903225,
+    "half_score": 2.72,
+    "d_mavd_half": 7.976,
+    "d_zcr_half": 0.337
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 29.25,
+   "best_jump_index": 128,
+   "jump_half_score": 2.95,
+   "jump_axes_consistent": 3,
+   "boundary_index": 112,
+   "score": 2.99,
+   "half_score": 2.95,
+   "d_mavd_half": 5.178,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.99 at sample 112 on axis 2 (d_mavd=1.36, d_zcr=0.29, rel_jump=29.25@128)"
+  }
+ },
+ {
+  "ok": false,
+  "conf": 65,
+  "d": {
+   "best_rel_jump": 6.118,
+   "best_jump_index": 128,
+   "jump_half_score": 2.79,
+   "jump_axes_consistent": 2,
+   "boundary_index": 96,
+   "score": 2.59,
+   "half_score": 1.02,
+   "d_mavd_half": 1.81,
+   "d_zcr_half": 0.169,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.59 at sample 96 on axis 1 (d_mavd=1.31, d_zcr=0.16, rel_jump=6.12@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 149.4,
+   "best_jump_index": 128,
+   "jump_half_score": 2.36,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.45 (s_mv=0.00, s_z=0.67, rel_jump=149.40) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 0,
+    "boundary": 112,
+    "d_mavd": 2.948094079480904,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.036465638148668794,
+    "mavd_r": 0.29137447405329747,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.45,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 5.6,
+   "best_jump_index": 128,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=2.53 (s_mv=0.07, s_z=64516.13, rel_jump=5.60) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 120,
+    "d_mavd": 1.7130257801899587,
+    "d_zcr": 0.19354838709677422,
+    "mavd_l": 0.1567321178120615,
+    "mavd_r": 0.5108695652173907,
+    "zcr_l": 0.2903225806451613,
+    "zcr_r": 0.0967741935483871,
+    "half_score": 2.53,
+    "d_mavd_half": 0.069,
+    "d_zcr_half": 64516.129
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 76.0,
+   "best_jump_index": 128,
+   "jump_half_score": 1.56,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 128 with half_score=0.36 (s_mv=0.72, s_z=0.00, rel_jump=76.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 0,
+    "boundary": 128,
+    "d_mavd": 1.5295256534365937,
+    "d_zcr": 0.22580645161290322,
+    "mavd_l": 0.022440392706872342,
+    "mavd_r": 0.13323983169705472,
+    "zcr_l": 0.25806451612903225,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.36,
+    "d_mavd_half": 0.719,
+    "d_zcr_half": 0.0
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 130.0,
+   "best_jump_index": 128,
+   "jump_half_score": 1.56,
+   "jump_axes_consistent": 3,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.80 (s_mv=0.71, s_z=0.67, rel_jump=130.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 3.064516129032258,
+    "axis": 1,
+    "boundary": 112,
+    "d_mavd": 2.509170946441675,
+    "d_zcr": 0.22580645161290322,
+    "mavd_l": 0.04558204768583443,
+    "mavd_r": 0.28541374474053294,
+    "zcr_l": 0.25806451612903225,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.8,
+    "d_mavd_half": 0.708,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 154.444,
+   "best_jump_index": 128,
+   "jump_half_score": 1.35,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.45 (s_mv=0.00, s_z=0.67, rel_jump=154.44) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.9838709677419355,
+    "axis": 1,
+    "boundary": 112,
+    "d_mavd": 2.759391771019678,
+    "d_zcr": 0.1935483870967742,
+    "mavd_l": 0.028401122019635364,
+    "mavd_r": 0.24474053295932688,
+    "zcr_l": 0.22580645161290322,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.45,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 0.674
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 69,
+  "d": {
+   "best_rel_jump": 47.429,
+   "best_jump_index": 128,
+   "jump_half_score": 3.65,
+   "jump_axes_consistent": 3,
+   "boundary_index": 40,
+   "score": 2.9,
+   "half_score": 1.12,
+   "d_mavd_half": 1.334,
+   "d_zcr_half": 0.674,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.90 at sample 40 on axis 2 (d_mavd=7.50, d_zcr=0.16, rel_jump=47.43@128)"
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 206.0,
+   "best_jump_index": 128,
+   "jump_half_score": 1.35,
+   "jump_axes_consistent": 1,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 112 with half_score=0.75 (s_mv=0.00, s_z=1.12, rel_jump=206.00) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 0,
+    "boundary": 112,
+    "d_mavd": 2.822040208488469,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.044179523141654915,
+    "mavd_r": 0.30995792426367536,
+    "zcr_l": 0.1935483870967742,
+    "zcr_r": 0.03225806451612903,
+    "half_score": 0.75,
+    "d_mavd_half": 0.0,
+    "d_zcr_half": 1.124
+   }
+  }
+ },
+ {
+  "ok": null,
+  "conf": 0,
+  "d": {
+   "best_rel_jump": 127.143,
+   "best_jump_index": 128,
+   "jump_half_score": 1.53,
+   "jump_axes_consistent": 2,
+   "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 120 with half_score=1.53 (s_mv=0.35, s_z=2.02, rel_jump=127.14) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+   "candidate": {
+    "score": 2.903225806451613,
+    "axis": 2,
+    "boundary": 120,
+    "d_mavd": 1.7486338797814207,
+    "d_zcr": 0.16129032258064516,
+    "mavd_l": 0.02699859747545586,
+    "mavd_r": 0.16164095371669016,
+    "zcr_l": 0.0967741935483871,
+    "zcr_r": 0.25806451612903225,
+    "half_score": 1.53,
+    "d_mavd_half": 0.354,
+    "d_zcr_half": 2.023
+   }
+  }
+ },
+ {
+  "ok": false,
+  "conf": 73,
+  "d": {
+   "best_rel_jump": 25.049,
+   "best_jump_index": 128,
+   "jump_half_score": 2.95,
+   "jump_axes_consistent": 3,
+   "boundary_index": 72,
+   "score": 3.31,
+   "half_score": 1.24,
+   "d_mavd_half": 2.031,
+   "d_zcr_half": 0.337,
+   "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.31 at sample 72 on axis 1 (d_mavd=5.19, d_zcr=0.32, rel_jump=25.05@128)"
+  }
+ }
+]

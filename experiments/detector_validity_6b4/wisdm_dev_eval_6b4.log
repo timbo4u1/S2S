@@ -1,0 +1,60 @@
+/Users/timbo/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+subj 1600: done (234 windows)
+subj 1603: done (309 windows)
+subj 1606: done (234 windows)
+subj 1609: done (225 windows)
+subj 1612: done (234 windows)
+subj 1615: done (234 windows)
+subj 1618: done (222 windows)
+subj 1621: done (308 windows)
+subj 1624: done (234 windows)
+subj 1627: done (593 windows)
+subj 1630: done (234 windows)
+subj 1633: done (321 windows)
+subj 1636: done (234 windows)
+subj 1639: done (252 windows)
+subj 1642: done (544 windows)
+subj 1645: done (612 windows)
+subj 1648: done (612 windows)
+inj subj 1600: tested 91
+inj subj 1603: tested 32
+inj subj 1606: tested 93
+inj subj 1609: tested 72
+inj subj 1612: tested 86
+inj subj 1615: tested 77
+inj subj 1618: tested 40
+inj subj 1621: tested 120
+inj subj 1624: tested 44
+inj subj 1627: tested 120
+inj subj 1630: tested 60
+inj subj 1633: tested 120
+{
+  "detector": "6b.3 (s2s_physics_v1_4_2)",
+  "baseline": "6b.2 (s2s_physics_v1_4_1)",
+  "dataset": "WISDM (dev-exposed post-6B.3)",
+  "subject_stride": 3,
+  "windows": 5636,
+  "valid_deteriorated_vs_v13_new": 475,
+  "valid_frr_new": 0.08427963094393187,
+  "new_law_fail_windows_vs_v13": 40,
+  "pointwise_jerk_fp_new": 357,
+  "pointwise_jerk_fp_old": 0,
+  "new_law_fail_counts": {
+    "pointwise_jerk": 357,
+    "intra_window_splice": 36,
+    "timestamp_integrity": 2,
+    "step_discontinuity": 1
+  },
+  "injected_spike": {
+    "20": [
+      865,
+      955
+    ],
+    "50": [
+      875,
+      955
+    ]
+  }
+}
+wrote /Users/timbo/S2S/experiments/detector_validity_6b4/wisdm_dev_eval_6b4.json

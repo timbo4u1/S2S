@@ -1,0 +1,3692 @@
+{
+ "3_7_0": {
+  "old": {
+   "tier": "GOLD",
+   "score": 79,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.2267,
+     "rms_measured_ms2": 1.5216,
+     "rms_predicted_ms2": 0.1864,
+     "gyro_accel_scale_ratio": 0.1225,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 61,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -1.8460144927536233,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 150.4,
+     "rms_jerk_ms3": 22.2,
+     "p95_jerk_ms3": 22.5,
+     "peak_jerk_normalized_ms3": 150.2,
+     "rms_jerk_normalized_ms3": 22.12635,
+     "p95_jerk_normalized_ms3": 22.5,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.6054,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 80,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.056,
+     "r_yz": 0.564,
+     "r_xz": 0.087,
+     "max_r": 0.564,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.564 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 4.99,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=4.99 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1083,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.108 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.9149,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.915 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "result": "SENSOR_LIVE: max_run=3 \u2264 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.019ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 41.9846,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 71,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.2267,
+     "rms_measured_ms2": 1.5216,
+     "rms_predicted_ms2": 0.1864,
+     "gyro_accel_scale_ratio": 0.1225,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 61,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -1.8460144927536233,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 150.4,
+     "rms_jerk_ms3": 22.2,
+     "p95_jerk_ms3": 22.5,
+     "peak_jerk_normalized_ms3": 150.2,
+     "rms_jerk_normalized_ms3": 22.12635,
+     "p95_jerk_normalized_ms3": 22.5,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.6054,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 80,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.056,
+     "r_yz": 0.564,
+     "r_xz": 0.087,
+     "max_r": 0.564,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.564 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1083,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.108 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.9149,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.915 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=3 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 6.264,
+     "best_jump_index": 184,
+     "jump_half_score": 2.65,
+     "jump_axes_consistent": 2,
+     "jump_half_index": 184,
+     "boundary_index": 160,
+     "axis": 1,
+     "score": 3.23,
+     "d_mavd_rel": 5.734,
+     "d_zcr": 0.29,
+     "half_score": 2.12,
+     "d_mavd_half": 2.446,
+     "d_zcr_half": 1.349,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 3.23 at sample 160 on axis 1 (d_mavd=5.73, d_zcr=0.29, rel_jump=6.26@184)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "result": "NO_SUSTAINED_STEP",
+     "status": "PASS"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 41.9846,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [],
+    "coverage_ratio": 1.0,
+    "tier_cap": null
+   }
+  }
+ },
+ "3_10_21": {
+  "old": {
+   "tier": "SILVER",
+   "score": 70,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.2496,
+     "rms_measured_ms2": 0.9458,
+     "rms_predicted_ms2": 0.1106,
+     "gyro_accel_scale_ratio": 0.117,
+     "violation": "GYRO_ACCEL_ANTI_CORRELATED",
+     "interpretation": "Physically impossible for rigid body \u2014 indicates independent generation",
+     "confidence": 10,
+     "status": "FAIL"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -1.0862318840579708,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 42.3,
+     "rms_jerk_ms3": 8.6,
+     "p95_jerk_ms3": 8.8,
+     "peak_jerk_normalized_ms3": 42.2,
+     "rms_jerk_normalized_ms3": 8.596542,
+     "p95_jerk_normalized_ms3": 8.8,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 9 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.2812,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 64,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.531,
+     "r_yz": 0.929,
+     "r_xz": 0.567,
+     "max_r": 0.929,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.929 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 0.61,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=0.61 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.0157,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.016 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.9815,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.981 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "result": "SENSOR_LIVE: max_run=3 \u2264 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.935ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 3.5294,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 64,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.2496,
+     "rms_measured_ms2": 0.9458,
+     "rms_predicted_ms2": 0.1106,
+     "gyro_accel_scale_ratio": 0.117,
+     "violation": "GYRO_ACCEL_ANTI_CORRELATED",
+     "interpretation": "Physically impossible for rigid body \u2014 indicates independent generation",
+     "confidence": 10,
+     "status": "FAIL"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -1.0862318840579708,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 42.3,
+     "rms_jerk_ms3": 8.6,
+     "p95_jerk_ms3": 8.8,
+     "peak_jerk_normalized_ms3": 42.2,
+     "rms_jerk_normalized_ms3": 8.596542,
+     "p95_jerk_normalized_ms3": 8.8,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 9 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.2812,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 64,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.531,
+     "r_yz": 0.929,
+     "r_xz": 0.567,
+     "max_r": 0.929,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.929 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.0157,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.016 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.9815,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.981 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=3 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 2.4,
+     "best_jump_index": 48,
+     "boundary_index": 168,
+     "axis": 1,
+     "score": 2.66,
+     "d_mavd_rel": 1.352,
+     "d_zcr": 0.161,
+     "half_score": 4.11,
+     "d_mavd_half": 3.22,
+     "d_zcr_half": 4.047,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.66 at sample 168 on axis 1 (d_mavd=1.35, d_zcr=0.16, rel_jump=2.40@48)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "result": "NO_SUSTAINED_STEP",
+     "status": "PASS"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 3.5294,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [],
+    "coverage_ratio": 1.0,
+    "tier_cap": null
+   }
+  }
+ },
+ "5_8_15": {
+  "old": {
+   "tier": "SILVER",
+   "score": 74,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.0893,
+     "rms_measured_ms2": 2.2784,
+     "rms_predicted_ms2": 0.2571,
+     "gyro_accel_scale_ratio": 0.1128,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 10.325724637681159,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 52.4,
+     "rms_jerk_ms3": 13.8,
+     "p95_jerk_ms3": 21.6,
+     "peak_jerk_normalized_ms3": 52.3,
+     "rms_jerk_normalized_ms3": 13.749271,
+     "p95_jerk_normalized_ms3": 21.6,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.575,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 78,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.575,
+     "r_yz": 0.57,
+     "r_xz": 0.77,
+     "max_r": 0.77,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.770 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 4.27,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=4.27 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.3007,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.301 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.655,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.655 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 2,
+     "threshold": 25,
+     "frozen_axis": 0,
+     "result": "SENSOR_LIVE: max_run=2 \u2264 25",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.002ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 18.1406,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 67,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.0893,
+     "rms_measured_ms2": 2.2784,
+     "rms_predicted_ms2": 0.2571,
+     "gyro_accel_scale_ratio": 0.1128,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 10.325724637681159,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 52.4,
+     "rms_jerk_ms3": 13.8,
+     "p95_jerk_ms3": 21.6,
+     "peak_jerk_normalized_ms3": 52.3,
+     "rms_jerk_normalized_ms3": 13.749271,
+     "p95_jerk_normalized_ms3": 21.6,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.575,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 78,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.575,
+     "r_yz": 0.57,
+     "r_xz": 0.77,
+     "max_r": 0.77,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.770 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.3007,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.301 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.655,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.655 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 2,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=2 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 8.875,
+     "best_jump_index": 136,
+     "jump_half_score": 5.0,
+     "jump_axes_consistent": 3,
+     "jump_half_index": 136,
+     "boundary_index": 120,
+     "axis": 1,
+     "score": 2.54,
+     "d_mavd_rel": 1.427,
+     "d_zcr": 0.065,
+     "half_score": 0.88,
+     "d_mavd_half": 0.861,
+     "d_zcr_half": 0.674,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.54 at sample 120 on axis 1 (d_mavd=1.43, d_zcr=0.06, rel_jump=8.87@136)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "skip": "HIGH_DYNAMICS_WINDOW: median activity 0.312 > 0.2 \u2014 level-shift evidence unreliable on active motion",
+     "status": "NOT_ASSESSED"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 18.1406,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [
+     "step_discontinuity"
+    ],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [
+     "step_discontinuity"
+    ],
+    "coverage_ratio": 0.9167,
+    "tier_cap": null
+   }
+  }
+ },
+ "6_4_32": {
+  "old": {
+   "tier": "SILVER",
+   "score": 65,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.0706,
+     "rms_measured_ms2": 1.3802,
+     "rms_predicted_ms2": 0.0349,
+     "gyro_accel_scale_ratio": 0.0253,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -0.38387681159420295,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 11.0,
+     "rms_jerk_ms3": 2.6,
+     "p95_jerk_ms3": 4.0,
+     "peak_jerk_normalized_ms3": 11.0,
+     "rms_jerk_normalized_ms3": 2.585714,
+     "p95_jerk_normalized_ms3": 4.0,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 4 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.4779,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 73,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.113,
+     "r_yz": 0.282,
+     "r_xz": 0.308,
+     "max_r": 0.308,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.308 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 0.63,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=0.63 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.3852,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.385 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.4961,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.496 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 3,
+     "threshold": 25,
+     "frozen_axis": 1,
+     "result": "SENSOR_LIVE: max_run=3 \u2264 25",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.030ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 3.8149,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 60,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.0706,
+     "rms_measured_ms2": 1.3802,
+     "rms_predicted_ms2": 0.0349,
+     "gyro_accel_scale_ratio": 0.0253,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -0.38387681159420295,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 11.0,
+     "rms_jerk_ms3": 2.6,
+     "p95_jerk_ms3": 4.0,
+     "peak_jerk_normalized_ms3": 11.0,
+     "rms_jerk_normalized_ms3": 2.585714,
+     "p95_jerk_normalized_ms3": 4.0,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 4 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.4779,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 73,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.113,
+     "r_yz": 0.282,
+     "r_xz": 0.308,
+     "max_r": 0.308,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.308 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.3852,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.385 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.4961,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.496 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=3 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 2.5,
+     "best_jump_index": 88,
+     "boundary_index": 56,
+     "axis": 0,
+     "score": 1.77,
+     "d_mavd_rel": 0.431,
+     "d_zcr": 0.419,
+     "half_score": 3.58,
+     "d_mavd_half": 2.151,
+     "d_zcr_half": 4.047,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.77 at sample 56 on axis 0 (d_mavd=0.43, d_zcr=0.42, rel_jump=2.50@88)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "result": "NO_SUSTAINED_STEP",
+     "status": "PASS"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 3.8149,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [],
+    "coverage_ratio": 1.0,
+    "tier_cap": null
+   }
+  }
+ },
+ "7_6_11": {
+  "old": {
+   "tier": "GOLD",
+   "score": 75,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.4048,
+     "rms_measured_ms2": 1.5859,
+     "rms_predicted_ms2": 0.4552,
+     "gyro_accel_scale_ratio": 0.2871,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 70,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -2.515036231884058,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 132.4,
+     "rms_jerk_ms3": 39.7,
+     "p95_jerk_ms3": 84.2,
+     "peak_jerk_normalized_ms3": 132.1,
+     "rms_jerk_normalized_ms3": 39.586529,
+     "p95_jerk_normalized_ms3": 84.1,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 84 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.3202,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 66,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.325,
+     "r_yz": 0.543,
+     "r_xz": 0.373,
+     "max_r": 0.543,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.543 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 6.66,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=6.66 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1145,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.114 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8666,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.867 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 2,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "result": "SENSOR_LIVE: max_run=2 \u2264 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.194ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 6.0515,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 74,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.4048,
+     "rms_measured_ms2": 1.5859,
+     "rms_predicted_ms2": 0.4552,
+     "gyro_accel_scale_ratio": 0.2871,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 70,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": -2.515036231884058,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 132.4,
+     "rms_jerk_ms3": 39.7,
+     "p95_jerk_ms3": 84.2,
+     "peak_jerk_normalized_ms3": 132.1,
+     "rms_jerk_normalized_ms3": 39.586529,
+     "p95_jerk_normalized_ms3": 84.1,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 84 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.3202,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 66,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.325,
+     "r_yz": 0.543,
+     "r_xz": 0.373,
+     "max_r": 0.543,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.543 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1145,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.114 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8666,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.867 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 2,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=2 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 3.349,
+     "best_jump_index": 48,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 216 with half_score=1.33 (s_mv=1.31, s_z=1.01, rel_jump=3.35) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+     "candidate": {
+      "score": 2.1045990552417897,
+      "axis": 0,
+      "boundary": 216,
+      "d_mavd": 0.6337271750805579,
+      "d_zcr": 0.4193548387096774,
+      "mavd_l": 0.14586255259467049,
+      "mavd_r": 0.2699859747545582,
+      "zcr_l": 0.03225806451612903,
+      "zcr_r": 0.45161290322580644,
+      "half_score": 1.33,
+      "d_mavd_half": 1.307,
+      "d_zcr_half": 1.012
+     },
+     "status": "NOT_ASSESSED"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "skip": "HIGH_DYNAMICS_WINDOW: median activity 0.569 > 0.2 \u2014 level-shift evidence unreliable on active motion",
+     "status": "NOT_ASSESSED"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 6.0515,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [
+     "intra_window_splice",
+     "step_discontinuity"
+    ],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [
+     "intra_window_splice",
+     "step_discontinuity"
+    ],
+    "coverage_ratio": 0.8333,
+    "tier_cap": null
+   }
+  }
+ },
+ "8_3_22": {
+  "old": {
+   "tier": "GOLD",
+   "score": 75,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.3055,
+     "rms_measured_ms2": 1.866,
+     "rms_predicted_ms2": 0.1723,
+     "gyro_accel_scale_ratio": 0.0923,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 65,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 1.203804347826087,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 74.5,
+     "rms_jerk_ms3": 12.8,
+     "p95_jerk_ms3": 24.8,
+     "peak_jerk_normalized_ms3": 74.4,
+     "rms_jerk_normalized_ms3": 12.754898,
+     "p95_jerk_normalized_ms3": 24.7,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 25 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.2141,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 60,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.962,
+     "r_yz": 0.87,
+     "r_xz": 0.831,
+     "max_r": 0.962,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.962 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 2.43,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=2.43 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1218,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.122 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8561,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.856 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 4,
+     "threshold": 25,
+     "frozen_axis": 1,
+     "result": "SENSOR_LIVE: max_run=4 \u2264 25",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.300ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 6.294,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 74,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.3055,
+     "rms_measured_ms2": 1.866,
+     "rms_predicted_ms2": 0.1723,
+     "gyro_accel_scale_ratio": 0.0923,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 65,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 1.203804347826087,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 74.5,
+     "rms_jerk_ms3": 12.8,
+     "p95_jerk_ms3": 24.8,
+     "peak_jerk_normalized_ms3": 74.4,
+     "rms_jerk_normalized_ms3": 12.754898,
+     "p95_jerk_normalized_ms3": 24.7,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 25 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.2141,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 60,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.962,
+     "r_yz": 0.87,
+     "r_xz": 0.831,
+     "max_r": 0.962,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.962 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1218,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.122 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8561,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.856 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 4,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=4 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 2.647,
+     "best_jump_index": 120,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 88 with half_score=1.03 (s_mv=1.61, s_z=0.34, rel_jump=2.65) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+     "candidate": {
+      "score": 3.1451612903225805,
+      "axis": 1,
+      "boundary": 88,
+      "d_mavd": 1.79104477611939,
+      "d_zcr": 0.25806451612903225,
+      "mavd_l": 0.06276297335203417,
+      "mavd_r": 0.26472650771388495,
+      "zcr_l": 0.2903225806451613,
+      "zcr_r": 0.03225806451612903,
+      "half_score": 1.03,
+      "d_mavd_half": 1.615,
+      "d_zcr_half": 0.337
+     },
+     "status": "NOT_ASSESSED"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "skip": "SUB_THRESHOLD_LEVEL_SHIFT: sustained 1.56 m/s^2 offset at sample 122 below 3.0 m/s^2 \u2014 indistinguishable from genuine postural shift on single-window evidence",
+     "candidate": {
+      "boundary_index": 122,
+      "axis": 2,
+      "offset_ms2": 1.559,
+      "edge_jump_ms2": 1.63
+     },
+     "status": "NOT_ASSESSED"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 6.294,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [
+     "intra_window_splice",
+     "step_discontinuity"
+    ],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [
+     "intra_window_splice",
+     "step_discontinuity"
+    ],
+    "coverage_ratio": 0.8333,
+    "tier_cap": null
+   }
+  }
+ },
+ "8_8_0": {
+  "old": {
+   "tier": "GOLD",
+   "score": 75,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.1471,
+     "rms_measured_ms2": 1.3548,
+     "rms_predicted_ms2": 0.1337,
+     "gyro_accel_scale_ratio": 0.0987,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 0.980072463768116,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 60.2,
+     "rms_jerk_ms3": 11.2,
+     "p95_jerk_ms3": 22.2,
+     "peak_jerk_normalized_ms3": 60.1,
+     "rms_jerk_normalized_ms3": 11.177705,
+     "p95_jerk_normalized_ms3": 22.1,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.4436,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 72,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.099,
+     "r_yz": 0.162,
+     "r_xz": 0.532,
+     "max_r": 0.532,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.532 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 1.77,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=1.77 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1163,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.116 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8281,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.828 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 3,
+     "threshold": 25,
+     "frozen_axis": 0,
+     "result": "SENSOR_LIVE: max_run=3 \u2264 25",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.056ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 9.5011,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 74,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": -0.1471,
+     "rms_measured_ms2": 1.3548,
+     "rms_predicted_ms2": 0.1337,
+     "gyro_accel_scale_ratio": 0.0987,
+     "note": "WEAK_KINEMATIC_COUPLING (near-static motion \u2014 valid)",
+     "confidence": 45,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 0.980072463768116,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 60.2,
+     "rms_jerk_ms3": 11.2,
+     "p95_jerk_ms3": 22.2,
+     "peak_jerk_normalized_ms3": 60.1,
+     "rms_jerk_normalized_ms3": 11.177705,
+     "p95_jerk_normalized_ms3": 22.1,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 22 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.4436,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 72,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.099,
+     "r_yz": 0.162,
+     "r_xz": 0.532,
+     "max_r": 0.532,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.532 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1163,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.116 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8281,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.828 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=3 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 4.467,
+     "best_jump_index": 104,
+     "skip": "AMBIGUOUS_SPLICE_CANDIDATE: boundary break at sample 96 with half_score=1.21 (s_mv=0.39, s_z=1.52, rel_jump=4.47) \u2014 consistent with a natural activity transition or sharp impact; single-window evidence cannot separate it from a recording splice",
+     "candidate": {
+      "score": 2.675509225155485,
+      "axis": 1,
+      "boundary": 96,
+      "d_mavd": 1.266595857673936,
+      "d_zcr": 0.22580645161290322,
+      "mavd_l": 0.08204768583450123,
+      "mavd_r": 0.24929873772790975,
+      "zcr_l": 0.03225806451612903,
+      "zcr_r": 0.25806451612903225,
+      "half_score": 1.21,
+      "d_mavd_half": 0.393,
+      "d_zcr_half": 1.518
+     },
+     "status": "NOT_ASSESSED"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "result": "NO_SUSTAINED_STEP",
+     "status": "PASS"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 9.5011,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [
+     "intra_window_splice"
+    ],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [
+     "intra_window_splice"
+    ],
+    "coverage_ratio": 0.9167,
+    "tier_cap": null
+   }
+  }
+ },
+ "9_7_38": {
+  "old": {
+   "tier": "GOLD",
+   "score": 78,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.5395,
+     "rms_measured_ms2": 1.5615,
+     "rms_predicted_ms2": 0.3682,
+     "gyro_accel_scale_ratio": 0.2358,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 76,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 0.9778985507246376,
+     "micro_spike_windows": 2,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 149.7,
+     "rms_jerk_ms3": 25.9,
+     "p95_jerk_ms3": 9.0,
+     "peak_jerk_normalized_ms3": 149.4,
+     "rms_jerk_normalized_ms3": 25.854315,
+     "p95_jerk_normalized_ms3": 9.0,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 9 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.7241,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 86,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.097,
+     "r_yz": 0.244,
+     "r_xz": 0.208,
+     "max_r": 0.244,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.244 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 3.19,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=3.19 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1652,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.165 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8404,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.840 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "result": "SENSOR_LIVE: max_run=3 \u2264 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.120ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 22.6896,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 71,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.5395,
+     "rms_measured_ms2": 1.5615,
+     "rms_predicted_ms2": 0.3682,
+     "gyro_accel_scale_ratio": 0.2358,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 76,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 0.9778985507246376,
+     "micro_spike_windows": 2,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 149.7,
+     "rms_jerk_ms3": 25.9,
+     "p95_jerk_ms3": 9.0,
+     "peak_jerk_normalized_ms3": 149.4,
+     "rms_jerk_normalized_ms3": 25.854315,
+     "p95_jerk_normalized_ms3": 9.0,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 9 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.7241,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 86,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.097,
+     "r_yz": 0.244,
+     "r_xz": 0.208,
+     "max_r": 0.244,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.244 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1652,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.165 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.8404,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.840 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 3,
+     "threshold": 10,
+     "frozen_axis": 1,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=3 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 6.222,
+     "best_jump_index": 120,
+     "jump_half_score": 3.62,
+     "jump_axes_consistent": 3,
+     "jump_half_index": 120,
+     "boundary_index": 48,
+     "axis": 2,
+     "score": 1.41,
+     "d_mavd_rel": 0.606,
+     "d_zcr": 0.161,
+     "half_score": 4.07,
+     "d_mavd_half": 30.639,
+     "d_zcr_half": 2.361,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 1.41 at sample 48 on axis 2 (d_mavd=0.61, d_zcr=0.16, rel_jump=6.22@120)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "skip": "SUB_THRESHOLD_LEVEL_SHIFT: sustained 1.34 m/s^2 offset at sample 29 below 3.0 m/s^2 \u2014 indistinguishable from genuine postural shift on single-window evidence",
+     "candidate": {
+      "boundary_index": 29,
+      "axis": 1,
+      "offset_ms2": 1.342,
+      "edge_jump_ms2": 1.641
+     },
+     "status": "NOT_ASSESSED"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 22.6896,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [
+     "step_discontinuity"
+    ],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [
+     "step_discontinuity"
+    ],
+    "coverage_ratio": 0.9167,
+    "tier_cap": null
+   }
+  }
+ },
+ "9_8_34": {
+  "old": {
+   "tier": "GOLD",
+   "score": 82,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.419,
+     "rms_measured_ms2": 1.6885,
+     "rms_predicted_ms2": 0.1894,
+     "gyro_accel_scale_ratio": 0.1122,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 70,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 2.9755434782608696,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 64.2,
+     "rms_jerk_ms3": 8.4,
+     "p95_jerk_ms3": 8.3,
+     "peak_jerk_normalized_ms3": 64.1,
+     "rms_jerk_normalized_ms3": 8.36706,
+     "p95_jerk_normalized_ms3": 8.3,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 8 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.9512,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 97,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.508,
+     "r_yz": 0.57,
+     "r_xz": 0.37,
+     "max_r": 0.57,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.570 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "|a_i - a_{i-1}| / dt <= human_limit",
+     "hz": 50.0,
+     "max_delta_ms2": 3.63,
+     "max_allowed_ms2": 199.89,
+     "spike_count": 0,
+     "result": "NO_SPIKES: max_delta=3.63 <= 199.89",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1065,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.106 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.7886,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.789 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical \u2264 10",
+     "physics": "MEMS ADC noise floor \u2265 0.001 m/s\u00b2 \u2014 zero variance = hardware fault",
+     "max_consecutive_identical": 2,
+     "threshold": 25,
+     "frozen_axis": 0,
+     "result": "SENSOR_LIVE: max_run=2 \u2264 25",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "intra_window_splice",
+     "result": "SPLICE_CLEAN:diff=0.072ms2",
+     "conf": 75,
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 66.2468,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   }
+  },
+  "new": {
+   "tier": "SILVER",
+   "score": 74,
+   "details": {
+    "inter_window_continuity": {
+     "law": "Inter_Window_Continuity",
+     "equation": "|accel_delta| <= V_max * dt * scale",
+     "physical_meaning": "Human limb cannot teleport between consecutive windows",
+     "info": "FIRST_WINDOW_INITIALIZED",
+     "status": "NOT_ASSESSED"
+    },
+    "newton_second_law": {
+     "law": "Newton_Second_Law",
+     "skip": "MISSING_IMU_OR_EMG",
+     "required": [
+      "imu_raw",
+      "emg_raw"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "resonance_frequency": {
+     "law": "Resonance_Frequency",
+     "segment": "waist",
+     "skip": "SEGMENT_NOT_CALIBRATED:waist",
+     "status": "NOT_ASSESSED"
+    },
+    "rigid_body_kinematics": {
+     "law": "Rigid_Body_Kinematics",
+     "equation": "a=alpha*r+omega^2*r",
+     "sensor_offset_m": 0.05,
+     "physical_meaning": "Gyro angular velocity must predict accelerometer via rigid body mechanics",
+     "dt_s": 0.019989,
+     "pearson_r_measured_vs_predicted": 0.419,
+     "rms_measured_ms2": 1.6885,
+     "rms_predicted_ms2": 0.1894,
+     "gyro_accel_scale_ratio": 0.1122,
+     "result": "RIGID_BODY_KINEMATICS_CONSISTENT",
+     "confidence": 70,
+     "status": "PASS"
+    },
+    "jerk_bounds": {
+     "law": "Motor_Control_Jerk",
+     "equation": "d3x/dt3 <= 500 m/s3",
+     "reference": "Flash & Hogan (1985) minimum-jerk model",
+     "implementation": "Signal smoothed with w=7 window BEFORE differentiation to separate motion from sensor noise",
+     "sample_rate_hz": 50.0,
+     "rate_normalization_factor": 1.0,
+     "gravity_removed_m_s2": 2.9755434782608696,
+     "window_samples": 128,
+     "n_windows": 6,
+     "peak_jerk_ms3": 64.2,
+     "rms_jerk_ms3": 8.4,
+     "p95_jerk_ms3": 8.3,
+     "peak_jerk_normalized_ms3": 64.1,
+     "rms_jerk_normalized_ms3": 8.36706,
+     "p95_jerk_normalized_ms3": 8.3,
+     "human_limit_ms3": 500.0,
+     "normalization_note": "raw jerk divided by (hz/50)^3 to compare at any sample rate to 50Hz baseline",
+     "smooth_window_samples": 7,
+     "result": "JERK_WITHIN_HUMAN_MOTOR_CONTROL: 8 m/s\u00b3",
+     "confidence": 92,
+     "status": "PASS"
+    },
+    "imu_internal_consistency": {
+     "law": "IMU_Internal_Consistency",
+     "equation": "Var(accel) co-varies with Var(gyro)",
+     "physical_meaning": "Same motion event causes both angular velocity and linear acceleration",
+     "pearson_r_var_coupling": 0.9512,
+     "expected_r_range": [
+      0.1,
+      1.0
+     ],
+     "result": "IMU_INTERNALLY_CONSISTENT",
+     "confidence": 97,
+     "status": "PASS"
+    },
+    "cross_axis_cohesion": {
+     "law": "Cross_Axis_Cohesion",
+     "equation": "max(r_xy, r_yz, r_xz) > 0.15",
+     "description": "Human motion couples IMU axes via bone/muscle constraints",
+     "r_xy": 0.508,
+     "r_yz": 0.57,
+     "r_xz": 0.37,
+     "max_r": 0.57,
+     "threshold": 0.115,
+     "result": "COHESION_CONFIRMED: max_r=0.570 > 0.115",
+     "status": "PASS"
+    },
+    "pointwise_jerk": {
+     "law": "Pointwise_Jerk",
+     "equation": "impulsive |a_i - rolling_median| > robust threshold",
+     "implementation": "v1.4 robust median/MAD impulse detector",
+     "spike_count": 0,
+     "worst_deviation_ms2": 0.0,
+     "worst_axis": null,
+     "worst_index": null,
+     "threshold_floor_ms2": 15.0,
+     "result": "NO_IMPULSIVE_SPIKES",
+     "status": "PASS"
+    },
+    "spectral_flatness": {
+     "law": "Spectral_Flatness",
+     "equation": "geometric_mean(PSD)/arithmetic_mean(PSD)",
+     "flatness": 0.1065,
+     "threshold": 0.54,
+     "result": "STRUCTURED_SPECTRUM: flatness=0.106 < 0.54",
+     "status": "PASS"
+    },
+    "temporal_autocorrelation": {
+     "law": "Temporal_Autocorrelation",
+     "equation": "ACF[lag=1] > 0.20",
+     "physics": "Neuromuscular time constant >100ms \u2014 persistent motion structure at any Hz",
+     "acf1": 0.7886,
+     "threshold": 0.2,
+     "gaussian_3sigma_n256": 0.19,
+     "result": "TEMPORAL_COHERENCE: ACF[1]=0.789 > 0.2",
+     "status": "PASS"
+    },
+    "sensor_freeze": {
+     "law": "Sensor_Freeze",
+     "equation": "max_consecutive_identical > 10 (uniform)",
+     "implementation": "v1.4 state-aware freeze/stillness",
+     "max_consecutive_identical": 2,
+     "threshold": 10,
+     "frozen_axis": 0,
+     "window_constant_fraction": 0.0039,
+     "result": "SENSOR_LIVE: max_run=2 <= 10",
+     "status": "PASS"
+    },
+    "powerline_interference": {
+     "law": "powerline_interference",
+     "result": "",
+     "conf": 0,
+     "skip": "HZ_TOO_LOW",
+     "status": "NOT_ASSESSED"
+    },
+    "intra_window_splice": {
+     "law": "Intra_Window_Splice",
+     "equation": "boundary |\u0394mavd|+|\u0394zcr| statistical break",
+     "implementation": "v1.4 adjacent-window mavd/zcr break",
+     "best_rel_jump": 10.8,
+     "best_jump_index": 112,
+     "jump_half_score": 2.81,
+     "jump_axes_consistent": 2,
+     "jump_half_index": 112,
+     "boundary_index": 88,
+     "axis": 1,
+     "score": 2.98,
+     "d_mavd_rel": 1.884,
+     "d_zcr": 0.194,
+     "half_score": 0.64,
+     "d_mavd_half": 0.831,
+     "d_zcr_half": 0.337,
+     "violation": "STATISTICAL_SPLICE: boundary statistical break score 2.98 at sample 88 on axis 1 (d_mavd=1.88, d_zcr=0.19, rel_jump=10.80@112)",
+     "status": "FAIL"
+    },
+    "step_discontinuity": {
+     "law": "Step_Discontinuity",
+     "equation": "abrupt diff-outlier && sustained level offset",
+     "implementation": "v1.4 diff-outlier + persistence step detector",
+     "result": "NO_SUSTAINED_STEP",
+     "status": "PASS"
+    },
+    "timestamp_integrity": {
+     "law": "Timestamp_Integrity",
+     "equation": "uniform monotonic timestamps; gaps >=3 flagged",
+     "implementation": "v1.4 intra-window timestamp audit",
+     "median_dt_ns": 19989014,
+     "cv_dt": 0.0,
+     "robust_dt_sigma_rel": 0.0,
+     "max_dt_deviation": 0.0,
+     "max_missing_samples": 0,
+     "gap_index": null,
+     "result": "TIMESTAMPS_REGULAR",
+     "status": "PASS"
+    },
+    "innovation_kurtosis": {
+     "excess_kurtosis": 66.2468,
+     "threshold": 0.63,
+     "reason": "PASS",
+     "law": "innovation_kurtosis",
+     "status": "PASS"
+    },
+    "ballistocardiography": {
+     "law": "Ballistocardiography",
+     "skip": "MISSING_IMU_OR_PPG_CERT",
+     "required": [
+      "imu_raw",
+      "ppg_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    },
+    "joule_heating": {
+     "law": "Joule_Heating",
+     "skip": "MISSING_EMG_OR_THERMAL_CERT",
+     "required": [
+      "emg_cert",
+      "thermal_cert"
+     ],
+     "status": "NOT_ASSESSED"
+    }
+   },
+   "coverage": {
+    "core_required": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_assessed": [
+     "cross_axis_cohesion",
+     "imu_internal_consistency",
+     "innovation_kurtosis",
+     "intra_window_splice",
+     "jerk_bounds",
+     "pointwise_jerk",
+     "rigid_body_kinematics",
+     "sensor_freeze",
+     "spectral_flatness",
+     "step_discontinuity",
+     "temporal_autocorrelation",
+     "timestamp_integrity"
+    ],
+    "core_missing": [],
+    "core_evidence_missing": [],
+    "scope_limited_not_assessed": [],
+    "coverage_ratio": 1.0,
+    "tier_cap": null
+   }
+  }
+ }
+}
