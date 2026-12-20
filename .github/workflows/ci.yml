@@ -313,6 +313,6 @@ jobs:
           python - <<'PY'
           import json
           assert json.load(open('/tmp/adm_v.json'))['all_passed']
-          assert json.load(open('/tmp/adm_i.json'))['episodes'] == 6
+          assert json.load(open('/tmp/adm_i.json'))['n_episodes'] == 6
           print('installed s2s-admission e2e OK')
           PY

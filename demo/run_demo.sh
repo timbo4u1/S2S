@@ -11,8 +11,13 @@ mkdir -p "$OUT"
 python -m s2s_admission inspect  --profile synthetic -o "$OUT/inspect.json"
 python -m s2s_admission assess   --profile synthetic -o "$OUT/assess.json"
 for r in r1 r2 r3; do
+  case "$r" in
+    r1) f=r1_unit_agnostic ;;
+    r2) f=r2_synchronized_camera ;;
+    r3) f=r3_no_stale ;;
+  esac
   python -m s2s_admission validate "$r" --profile synthetic \
-      -o "$OUT/validation_$r.json"
+      -o "$OUT/validation_${f}.json"
 done
 python -m s2s_admission manifest r1 --profile synthetic \
     -o "$OUT/manifest_r1.json"
