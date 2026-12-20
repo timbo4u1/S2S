@@ -1,0 +1,286 @@
+{
+ "audit_version": "s2s.public_artifact_audit.v1",
+ "files": [
+  {
+   "bytes": 10918,
+   "file": ".github/workflows/ci.yml",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "\\.h5\\b",
+    "\\.tfrecord"
+   ],
+   "sha256": "41663c6db31d00520c193726705ad1e4d7dfbe3817503f87a458be5312fd6877"
+  },
+  {
+   "bytes": 1336,
+   "file": "CHANGELOG.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "41d9a4c6b3f61af8c4109c7851e4bc859cd8273fbecb5ac7c8a063289c7918a4"
+  },
+  {
+   "bytes": 531,
+   "file": "CITATION.cff",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "5fa14649811129431a25558838c2546991f8db9f30ec9e699feadc865e3c2252"
+  },
+  {
+   "bytes": 2072,
+   "file": "CONTRIBUTING.md",
+   "forbidden_pattern_hits": [
+    "timbo",
+    "secret"
+   ],
+   "sha256": "312ef5b670d92264054d5d46d30c2ad019fce09c979dbfa7bcdfd54ac7596e40"
+  },
+  {
+   "bytes": 6968,
+   "file": "README.md",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "e9d41fd7df1053be757d0745aadec0e68920c7ac880e9485405de0feb976a5ef"
+  },
+  {
+   "bytes": 1170,
+   "file": "SECURITY.md",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "767fbc7f9d9cfd30530889d08c29132b87d8fc2ee0d5a857908c89759aa9d4b3"
+  },
+  {
+   "bytes": 2893,
+   "file": "demo/WALKTHROUGH.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "9ce57f83b02e6ae5e8165db78a0bc3974cb4f68c847a4491ae0009cbd8a3c844"
+  },
+  {
+   "bytes": 4254,
+   "file": "demo/manifest_r1.json",
+   "forbidden_pattern_hits": [],
+   "sha256": "ec6c680933cd842c194e1a36ee0fe5497d7d8d7345bb74ae0a0610a447c9f6ad"
+  },
+  {
+   "bytes": 869,
+   "file": "demo/run_demo.sh",
+   "forbidden_pattern_hits": [],
+   "sha256": "649350b68260d04a29e8e26a54953af53400b455b1d1528e86b9539efb9c8119"
+  },
+  {
+   "bytes": 1627,
+   "file": "demo/transcript.txt",
+   "forbidden_pattern_hits": [],
+   "sha256": "5721a014fdd68d8f9811484090983d42f9eba80df49edf22f78075c7847e56b1"
+  },
+  {
+   "bytes": 738,
+   "file": "docs/index.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "36376d6f1be46356634616cd7d2b7153fe772b80929958fc991580cdc5c4cf1f"
+  },
+  {
+   "bytes": 3608,
+   "file": "docs/product/ARCHITECTURE.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "0cc2f202100164471398190dac6442b28aad2a11715d7959328268e808416b14"
+  },
+  {
+   "bytes": 2511,
+   "file": "docs/product/DROID_ADMISSION_MVP.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "769bfe8ecdc6a1aa2635961756445a35c0a7e605660c0f26947c465949f3b30c"
+  },
+  {
+   "bytes": 2329,
+   "file": "docs/product/S2S_DEVELOPER_DISCOVERY_PLAN_8_2_4.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "a85704587cf6097bf9b6efdcfa3d82f7d77381ac9a0eef5ae8c0d7008aab5012"
+  },
+  {
+   "bytes": 2104,
+   "file": "docs/product/S2S_PUBLIC_CLAIMS_AUDIT_8_2_4.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "e5e1c63523b32214302d74b3f402d358122beb9cba3cd21802f199cde07dbc4e"
+  },
+  {
+   "bytes": 2809,
+   "file": "docs/product/S2S_PUBLIC_DATA_AND_LICENSE_AUDIT_8_2_4.md",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "timbo",
+    "droid_raw_pilot",
+    "droid_data",
+    "\\.h5\\b",
+    "\\.tfrecord",
+    "secret",
+    "token"
+   ],
+   "sha256": "dd9f7addaa003ad6c68d577f8cd01cbc61b136082d3e142534ca46a88a4d96f6"
+  },
+  {
+   "bytes": 1794,
+   "file": "docs/product/S2S_PUBLIC_MVP_READINESS_8_2_4.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "1127fe8f81ec5ad2d10483d7302eb9766bec831348f356494d69da3cafc31d68"
+  },
+  {
+   "bytes": 2088,
+   "file": "docs/product/S2S_PUBLIC_POSITIONING_8_2_4.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "4a7f094bf0bc407f38e35cc650d74a2a783bab545a3b0deab911d43865878cb3"
+  },
+  {
+   "bytes": 2770,
+   "file": "docs/product/S2S_PYPI_RELEASE_READINESS_8_2_4.md",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "\\.h5\\b",
+    "\\.tfrecord",
+    "token"
+   ],
+   "sha256": "96558c15c96ec3ada1a2e6ed48bf34539d7e9baf8d836ca0d5e2029e393ab5df"
+  },
+  {
+   "bytes": 2087,
+   "file": "docs/product/SUPPORTED_DATASETS_AND_LIMITATIONS.md",
+   "forbidden_pattern_hits": [],
+   "sha256": "4134ee6ae9c755ad8de926ae310bb2ec64d98ed6b49971e8d13eac2ac95dd7b5"
+  },
+  {
+   "bytes": 8058,
+   "file": "profiles/synthetic_profile/profile.json",
+   "forbidden_pattern_hits": [],
+   "sha256": "c4bd6f59e1b340bcd1c66ef5eb5400d967713c0160f89886cdead8cb02eff226"
+  },
+  {
+   "bytes": 800,
+   "file": "profiles/synthetic_profile/requirements/r1_unit_agnostic.json",
+   "forbidden_pattern_hits": [],
+   "sha256": "69ecb836168534a8f073af4c9eb4d9949ef1d3e528e65399ea8999973053d1b0"
+  },
+  {
+   "bytes": 769,
+   "file": "profiles/synthetic_profile/requirements/r2_synchronized_camera.json",
+   "forbidden_pattern_hits": [],
+   "sha256": "879f51a7e5be0c0be4fab04a48b7e3a770a3cca112ec80ccd9f09b7850744ce3"
+  },
+  {
+   "bytes": 773,
+   "file": "profiles/synthetic_profile/requirements/r3_no_stale.json",
+   "forbidden_pattern_hits": [],
+   "sha256": "124e0e9cb630123e0c898171774c9a43b719c2ef434783d4d8bb08b592f6aaa4"
+  },
+  {
+   "bytes": 665,
+   "file": "s2s_admission/__init__.py",
+   "forbidden_pattern_hits": [],
+   "sha256": "3210eb215354d83d92e8208c89672c8deb307f1039db478c27b051ba2868088f"
+  },
+  {
+   "bytes": 30,
+   "file": "s2s_admission/__main__.py",
+   "forbidden_pattern_hits": [],
+   "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+  },
+  {
+   "bytes": 4815,
+   "file": "s2s_admission/cli.py",
+   "forbidden_pattern_hits": [],
+   "sha256": "1d7cfe2930900d915f4087d7c37a8f116eea24d7acd22187a0c6825a445597f3"
+  },
+  {
+   "bytes": 17021,
+   "file": "s2s_admission/core.py",
+   "forbidden_pattern_hits": [],
+   "sha256": "2f9adad7524fba03d4db7dca5a7fd4318fcab29525acb2c86de10e6941b33f0e"
+  },
+  {
+   "bytes": 8003,
+   "file": "tests/test_admission_mvp.py",
+   "forbidden_pattern_hits": [],
+   "sha256": "32863d36fce5ba36f5dc2f49d2855db8bc55db8d46e4ae0de9433d16173cf1a6"
+  }
+ ],
+ "files_with_hits": [
+  {
+   "bytes": 10918,
+   "file": ".github/workflows/ci.yml",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "\\.h5\\b",
+    "\\.tfrecord"
+   ],
+   "sha256": "41663c6db31d00520c193726705ad1e4d7dfbe3817503f87a458be5312fd6877"
+  },
+  {
+   "bytes": 531,
+   "file": "CITATION.cff",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "5fa14649811129431a25558838c2546991f8db9f30ec9e699feadc865e3c2252"
+  },
+  {
+   "bytes": 2072,
+   "file": "CONTRIBUTING.md",
+   "forbidden_pattern_hits": [
+    "timbo",
+    "secret"
+   ],
+   "sha256": "312ef5b670d92264054d5d46d30c2ad019fce09c979dbfa7bcdfd54ac7596e40"
+  },
+  {
+   "bytes": 6968,
+   "file": "README.md",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "e9d41fd7df1053be757d0745aadec0e68920c7ac880e9485405de0feb976a5ef"
+  },
+  {
+   "bytes": 1170,
+   "file": "SECURITY.md",
+   "forbidden_pattern_hits": [
+    "timbo"
+   ],
+   "sha256": "767fbc7f9d9cfd30530889d08c29132b87d8fc2ee0d5a857908c89759aa9d4b3"
+  },
+  {
+   "bytes": 2809,
+   "file": "docs/product/S2S_PUBLIC_DATA_AND_LICENSE_AUDIT_8_2_4.md",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "timbo",
+    "droid_raw_pilot",
+    "droid_data",
+    "\\.h5\\b",
+    "\\.tfrecord",
+    "secret",
+    "token"
+   ],
+   "sha256": "dd9f7addaa003ad6c68d577f8cd01cbc61b136082d3e142534ca46a88a4d96f6"
+  },
+  {
+   "bytes": 2770,
+   "file": "docs/product/S2S_PYPI_RELEASE_READINESS_8_2_4.md",
+   "forbidden_pattern_hits": [
+    "/Users/",
+    "\\.h5\\b",
+    "\\.tfrecord",
+    "token"
+   ],
+   "sha256": "96558c15c96ec3ada1a2e6ed48bf34539d7e9baf8d836ca0d5e2029e393ab5df"
+  }
+ ],
+ "milestone": "8.2.4",
+ "n_files_scanned": 29,
+ "review_notes": [
+  "ci.yml hits are the wheel-contents guard's own forbidden-pattern strings (.h5/.tfrecord//Users) \u2014 intentional negative checks, not data",
+  "CITATION.cff/README/CONTRIBUTING/SECURITY 'timbo' hits are the public github.com/timbo4u1 repository URL/owner name \u2014 already public",
+  "CONTRIBUTING/SECURITY 'secret/token' hits are policy prose ('no secrets', 'PyPI tokens') \u2014 no actual secrets",
+  "Audit/readiness docs list excluded path patterns (/Users/, droid_data) as categories \u2014 descriptive text, no real paths or data"
+ ],
+ "verdict": "CLEAN_AFTER_REVIEW"
+}

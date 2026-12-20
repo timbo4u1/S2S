@@ -1,0 +1,40 @@
+# Changelog
+
+## Unreleased — public admission MVP integration
+
+### Added
+- `s2s_admission` package: evidence-gated, experiment-specific dataset
+  admission (`python -m s2s_admission` with `inspect`, `assess`,
+  `validate`, `manifest`, `verify`). Public port of the internally
+  validated 8.2.2 MVP (`s2s.dataset_admission.v1`) generalized to the
+  `s2s.profile.v1` profile format. Stdlib only, Python 3.9+.
+- Bundled synthetic demo profile (`admission-dist/s2s_admission/profiles/synthetic_profile/`) with
+  6 episodes, 3 requirements documents, and content files — exercises
+  ADMISSIBLE / CONDITIONAL / INADMISSIBLE / BLOCKED_NOT_ESTABLISHED.
+- Public admission test suite (`tests/test_admission_mvp.py`, 18 tests).
+- Product docs: architecture, DROID case study, supported-datasets
+  limitations, positioning/readiness/claims/license/discovery notes.
+- `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff`.
+
+- `admission-dist/`: standalone `s2s-admission` 0.1.0 distribution
+  (wheel + sdist, console script `s2s-admission`, bundled synthetic
+  profile, stdlib only). Release candidate — not yet on PyPI.
+- `.github/workflows/release-admission.yml`: PyPI Trusted Publishing
+  (OIDC) proposal; inert until owner configures publisher + environment.
+- `admission-dist-packaging` CI job: dist build, twine check, wheel
+  audit, clean-venv install + synthetic e2e.
+- Docs: installation guide, packaging audit, PyPI release-candidate
+  report, SHA-256 inventory (milestone 8.2.5).
+
+### Notes
+- `s2s-admission` is **not** part of the `s2s-certify` PyPI
+  distribution; install it separately from `admission-dist/` or, once
+  published, `pip install s2s-admission`.
+- DROID pilot artifacts are not redistributed; see
+  `docs/product/DROID_ADMISSION_MVP.md` for aggregate results.
+
+## 1.8.0 — 2026-09
+
+- Physics certification pipeline (`s2s-certify`, `s2s-refinery`),
+  domain classifier, dataset adapters, benchmarks. See GitHub
+  releases and Zenodo DOI 10.5281/zenodo.22912004.

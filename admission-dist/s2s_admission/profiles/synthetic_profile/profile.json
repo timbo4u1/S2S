@@ -1,0 +1,332 @@
+{
+ "action_contract": {
+  "dim": 8,
+  "reference_frame": "UNKNOWN",
+  "semantics": "synthetic joint-space commands (6 joints + 2 aux)",
+  "units": "UNKNOWN"
+ },
+ "adapter_version": "s2s.synthetic_adapter.v1",
+ "dataset_id": "s2s_synthetic_demo_v1",
+ "episodes": [
+  {
+   "content_path": "content/syn-ep-000.bin",
+   "content_sha256": "097f0d0fc9e05144074c12a5cd8c616cdd9d83df51b427590e55c423cb77b7ef",
+   "eligibility": {
+    "reasons": [],
+    "restrictions": [],
+    "verdict": "ADMISSIBLE"
+   },
+   "episode_index": 0,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 8,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-000",
+     "n_steps": 120,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": true
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 120,
+   "record_id": "syn-ep-000",
+   "selection_preference": {
+    "key": [
+     0,
+     0.0,
+     -120,
+     0
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-000"
+  },
+  {
+   "content_path": "content/syn-ep-001.bin",
+   "content_sha256": "cc9d031feedc7baa2b8e0ce2821d67adfc3a10877f0c8fca651b151ae1bd5e82",
+   "eligibility": {
+    "reasons": [
+     "warning_findings_acknowledged"
+    ],
+    "restrictions": [
+     "3D WARNING findings present: SENSOR_STALE_SEGMENT@SEGMENT; stale/sensor-hold segments possible \u2014 retain with sensitivity analysis"
+    ],
+    "verdict": "CONDITIONAL"
+   },
+   "episode_index": 1,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 8,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-001",
+     "n_steps": 95,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": true
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 95,
+   "record_id": "syn-ep-001",
+   "selection_preference": {
+    "key": [
+     1,
+     0.1,
+     -95,
+     1
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-001"
+  },
+  {
+   "content_path": "content/syn-ep-002.bin",
+   "content_sha256": "13d5337429a708ff67f090db3755103cd782c42674aa0bcca1e5822cf39af853",
+   "eligibility": {
+    "reasons": [
+     "warning_findings_acknowledged"
+    ],
+    "restrictions": [
+     "3D WARNING findings present: CAMERA_TIMESTAMP_GAP@SEGMENT; timestamp gaps possible \u2014 retain with sensitivity analysis"
+    ],
+    "verdict": "CONDITIONAL"
+   },
+   "episode_index": 2,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 8,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-002",
+     "n_steps": 140,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": true
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 140,
+   "record_id": "syn-ep-002",
+   "selection_preference": {
+    "key": [
+     1,
+     0.2,
+     -140,
+     2
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-002"
+  },
+  {
+   "content_path": "content/syn-ep-003.bin",
+   "content_sha256": "c6aa2b27b6d959fe30151501a82b4cd6fd80e971197ff9fe2a60fbaf595a0add",
+   "eligibility": {
+    "reasons": [
+     "RAW_UNAVAILABLE_or_unverified_pair"
+    ],
+    "restrictions": [],
+    "verdict": "INADMISSIBLE"
+   },
+   "episode_index": 3,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 8,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-003",
+     "n_steps": 0,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": false
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 0,
+   "record_id": "syn-ep-003",
+   "selection_preference": {
+    "key": [
+     2,
+     0.30000000000000004,
+     0,
+     3
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-003"
+  },
+  {
+   "content_path": "content/syn-ep-004.bin",
+   "content_sha256": "5d152f6c1d1be41e22fbb3dbe56fc187c3c732f3a123cb42daabde981b54174a",
+   "eligibility": {
+    "reasons": [
+     "action_schema_or_step_mismatch"
+    ],
+    "restrictions": [],
+    "verdict": "INADMISSIBLE"
+   },
+   "episode_index": 4,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 6,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-004",
+     "n_steps": 60,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": true
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 60,
+   "record_id": "syn-ep-004",
+   "selection_preference": {
+    "key": [
+     2,
+     0.4,
+     -60,
+     4
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-004"
+  },
+  {
+   "content_path": "content/syn-ep-005.bin",
+   "content_sha256": "13932fb5c585ea0ab3512de3e71a7db35f8a782793ee14fdfeedcdc974732489",
+   "eligibility": {
+    "reasons": [],
+    "restrictions": [],
+    "verdict": "ADMISSIBLE"
+   },
+   "episode_index": 5,
+   "evidence": {
+    "action_integrity": {
+     "all_finite": true,
+     "dim": 8,
+     "reference_frame": "UNKNOWN",
+     "units": "UNKNOWN"
+    },
+    "evidence_schema": "s2s.evidence_record.v1",
+    "metadata": {
+     "embodiment": "UNKNOWN"
+    },
+    "observation_integrity": {
+     "all_finite": true
+    },
+    "provenance": {
+     "dataset_record_id": "syn-ep-005",
+     "n_steps": 200,
+     "source_package": "synthetic-demo-v1",
+     "verified_pair": true
+    },
+    "temporal": {
+     "camera_sync": "NOT_ASSESSED",
+     "images_in_bc_pipeline": "EXCLUDED_UNSYNCED",
+     "rlds_timestamps": "ABSENT"
+    }
+   },
+   "n_steps": 200,
+   "record_id": "syn-ep-005",
+   "selection_preference": {
+    "key": [
+     0,
+     0.5,
+     -200,
+     5
+    ]
+   },
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-005"
+  }
+ ],
+ "identity": {
+  "description": "Synthetic demonstration dataset \u2014 6 fabricated episodes exercising every admission verdict. NOT real robot data.",
+  "source": "synthetic://s2s-demo/v1"
+ },
+ "known_limitations": [
+  "Synthetic data \u2014 demonstrates workflow mechanics only, no physical validity",
+  "Action units and reference frame UNKNOWN by design",
+  "No timestamps; camera synchronization NOT_ASSESSED",
+  "Eligibility verdicts are adapter-declared for demonstration"
+ ],
+ "metadata": {
+  "embodiment": "UNKNOWN",
+  "outcome_flags": "synthetic collection flags only"
+ },
+ "modalities": {
+  "camera": "EXCLUDED_UNSYNCED",
+  "state_action": "PRESENT"
+ },
+ "observation_contract": {
+  "primary": "synthetic_state_vector"
+ },
+ "profile_version": "s2s.profile.v1",
+ "temporal": {
+  "camera_sync": "NOT_ASSESSED",
+  "timestamps": "ABSENT"
+ }
+}
