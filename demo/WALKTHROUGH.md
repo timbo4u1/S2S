@@ -1,13 +1,13 @@
 # S2S Admission — Synthetic Demo Walkthrough
 
-One-page guide to the public MVP demo. Everything runs from a repo
-checkout with **Python 3.9+ stdlib only** — no installs, no datasets.
+One-page guide to the public MVP demo. Everything runs with
+**Python 3.9+ stdlib only** — no datasets, no external dependencies.
 
 ## 1. Inspect the profile
 
 ```bash
-python -m s2s_admission inspect \
-  --profile profiles/synthetic_profile/profile.json
+pip install -e ./admission-dist   # or run from admission-dist/ without installing
+s2s-admission inspect --profile synthetic
 ```
 
 Shows dataset identity, 6 episodes, eligibility counts
@@ -18,7 +18,7 @@ camera sync. The tool surfaces what is *not* established, up front.
 ## 2. Assess
 
 ```bash
-python -m s2s_admission assess --profile profiles/synthetic_profile/profile.json
+s2s-admission assess --profile synthetic
 ```
 
 Reports verdict counts and checks declared eligibility verdicts
@@ -27,11 +27,9 @@ against hard evidence gates (`assess_consistent: true`).
 ## 3–5. Validate under three requirements docs
 
 ```bash
-R=profiles/synthetic_profile/requirements
-P=profiles/synthetic_profile/profile.json
-python -m s2s_admission validate $R/r1_unit_agnostic.json        --profile $P
-python -m s2s_admission validate $R/r2_synchronized_camera.json  --profile $P
-python -m s2s_admission validate $R/r3_no_stale.json             --profile $P
+s2s-admission validate r1 --profile synthetic   # unit-agnostic requirements
+s2s-admission validate r2 --profile synthetic   # camera-sync requirements
+s2s-admission validate r3 --profile synthetic   # no-stale restrictions
 ```
 
 | R | Result | Why |
@@ -46,11 +44,10 @@ function of (evidence × requirements), not a single quality score.
 ## 6–7. Manifest + verify
 
 ```bash
-python -m s2s_admission manifest $R/r1_unit_agnostic.json --profile $P -o manifest.json
-python -m s2s_admission manifest $R/r1_unit_agnostic.json --profile $P -o manifest2.json
+s2s-admission manifest r1 --profile synthetic -o manifest.json
+s2s-admission manifest r1 --profile synthetic -o manifest2.json
 cmp manifest.json manifest2.json            # deterministic
-tamper() { python3 -c "import json;m=json.load(open('manifest.json'));m['episodes'][0]['record_id']='x';json.dump(m,open('manifest.json','w'))"; }
-python -m s2s_admission verify manifest.json --profile $P   # ALL CHECKS PASSED
+python -m s2s_admission verify manifest.json --profile synthetic   # ALL CHECKS PASSED
 ```
 
 `verify` re-checks the manifest self-hash, profile hash, per-record

@@ -1,0 +1,72 @@
+# Standalone build configuration for the `s2s-admission` distribution.
+#
+# This is a self-contained project: the s2s_admission package lives in
+# ./s2s_admission. It is intentionally separate from the repository-root
+# pyproject.toml, which builds `s2s-certify` and must remain unchanged.
+#
+# Build from this directory:
+#   python -m build --outdir dist ../admission-dist   # see notes below
+#
+# Recommended invocation (build sdist+wheel into admission-dist/dist):
+#   cd admission-dist && python -m build
+#
+# The s2s_admission package lives inside this project directory, so the
+# build is fully self-contained: sdist and wheel contain only
+# s2s_admission* plus project metadata. s2s_standard_v1_3, research
+# artifacts and datasets are excluded by construction.
+
+[build-system]
+requires = [
+  "setuptools>=77.0.3",
+  "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s2s-admission"
+version = "0.1.0"
+description = "Evidence-gated, experiment-specific admission and reproducible provenance for interaction datasets"
+readme = "README.md"
+license = "BUSL-1.1"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Timur Davkarayev", email = "timur.davkarayev@gmail.com" }
+]
+keywords = [
+  "embodied-ai", "robotics", "robot-data", "dataset-validation",
+  "data-provenance", "data-quality", "RLDS", "motion-data",
+  "behavior-cloning", "dataset-admission"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+requires-python = ">=3.9"
+dependencies = []   # stdlib only — verified
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/timbo4u1/S2S"
+Repository = "https://github.com/timbo4u1/S2S"
+Documentation = "https://timbo4u1.github.io/S2S/docs/index.md"
+
+[project.scripts]
+s2s-admission = "s2s_admission.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["s2s_admission*"]
+
+[tool.setuptools.package-data]
+"s2s_admission" = ["profiles/**/*"]
+"s2s_admission.profiles" = ["**/*"]
+"s2s_admission.profiles.synthetic_profile" = ["**/*"]

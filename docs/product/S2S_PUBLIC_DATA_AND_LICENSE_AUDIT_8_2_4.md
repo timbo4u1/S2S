@@ -8,7 +8,7 @@ SHA-256 inventory: `docs/product/PUBLIC_STAGING_SHA256_8_2_4.json`.
 | Category | Files | Risk | Disposition |
 |---|---|---|---|
 | Admission engine | `s2s_admission/{__init__,core,cli,__main__}.py` | none — original code, no embedded data | INCLUDE |
-| Synthetic profile | `profiles/synthetic_profile/**` | none — fabricated records, `synthetic://` refs, generated content files | INCLUDE |
+| Synthetic profile | `admission-dist/s2s_admission/profiles/synthetic_profile/**` | none — fabricated records, `synthetic://` refs, generated content files | INCLUDE |
 | Public tests | `tests/test_admission_mvp.py` | none | INCLUDE |
 | Demo assets | `demo/{run_demo.sh,WALKTHROUGH.md,transcript.txt,manifest_r1.json}` | manifest contains only synthetic IDs/hashes | INCLUDE |
 | Product docs | `docs/product/{ARCHITECTURE,DROID_ADMISSION_MVP,SUPPORTED_DATASETS_AND_LIMITATIONS,S2S_PUBLIC_*}.md` | DROID doc uses aggregate counts only — no paths, no per-episode user data | INCLUDE |

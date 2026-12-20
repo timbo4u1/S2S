@@ -36,7 +36,7 @@ ship a universal quality score.
 
 `requires` fields and their fail-closed semantics are documented in
 the evidence contract; shipped examples live in
-`profiles/synthetic_profile/requirements/`. Unknown requirement keys
+`admission-dist/s2s_admission/profiles/synthetic_profile/requirements/`. Unknown requirement keys
 are ignored by the engine — lint your documents before relying on
 them (see `experiments/robot_learning_8_2_3/req_lint_8_2_3.py` in the
 research tree, or validate carefully against

@@ -36,23 +36,23 @@ S2S is **not** the policy model, not the trainer, and not a universal data-quali
 | Surface | Status | What it does |
 |---|---|---|
 | `s2s-certify` / `s2s-refinery` | `pip install s2s-certify` | Physics-based diagnostics for IMU/motion-sensor windows (GOLD/SILVER/BRONZE/REJECTED tiers). |
-| `s2s-admission` | this repo, `python -m s2s_admission` | Evidence-gated, experiment-specific dataset admission + reproducible manifests. Currently supports the DROID profile internally and a bundled synthetic demo profile publicly. |
+| `s2s-admission` | `pip install` from `admission-dist/` (`s2s-admission` on PyPI is a release candidate, not yet published) | Evidence-gated, experiment-specific dataset admission + reproducible manifests. Bundles a synthetic demo profile; supports the DROID profile internally. |
 | Research experiments | `experiments/` | Selection-utility and representation-learning studies. Internal research artifacts; not product guarantees. |
 
 ## Quick start — synthetic admission demo (no data required)
 
 ```bash
 git clone https://github.com/timbo4u1/S2S && cd S2S
-python -m s2s_admission inspect  --profile profiles/synthetic_profile/profile.json
-python -m s2s_admission assess   --profile profiles/synthetic_profile/profile.json
-python -m s2s_admission validate profiles/synthetic_profile/requirements/r1_unit_agnostic.json \
-    --profile profiles/synthetic_profile/profile.json
-python -m s2s_admission manifest profiles/synthetic_profile/requirements/r1_unit_agnostic.json \
-    --profile profiles/synthetic_profile/profile.json -o manifest.json
-python -m s2s_admission verify   manifest.json --profile profiles/synthetic_profile/profile.json
+pip install -e ./admission-dist        # stdlib only, Python 3.9+
+
+s2s-admission inspect  --profile synthetic
+s2s-admission assess   --profile synthetic
+s2s-admission validate r1 --profile synthetic
+s2s-admission manifest r1 --profile synthetic -o manifest.json
+s2s-admission verify   manifest.json --profile synthetic
 ```
 
-The bundled `profiles/synthetic_profile/` contains 6 fabricated episodes exercising every verdict. Swap `r1_unit_agnostic.json` for `r2_synchronized_camera.json` or `r3_no_stale.json` to see the same evidence produce different admission outcomes — the core product claim.
+The bundled `synthetic` profile contains 6 fabricated episodes exercising every verdict. Swap `r1` for `r2` or `r3` to see the same evidence produce different admission outcomes — the core product claim. `bash demo/run_demo.sh` runs the whole sequence and prints a transcript.
 
 See [`docs/product/DROID_ADMISSION_MVP.md`](docs/product/DROID_ADMISSION_MVP.md) for the real-data case study and [`docs/product/SUPPORTED_DATASETS_AND_LIMITATIONS.md`](docs/product/SUPPORTED_DATASETS_AND_LIMITATIONS.md) for exactly what is and is not supported.
 
@@ -100,11 +100,13 @@ pilot** — no external customer validation has been performed.
 pip install s2s-certify          # sensor diagnostics package
 ```
 
-The admission MVP is **not** part of the `s2s-certify` distribution —
-run it from a repository checkout:
+The admission MVP is a **separate distribution** in `admission-dist/` — it is
+not part of the `s2s-certify` wheel:
 
 ```bash
-python -m s2s_admission --help   # stdlib only, Python 3.9+
+pip install -e ./admission-dist   # or: python -m build inside admission-dist/
+s2s-admission --help              # stdlib only, Python 3.9+
+python -m s2s_admission --help    # equivalent
 ```
 
 ## Documentation

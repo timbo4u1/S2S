@@ -1,0 +1,65 @@
+# Trusted Publishing release workflow for `s2s-admission`.
+#
+# SECURITY MODEL
+# - Publishes ONLY via PyPI Trusted Publishing (OIDC). No API tokens,
+#   no secrets, no long-lived credentials anywhere in this repo.
+# - Triggers: manual `workflow_dispatch` or a tag matching
+#   `s2s-admission-v*`. Nothing runs on push/PR.
+# - The `pypi` environment MUST be configured in repo settings with
+#   required reviewers before first use; PyPI-side trusted publisher
+#   must be registered for project `s2s-admission` with:
+#     owner/repo: timbo4u1/S2S
+#     workflow:  release-admission.yml
+#     environment: pypi
+#
+# FIRST RELEASE CHECKLIST (owner actions, outside this repo):
+#   1. Register the trusted publisher on PyPI for `s2s-admission`.
+#   2. Create the `pypi` environment with required reviewers.
+#   3. Tag e.g. `s2s-admission-v0.1.0` and run this workflow.
+# Until then this workflow is inert.
+
+name: release-s2s-admission
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 's2s-admission-v*'
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build s2s-admission wheel + sdist
+        run: |
+          python -m pip install --upgrade pip build
+          cd admission-dist
+          python -m build --outdir dist
+      - name: twine check
+        run: python -m pip install twine && twine check admission-dist/dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s2s-admission-dist
+          path: admission-dist/dist/*
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi            # protected environment (required reviewers)
+    permissions:
+      id-token: write            # OIDC only — no other permissions
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: s2s-admission-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

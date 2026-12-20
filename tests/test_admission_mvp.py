@@ -7,12 +7,13 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "admission-dist"))
 
 from s2s_admission import cli, core  # noqa: E402
 
-PROFILE = ROOT / "profiles/synthetic_profile/profile.json"
-REQ = ROOT / "profiles/synthetic_profile/requirements"
+PKG = ROOT / "admission-dist/s2s_admission/profiles/synthetic_profile"
+PROFILE = PKG / "profile.json"
+REQ = PKG / "requirements"
 R1 = REQ / "r1_unit_agnostic.json"
 R2 = REQ / "r2_synchronized_camera.json"
 R3 = REQ / "r3_no_stale.json"
@@ -183,7 +184,8 @@ def test_verify_detects_missing_content(profile, tmp_path):
 def _cli(*args):
     return subprocess.run(
         [sys.executable, "-m", "s2s_admission", *args],
-        cwd=str(ROOT), capture_output=True, text=True)
+        cwd=str(ROOT / "admission-dist"),
+        capture_output=True, text=True)
 
 
 def test_cli_full_workflow(tmp_path):

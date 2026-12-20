@@ -34,7 +34,7 @@ pip install -e . pytest
 The admission MVP needs **no dependencies** (stdlib only):
 
 ```bash
-python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json
+cd admission-dist && python -m s2s_admission inspect --profile synthetic
 ```
 
 ## Tests

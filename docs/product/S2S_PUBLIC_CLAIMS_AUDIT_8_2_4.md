@@ -9,7 +9,7 @@ Every public-facing claim in the PR, mapped to its evidence class.
 | "UNKNOWN never becomes PASS; BLOCKED fail-closed" | Mechanism | Engine semantics + tests (R2 → 80 BLOCKED on DROID; 4 on synthetic) |
 | DROID 76/4/20 eligibility; R1 76+4 / R2 80-blocked / R3 76+24 | Internal pilot result | 8.2.2 acceptance artifacts; labeled "internally validated single-dataset pilot" |
 | 100/100 RLDS structural re-parse; 100/100 HDF5 re-hash | Internal verification | 8.2.3 `s2s.rlds_verify.v1` + 8.2.2 verify; bounded coverage disclosed |
-| "Synthetic demo exercises every verdict" | Synthetic demonstration | `profiles/synthetic_profile/` + 18 public tests |
+| "Synthetic demo exercises every verdict" | Synthetic demonstration | `admission-dist/s2s_admission/profiles/synthetic_profile/` + 18 public tests |
 | "E2S selection did not outperform R2S" | Negative research result (disclosed) | 7B.3.3 postmortem |
 | "No physical robot task success demonstrated" | Explicit non-claim | — |
 | "No external customer validation" | Explicit non-claim | evaluation protocol prepared, not executed |

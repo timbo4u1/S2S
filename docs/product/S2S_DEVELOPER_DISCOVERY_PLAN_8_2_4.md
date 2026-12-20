@@ -33,7 +33,7 @@ structured pilot evaluation (`S2S_EXTERNAL_PILOT_EVALUATION_PROTOCOL_8_2_3.md`).
 >
 > Try it in 60 seconds with the bundled synthetic profile (no data or
 > installs needed):
-> `python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json`
+> `python -m s2s_admission inspect --profile admission-dist/s2s_admission/profiles/synthetic_profile/profile.json`
 >
 > Internally validated on DROID (76 admissible / 4 conditional /
 > 20 inadmissible; camera-sync requirements fail closed). Looking for

@@ -13,7 +13,8 @@ All commands are read-only. JSON output is canonical; human summaries
 go to stderr.
 
 Usage:
-  python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json
+  python -m s2s_admission inspect --profile synthetic   # bundled demo
+  python -m s2s_admission inspect --profile /path/to/profile.json
 """
 import argparse
 import json
@@ -22,6 +23,24 @@ import time
 from pathlib import Path
 
 from . import core
+
+
+def _resolve_profile(spec):
+    """'synthetic' resolves to the bundled demo profile shipped inside
+    the package (works from wheel/sdist installs with no repo)."""
+    if spec == "synthetic":
+        try:
+            from importlib import resources
+            ref = resources.files(
+                "s2s_admission.profiles.synthetic_profile") \
+                / "profile.json"
+            return str(ref)
+        except Exception:
+            # fallback for very old importlib.resources
+            here = Path(__file__).resolve().parent / "profiles" \
+                / "synthetic_profile" / "profile.json"
+            return str(here)
+    return spec
 
 
 def _emit(obj, out_path=None, human=None):
@@ -35,8 +54,24 @@ def _emit(obj, out_path=None, human=None):
         print(human, file=sys.stderr)
 
 
+_REQ_ALIASES = {
+    "r1": "r1_unit_agnostic.json",
+    "r2": "r2_synchronized_camera.json",
+    "r3": "r3_no_stale.json",
+}
+
+
+def _resolve_requirements(spec, profile_path):
+    """Allow 'r1'/'r2'/'r3' aliases resolved against the profile's own
+    requirements/ directory (works for bundled + custom profiles)."""
+    if spec in _REQ_ALIASES:
+        return str(Path(profile_path).parent / "requirements"
+                   / _REQ_ALIASES[spec])
+    return spec
+
+
 def _load(args):
-    return core.load_profile(args.profile)
+    return core.load_profile(_resolve_profile(args.profile))
 
 
 def cmd_inspect(args):
@@ -72,7 +107,9 @@ def _load_or_assess(args):
 def cmd_validate(args):
     t0 = time.time()
     profile = _load_or_assess(args)
-    val = core.validate_dataset(profile, args.requirements)
+    req = _resolve_requirements(args.requirements,
+                                profile["_profile_path"])
+    val = core.validate_dataset(profile, req)
     human = (f"requirements: {val['requirements_id']} "
              f"({val['requirements_sha256'][:12]}…)\n"
              f"admission counts: {val['counts']}\n"
@@ -86,7 +123,9 @@ def cmd_manifest(args):
     if args.validation_file:
         val = json.loads(Path(args.validation_file).read_text())
     else:
-        val = core.validate_dataset(profile, args.requirements)
+        req = _resolve_requirements(args.requirements,
+                                    profile["_profile_path"])
+        val = core.validate_dataset(profile, req)
     man = core.build_manifest(val, profile)
     human = (f"manifest: {man['manifest_sha256'][:16]}…\n"
              f"episodes: {man['n_episodes']}  "

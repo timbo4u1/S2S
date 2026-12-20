@@ -1,36 +1,279 @@
-$ python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json
+$ cd admission-dist && python -m s2s_admission inspect --profile synthetic
+dataset: s2s_synthetic_demo_v1
+episodes: 6
+eligibility: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+(0.02s)
 {
+ "action_contract": {
+  "dim": 8,
+  "reference_frame": "UNKNOWN",
+  "semantics": "synthetic joint-space commands (6 joints + 2 aux)",
+  "units": "UNKNOWN"
+ },
  "dataset_id": "s2s_synthetic_demo_v1",
- "n_episodes": 6,
  "eligibility_counts": {
   "ADMISSIBLE": 2,
   "CONDITIONAL": 2,
   "INADMISSIBLE": 2
+ },
+ "identity": {
+  "description": "Synthetic demonstration dataset \u2014 6 fabricated episodes exercising every admission verdict. NOT real robot data.",
+  "source": "synthetic://s2s-demo/v1"
  },
  "known_limitations": [
   "Synthetic data \u2014 demonstrates workflow mechanics only, no physical validity",
   "Action units and reference frame UNKNOWN by design",
   "No timestamps; camera synchronization NOT_ASSESSED",
   "Eligibility verdicts are adapter-declared for demonstration"
- ]
+ ],
+ "metadata": {
+  "embodiment": "UNKNOWN",
+  "outcome_flags": "synthetic collection flags only"
+ },
+ "modalities": {
+  "camera": "EXCLUDED_UNSYNCED",
+  "state_action": "PRESENT"
+ },
+ "n_episodes": 6,
+ "profile_sha256": "c4bd6f59e1b340bcd1c66ef5eb5400d967713c0160f89886cdead8cb02eff226",
+ "profile_version": "s2s.profile.v1",
+ "sample_provenance": {
+  "dataset_record_id": "syn-ep-000",
+  "n_steps": 120,
+  "source_package": "synthetic-demo-v1",
+  "verified_pair": true
+ },
+ "temporal": {
+  "camera_sync": "NOT_ASSESSED",
+  "timestamps": "ABSENT"
+ }
 }
 
-$ python -m s2s_admission assess --profile profiles/synthetic_profile/profile.json
-verdict_counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
-assess_consistent: True
+$ python -m s2s_admission assess --profile synthetic
+profile: s2s_synthetic_demo_v1
+verdicts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+consistency: OK
+(0.01s)
+{
+ "admission_version": "s2s.dataset_admission.v1",
+ "assess_consistent": true,
+ "consistency_mismatches": [],
+ "dataset_id": "s2s_synthetic_demo_v1",
+ "episodes": [
+  {
+   "eligibility": {
+    "reasons": [],
+    "restrictions": [],
+    "verdict": "ADMISSIBLE"
+   },
+   "episode_index": 0,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-000",
+   "selection_preference_key": [
+    0,
+    0.0,
+    -120,
+    0
+   ]
+  },
+  {
+   "eligibility": {
+    "reasons": [
+     "warning_findings_acknowledged"
+    ],
+    "restrictions": [
+     "3D WARNING findings present: SENSOR_STALE_SEGMENT@SEGMENT; stale/sensor-hold segments possible \u2014 retain with sensitivity analysis"
+    ],
+    "verdict": "CONDITIONAL"
+   },
+   "episode_index": 1,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-001",
+   "selection_preference_key": [
+    1,
+    0.1,
+    -95,
+    1
+   ]
+  },
+  {
+   "eligibility": {
+    "reasons": [
+     "warning_findings_acknowledged"
+    ],
+    "restrictions": [
+     "3D WARNING findings present: CAMERA_TIMESTAMP_GAP@SEGMENT; timestamp gaps possible \u2014 retain with sensitivity analysis"
+    ],
+    "verdict": "CONDITIONAL"
+   },
+   "episode_index": 2,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-002",
+   "selection_preference_key": [
+    1,
+    0.2,
+    -140,
+    2
+   ]
+  },
+  {
+   "eligibility": {
+    "reasons": [
+     "RAW_UNAVAILABLE_or_unverified_pair"
+    ],
+    "restrictions": [],
+    "verdict": "INADMISSIBLE"
+   },
+   "episode_index": 3,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-003",
+   "selection_preference_key": [
+    2,
+    0.30000000000000004,
+    0,
+    3
+   ]
+  },
+  {
+   "eligibility": {
+    "reasons": [
+     "action_schema_or_step_mismatch"
+    ],
+    "restrictions": [],
+    "verdict": "INADMISSIBLE"
+   },
+   "episode_index": 4,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-004",
+   "selection_preference_key": [
+    2,
+    0.4,
+    -60,
+    4
+   ]
+  },
+  {
+   "eligibility": {
+    "reasons": [],
+    "restrictions": [],
+    "verdict": "ADMISSIBLE"
+   },
+   "episode_index": 5,
+   "evidence_sections_present": [
+    "action_integrity",
+    "evidence_schema",
+    "metadata",
+    "observation_integrity",
+    "provenance",
+    "temporal"
+   ],
+   "record_id": "syn-ep-005",
+   "selection_preference_key": [
+    0,
+    0.5,
+    -200,
+    5
+   ]
+  }
+ ],
+ "n_episodes": 6,
+ "profile_sha256": "c4bd6f59e1b340bcd1c66ef5eb5400d967713c0160f89886cdead8cb02eff226",
+ "profile_version": "s2s.profile.v1",
+ "verdict_counts": {
+  "ADMISSIBLE": 2,
+  "CONDITIONAL": 2,
+  "INADMISSIBLE": 2
+ }
+}
 
-$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r1_unit_agnostic.json --profile profiles/synthetic_profile/profile.json
+$ python -m s2s_admission validate r1 --profile synthetic
+requirements: synthetic_bc_unit_agnostic_R1 (69ecb8361685…)
 admission counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+(0.01s)
+{
+ "admission_version": "s2s.dataset_admission.v1",
+ "counts": {
+  "ADMISSIBLE": 2,
+  "CONDITIONAL": 2,
+  "INADMISSIBLE": 2
+ },
+ "decisions": [
 
-$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r2_synchronized_camera.json --profile profiles/synthetic_profile/profile.json
+$ python -m s2s_admission validate r2 --profile synthetic
+requirements: synthetic_synchronized_multimodal_R2 (879f51a7e5be…)
 admission counts: {'BLOCKED_NOT_ESTABLISHED': 4, 'INADMISSIBLE': 2}
+(0.01s)
+{
+ "admission_version": "s2s.dataset_admission.v1",
+ "counts": {
+  "BLOCKED_NOT_ESTABLISHED": 4,
+  "INADMISSIBLE": 2
+ },
+ "decisions": [
+  {
 
-$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r3_no_stale.json --profile profiles/synthetic_profile/profile.json
-admission counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 1, 'INADMISSIBLE': 3}
+$ python -m s2s_admission validate r3 --profile synthetic
+requirements: synthetic_bc_no_stale_R3 (124e0e9cb630…)
+admission counts: {'ADMISSIBLE': 2, 'INADMISSIBLE': 3, 'CONDITIONAL': 1}
+(0.01s)
+{
+ "admission_version": "s2s.dataset_admission.v1",
+ "counts": {
+  "ADMISSIBLE": 2,
+  "CONDITIONAL": 1,
+  "INADMISSIBLE": 3
+ },
+ "decisions": [
 
-$ python -m s2s_admission manifest .../r1_unit_agnostic.json --profile ... -o manifest.json
-manifest: a084cf5535f9fa56…
-
-$ python -m s2s_admission verify demo/manifest_r1.json --profile profiles/synthetic_profile/profile.json
-all_passed: True
-content rehashed: 6
+$ python -m s2s_admission manifest r1 --profile synthetic -o manifest.json
+wrote /tmp/tm.json
+manifest: fc981466dfb1e67c…
+episodes: 6  admitted: 4  counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+(0.01s)
+$ python -m s2s_admission manifest r1 --profile synthetic -o manifest2.json  # identical
+wrote /tmp/tm2.json
+manifest: fc981466dfb1e67c…
+episodes: 6  admitted: 4  counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+(0.01s)
+cmp: manifests identical
+$ python -m s2s_admission verify manifest.json --profile synthetic
+verification: ALL CHECKS PASSED
+(0.01s)
+ },
+ "manifest_path": "/tmp/tm.json"
+}

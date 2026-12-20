@@ -38,7 +38,7 @@
   `version = "0.1.0"`, console script `s2s-admission =
   s2s_admission.cli:main`, `packages.find include =
   ["s2s_admission*"]`.
-- Decide whether `profiles/synthetic_profile/` ships inside the wheel
+- Decide whether `admission-dist/s2s_admission/profiles/synthetic_profile/` ships inside the wheel
   (recommended: yes, as package data — it is the demo).
 - Keep the DROID profile out of any public artifact.
 
