@@ -205,8 +205,8 @@ jobs:
 
       - name: Determinism check
         run: |
-          cd admission-dist && python -m s2s_admission manifest r1 --profile synthetic -o /tmp/m1.json
-          cd admission-dist && python -m s2s_admission manifest r1 --profile synthetic -o /tmp/m2.json
+          (cd admission-dist && python -m s2s_admission manifest r1 --profile synthetic -o /tmp/m1.json)
+          (cd admission-dist && python -m s2s_admission manifest r1 --profile synthetic -o /tmp/m2.json)
           cmp /tmp/m1.json /tmp/m2.json && echo "manifest deterministic"
 
   admission-python-compat:
@@ -233,9 +233,9 @@ jobs:
         run: python -m pip install pytest
       - name: Admission MVP smoke + tests
         run: |
-          cd admission-dist && python -m s2s_admission inspect --profile synthetic -o /tmp/i.json
-          cd admission-dist && python -m s2s_admission assess  --profile synthetic -o /tmp/a.json
-          cd "$GITHUB_WORKSPACE" && python -m pytest tests/test_admission_mvp.py -q
+          (cd admission-dist && python -m s2s_admission inspect --profile synthetic -o /tmp/i.json)
+          (cd admission-dist && python -m s2s_admission assess  --profile synthetic -o /tmp/a.json)
+          python -m pytest tests/test_admission_mvp.py -q
 
   packaging:
     runs-on: ubuntu-latest
