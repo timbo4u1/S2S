@@ -1,0 +1,21 @@
+{
+ "schema": "s2s.experiment_requirements.v1",
+ "experiment_id": "synthetic_bc_unit_agnostic_R1",
+ "experiment_version": "public.r1.v1",
+ "description": "Unit-agnostic offline action prediction on verified state/action pairs. Does not require physical units, camera sync, or embodiment identity. Synthetic demo requirements.",
+ "requires": {
+  "verified_pair": true,
+  "action_dim": 8,
+  "min_steps": 50,
+  "units_required": false,
+  "frame_required": false,
+  "timestamps_required": false,
+  "camera_sync_required": false,
+  "embodiment_required": false,
+  "modalities": ["state_action"]
+ },
+ "acknowledge_conditional": true,
+ "conditional_policy": "allow_with_acknowledgement",
+ "forbidden_restrictions": [],
+ "notes": ["Admitted data keeps UNKNOWN units/frames; metrics must be unit-agnostic."]
+}

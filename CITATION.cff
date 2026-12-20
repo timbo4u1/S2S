@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use S2S, please cite it as below."
+title: "S2S: Physics Certification for Physical AI Training Data"
+type: software
+authors:
+  - family-names: Davkarayev
+    given-names: Timur
+repository-code: "https://github.com/timbo4u1/S2S"
+url: "https://doi.org/10.5281/zenodo.22912004"
+doi: "10.5281/zenodo.22912004"
+version: "1.8.0"
+date-released: "2026-09-23"
+license: BUSL-1.1
+keywords:
+  - biomechanics
+  - imu
+  - motion-capture
+  - physical-ai
+  - robotics
+  - dataset-validation
+  - data-provenance

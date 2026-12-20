@@ -1,0 +1,21 @@
+{
+ "schema": "s2s.experiment_requirements.v1",
+ "experiment_id": "synthetic_bc_no_stale_R3",
+ "experiment_version": "public.r3.v1",
+ "description": "R1 variant forbidding episodes with stale/sensor-hold restrictions. Demonstrates requirement-driven CONDITIONAL rejection.",
+ "requires": {
+  "verified_pair": true,
+  "action_dim": 8,
+  "min_steps": 50,
+  "units_required": false,
+  "frame_required": false,
+  "timestamps_required": false,
+  "camera_sync_required": false,
+  "embodiment_required": false,
+  "modalities": ["state_action"]
+ },
+ "acknowledge_conditional": true,
+ "conditional_policy": "allow_with_acknowledgement",
+ "forbidden_restrictions": ["STALE"],
+ "notes": ["Episodes whose restrictions mention stale/sensor-hold findings must be rejected explicitly."]
+}

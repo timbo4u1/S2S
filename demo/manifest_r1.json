@@ -1,0 +1,151 @@
+{
+ "admission_version": "s2s.dataset_admission.v1",
+ "admitted_episode_indices": [
+  0,
+  1,
+  2,
+  5
+ ],
+ "counts": {
+  "ADMISSIBLE": 2,
+  "CONDITIONAL": 2,
+  "INADMISSIBLE": 2
+ },
+ "episodes": [
+  {
+   "admission": "ADMISSIBLE",
+   "conditional_acknowledged": false,
+   "content_path": "content/syn-ep-000.bin",
+   "content_sha256": "097f0d0fc9e05144074c12a5cd8c616cdd9d83df51b427590e55c423cb77b7ef",
+   "eligibility_verdict": "ADMISSIBLE",
+   "episode_index": 0,
+   "reasons": [],
+   "record_id": "syn-ep-000",
+   "restrictions": [],
+   "selection_preference_key": [
+    0,
+    0.0,
+    -120,
+    0
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-000"
+  },
+  {
+   "admission": "CONDITIONAL",
+   "conditional_acknowledged": true,
+   "content_path": "content/syn-ep-001.bin",
+   "content_sha256": "cc9d031feedc7baa2b8e0ce2821d67adfc3a10877f0c8fca651b151ae1bd5e82",
+   "eligibility_verdict": "CONDITIONAL",
+   "episode_index": 1,
+   "reasons": [],
+   "record_id": "syn-ep-001",
+   "restrictions": [
+    "3D WARNING findings present: SENSOR_STALE_SEGMENT@SEGMENT; stale/sensor-hold segments possible \u2014 retain with sensitivity analysis"
+   ],
+   "selection_preference_key": [
+    1,
+    0.1,
+    -95,
+    1
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-001"
+  },
+  {
+   "admission": "CONDITIONAL",
+   "conditional_acknowledged": true,
+   "content_path": "content/syn-ep-002.bin",
+   "content_sha256": "13d5337429a708ff67f090db3755103cd782c42674aa0bcca1e5822cf39af853",
+   "eligibility_verdict": "CONDITIONAL",
+   "episode_index": 2,
+   "reasons": [],
+   "record_id": "syn-ep-002",
+   "restrictions": [
+    "3D WARNING findings present: CAMERA_TIMESTAMP_GAP@SEGMENT; timestamp gaps possible \u2014 retain with sensitivity analysis"
+   ],
+   "selection_preference_key": [
+    1,
+    0.2,
+    -140,
+    2
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-002"
+  },
+  {
+   "admission": "INADMISSIBLE",
+   "conditional_acknowledged": false,
+   "content_path": "content/syn-ep-003.bin",
+   "content_sha256": "c6aa2b27b6d959fe30151501a82b4cd6fd80e971197ff9fe2a60fbaf595a0add",
+   "eligibility_verdict": "INADMISSIBLE",
+   "episode_index": 3,
+   "reasons": [
+    "RAW_UNAVAILABLE_or_unverified_pair"
+   ],
+   "record_id": "syn-ep-003",
+   "restrictions": [],
+   "selection_preference_key": [
+    2,
+    0.30000000000000004,
+    0,
+    3
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-003"
+  },
+  {
+   "admission": "INADMISSIBLE",
+   "conditional_acknowledged": false,
+   "content_path": "content/syn-ep-004.bin",
+   "content_sha256": "5d152f6c1d1be41e22fbb3dbe56fc187c3c732f3a123cb42daabde981b54174a",
+   "eligibility_verdict": "INADMISSIBLE",
+   "episode_index": 4,
+   "reasons": [
+    "action_schema_or_step_mismatch"
+   ],
+   "record_id": "syn-ep-004",
+   "restrictions": [],
+   "selection_preference_key": [
+    2,
+    0.4,
+    -60,
+    4
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-004"
+  },
+  {
+   "admission": "ADMISSIBLE",
+   "conditional_acknowledged": false,
+   "content_path": "content/syn-ep-005.bin",
+   "content_sha256": "13932fb5c585ea0ab3512de3e71a7db35f8a782793ee14fdfeedcdc974732489",
+   "eligibility_verdict": "ADMISSIBLE",
+   "episode_index": 5,
+   "reasons": [],
+   "record_id": "syn-ep-005",
+   "restrictions": [],
+   "selection_preference_key": [
+    0,
+    0.5,
+    -200,
+    5
+   ],
+   "source_ref": "synthetic://s2s-demo/v1/syn-ep-005"
+  }
+ ],
+ "manifest_sha256": "a084cf5535f9fa565a13b4b8f8ac88df8e2df9c897294317d1f658f2a42848b2",
+ "manifest_version": "s2s.admission_manifest.v1",
+ "n_admitted": 4,
+ "n_episodes": 6,
+ "notes": [
+  "CONDITIONAL admissions carry restrictions that MUST be preserved by downstream consumers",
+  "UNKNOWN evidence properties remain UNKNOWN; metrics must not assume verified units or frames",
+  "collection outcome flags are not verified task outcomes"
+ ],
+ "profile": {
+  "dataset_id": "s2s_synthetic_demo_v1",
+  "profile_version": "s2s.profile.v1",
+  "sha256": "c4bd6f59e1b340bcd1c66ef5eb5400d967713c0160f89886cdead8cb02eff226"
+ },
+ "requirements": {
+  "experiment_id": "synthetic_bc_unit_agnostic_R1",
+  "path": "profiles/synthetic_profile/requirements/r1_unit_agnostic.json",
+  "sha256": "69ecb836168534a8f073af4c9eb4d9949ef1d3e528e65399ea8999973053d1b0"
+ }
+}

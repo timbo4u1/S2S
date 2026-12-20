@@ -1,0 +1,21 @@
+{
+ "schema": "s2s.experiment_requirements.v1",
+ "experiment_id": "synthetic_synchronized_multimodal_R2",
+ "experiment_version": "public.r2.v1",
+ "description": "Requires verified camera/action temporal alignment. On this evidence every usable episode must be BLOCKED_NOT_ESTABLISHED — fail-closed demonstration.",
+ "requires": {
+  "verified_pair": true,
+  "action_dim": 8,
+  "min_steps": 1,
+  "units_required": false,
+  "frame_required": false,
+  "timestamps_required": true,
+  "camera_sync_required": true,
+  "embodiment_required": false,
+  "modalities": ["state_action", "camera"]
+ },
+ "acknowledge_conditional": true,
+ "conditional_policy": "allow_with_acknowledgement",
+ "forbidden_restrictions": [],
+ "notes": ["No synchronized observations may be invented."]
+}

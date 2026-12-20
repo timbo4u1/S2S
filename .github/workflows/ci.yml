@@ -167,3 +167,100 @@ jobs:
 
       - name: Run pytest test suite
         run: pytest tests/ -v --tb=short -x
+
+  admission-mvp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Admission MVP end-to-end (synthetic, no external data)
+        run: bash demo/run_demo.sh /tmp/s2s_demo_ci
+
+      - name: Verify demo outputs
+        run: |
+          python - <<'PY'
+          import json
+          v = json.load(open('/tmp/s2s_demo_ci/verify_r1.json'))
+          assert v['all_passed'], v
+          a = json.load(open('/tmp/s2s_demo_ci/assess.json'))
+          assert a['verdict_counts'] == {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+          for r, exp in (('r1_unit_agnostic', {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}),
+                         ('r2_synchronized_camera', {'BLOCKED_NOT_ESTABLISHED': 4, 'INADMISSIBLE': 2}),
+                         ('r3_no_stale', {'ADMISSIBLE': 2, 'CONDITIONAL': 1, 'INADMISSIBLE': 3})):
+              val = json.load(open(f'/tmp/s2s_demo_ci/validation_{r}.json'))
+              assert val['counts'] == exp, (r, val['counts'])
+          print('admission MVP e2e OK')
+          PY
+
+      - name: Admission unit tests
+        run: python -m pytest tests/test_admission_mvp.py -v --tb=short
+
+      - name: Determinism check
+        run: |
+          python -m s2s_admission manifest profiles/synthetic_profile/requirements/r1_unit_agnostic.json \
+            --profile profiles/synthetic_profile/profile.json -o /tmp/m1.json
+          python -m s2s_admission manifest profiles/synthetic_profile/requirements/r1_unit_agnostic.json \
+            --profile profiles/synthetic_profile/profile.json -o /tmp/m2.json
+          cmp /tmp/m1.json /tmp/m2.json && echo "manifest deterministic"
+
+  admission-python-compat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Admission MVP smoke + tests
+        run: |
+          python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json -o /tmp/i.json
+          python -m s2s_admission assess  --profile profiles/synthetic_profile/profile.json -o /tmp/a.json
+          python -m pytest tests/test_admission_mvp.py -q
+
+  packaging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build wheel + sdist
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+      - name: twine check
+        run: twine check dist/*
+      - name: Wheel contents sanity (no datasets, no local paths)
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          whl = glob.glob('dist/*.whl')[0]
+          names = zipfile.ZipFile(whl).namelist()
+          bad = [n for n in names if any(s in n.lower() for s in
+                 ('.h5', '.tfrecord', 'droid', '/users/', 'profile.json'))]
+          assert not bad, bad
+          assert any(n.startswith('s2s_standard_v1_3/') for n in names)
+          print('wheel contents OK:', len(names), 'files')
+          PY
+      - name: Clean venv install + CLI entry points
+        run: |
+          python -m venv /tmp/pkg_venv
+          /tmp/pkg_venv/bin/pip install dist/*.whl
+          /tmp/pkg_venv/bin/s2s-certify --help >/dev/null
+          /tmp/pkg_venv/bin/s2s-refinery --help >/dev/null
+          echo "installed CLI entry points OK"
+      - name: Admission MVP from checkout (not in wheel — documented boundary)
+        run: |
+          python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json -o /tmp/i.json
+          python -c "import zipfile,glob; n=zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist(); assert not any(x.startswith('s2s_admission') for x in n), 's2s_admission must stay out of s2s-certify wheel'"
+          echo "distribution boundary OK"

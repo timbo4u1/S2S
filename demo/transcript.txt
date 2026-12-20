@@ -1,0 +1,36 @@
+$ python -m s2s_admission inspect --profile profiles/synthetic_profile/profile.json
+{
+ "dataset_id": "s2s_synthetic_demo_v1",
+ "n_episodes": 6,
+ "eligibility_counts": {
+  "ADMISSIBLE": 2,
+  "CONDITIONAL": 2,
+  "INADMISSIBLE": 2
+ },
+ "known_limitations": [
+  "Synthetic data \u2014 demonstrates workflow mechanics only, no physical validity",
+  "Action units and reference frame UNKNOWN by design",
+  "No timestamps; camera synchronization NOT_ASSESSED",
+  "Eligibility verdicts are adapter-declared for demonstration"
+ ]
+}
+
+$ python -m s2s_admission assess --profile profiles/synthetic_profile/profile.json
+verdict_counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+assess_consistent: True
+
+$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r1_unit_agnostic.json --profile profiles/synthetic_profile/profile.json
+admission counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
+
+$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r2_synchronized_camera.json --profile profiles/synthetic_profile/profile.json
+admission counts: {'BLOCKED_NOT_ESTABLISHED': 4, 'INADMISSIBLE': 2}
+
+$ python -m s2s_admission validate profiles/synthetic_profile/requirements/r3_no_stale.json --profile profiles/synthetic_profile/profile.json
+admission counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 1, 'INADMISSIBLE': 3}
+
+$ python -m s2s_admission manifest .../r1_unit_agnostic.json --profile ... -o manifest.json
+manifest: a084cf5535f9fa56…
+
+$ python -m s2s_admission verify demo/manifest_r1.json --profile profiles/synthetic_profile/profile.json
+all_passed: True
+content rehashed: 6
