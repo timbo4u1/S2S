@@ -2,10 +2,13 @@
 
 Scope: `admission-dist/` standalone distribution `s2s-admission` v0.1.0,
 built from PR #38 branch `feat/public-admission-mvp` working tree.
-(Historical note: PR #38 has since merged, and the LICENSE scope was
-later aligned project-wide in PR #44 — see
-`S2S_LICENSE_ALIGNMENT_IMPLEMENTATION_8_2_5_2_2.md` for current
-artifacts.)
+(Historical note: PR #38 has since merged, the LICENSE scope was
+aligned project-wide in PR #44, and `s2s-admission==0.1.0` was
+published to PyPI on 2026-12-21 via `workflow_dispatch` run
+`50785842438` — the "inert until owner configures" statements below
+are pre-publication history. See
+`S2S_LICENSE_ALIGNMENT_IMPLEMENTATION_8_2_5_2_2.md` and
+`S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md` for current state.)
 Existing `s2s-certify` distribution untouched (still v1.8.0, still
 excludes `s2s_admission` — CI-guarded).
 

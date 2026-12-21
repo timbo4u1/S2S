@@ -20,7 +20,7 @@
   (wheel + sdist, console script `s2s-admission`, bundled synthetic
   profile, stdlib only). Published to PyPI as `s2s-admission==0.1.0` on 2026-12-21.
 - `.github/workflows/release-admission.yml`: PyPI Trusted Publishing
-  (OIDC) proposal; inert until owner configures publisher + environment.
+  (OIDC) — operational; used for the first `s2s-admission` publication.
 - `admission-dist-packaging` CI job: dist build, twine check, wheel
   audit, clean-venv install + synthetic e2e.
 - Docs: installation guide, packaging audit, PyPI release-candidate
@@ -32,6 +32,19 @@
   `python -m pip install s2s-admission==0.1.0` or from `admission-dist/`.
 - DROID pilot artifacts are not redistributed; see
   `docs/product/DROID_ADMISSION_MVP.md` for aggregate results.
+
+## s2s-admission 0.1.0 — 2026-12-21
+
+First public release of the standalone `s2s-admission` distribution
+(separate from `s2s-certify`, which remains at 1.8.0). Published to
+PyPI via `release-admission.yml` run `50785842438` —
+`workflow_dispatch` on `main` @ `67fb22b`, `pypi` deployment
+owner-approved. Wheel `s2s_admission-0.1.0-py3-none-any.whl` and sdist
+`s2s_admission-0.1.0.tar.gz` uploaded; PEP 740 publish attestations
+verified; independent PyPI read-back and clean installs (py3.9/3.11)
+passed. No version tag or GitHub Release was created for 0.1.0.
+Full record: `docs/product/S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`.
+Future releases use version bump + `s2s-admission-v*` tag trigger.
 
 ## 1.8.0 — 2026-09
 
