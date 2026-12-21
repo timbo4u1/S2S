@@ -335,7 +335,8 @@ team must approve or amend them **before** the evaluation begins.
 ## 9. Prerequisites for recruiting an external evaluator
 
 - [ ] `s2s-admission` published to PyPI **or** versioned wheel/sdist
-      handed off directly (current state: release candidate only).
+      handed off directly. (`s2s-admission==0.1.0` was published to
+      PyPI on 2026-12-21 — see S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md.)
 - [ ] This protocol + report template + adapter checklist delivered.
 - [ ] Evaluator has: Python 3.9+, a dataset they control (5–20+
       episodes sufficient), ~1–2 days, JSON/CLI fluency.

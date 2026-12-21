@@ -30,9 +30,9 @@ handed off instead, record **its** hashes and state the build commit —
 never mix hash sets.
 
 - [ ] Recipient verifies: `shasum -a 256 <file>` matches the table.
-- [ ] Recipient installs: `pip install <wheel>` or `pip install <sdist>`
-      in a fresh venv. `pip install s2s-admission` from PyPI will
-      **fail** — do not suggest it.
+- [ ] Recipient installs either `python -m pip install
+      s2s-admission==0.1.0` (PyPI, published 2026-12-21) or
+      `pip install <wheel>` / `pip install <sdist>` in a fresh venv.
 
 ## 2. Environment requirements
 
@@ -58,10 +58,15 @@ Tell the evaluator, verbatim-accurate:
 
 - Public repo: `https://github.com/timbo4u1/S2S` — public; admission
   code merged on `main`.
-- PyPI: `s2s-admission` **not published** (404 as of 2026-12-20).
+- PyPI: `s2s-admission==0.1.0` **published 2026-12-21** — see
+  `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md` for hashes and
+  verification. (At handoff drafting, PyPI was 404.)
 - Distribution: versioned wheel/sdist attached to this handoff, with
-  SHA-256 above; version `0.1.0`, alpha.
-- Evaluation target: **the handed-off artifact**, not any PyPI release.
+  SHA-256 above; version `0.1.0`, alpha. The PyPI release is the same
+  version built by the release workflow — prefer the published
+  artifact unless a specific local build must be evaluated.
+- Evaluation target: **the pinned artifact** (PyPI `0.1.0` or the
+  handed-off wheel/sdist), stated explicitly in the evaluation report.
 
 ## 5. Known limitations to disclose upfront
 

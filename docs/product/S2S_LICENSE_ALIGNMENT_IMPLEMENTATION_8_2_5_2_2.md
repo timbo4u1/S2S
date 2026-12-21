@@ -70,7 +70,7 @@ Tamper test (py3.11): modified manifest → `verify` prints FAILURES, exit 1.
 
 - Manifest hash differed between the py3.9 and py3.11 runs (`e242e933…` vs `bb2af7b9…`) — consistent with the known environment/path-dependent manifest hashing documented since 8.2.5; not a regression (CLI outputs and verdicts identical).
 - `s2s-certify` untouched: root `pyproject.toml` (v1.8.0), `s2s_standard_v1_3/`, and all certify code unchanged.
-- PyPI `s2s-admission` still unpublished (404 as of 2026-12-21); no tag created; `release-admission.yml` not dispatched.
+- PyPI `s2s-admission` was unpublished at implementation time (404 as of 2026-12-21); **update: `0.1.0` published to PyPI later that day** — see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`. No tag created; release used `workflow_dispatch`.
 - One unrelated pre-existing note: `admission-dist/README.md` says `pip install s2s-admission`, which becomes true only after publication — License section added does not alter that.
 
 ## 8. Compliance
