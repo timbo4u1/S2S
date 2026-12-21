@@ -139,6 +139,8 @@ cases gated on the absent parquet/pandas stack.
 - Recommended merge order: **A → B → C** (independent diffs; no file
   overlaps except `tests/conftest.py` exists only in A).
 - All three PRs are **open, unmerged**, `MERGEABLE`, targeting `main`.
+  *(Historical note added 2026-12-21: PRs #35, #36 and #37 have since
+  been merged — `bf81c225a`, `fd92efc3d`, `5b4f026fa` respectively.)*
 - Remaining local changes in `/Users/timbo/S2S`: the working tree is
   unchanged — all milestone files remain untracked locally (the PRs
   were assembled in separate worktrees under `/tmp/s2s_pr*`). After

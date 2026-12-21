@@ -14,7 +14,7 @@
 | CI | ✅ new `admission-mvp`, `admission-python-compat` (3.9–3.12), `packaging` jobs; required `test` job untouched |
 | Public-data audit | ✅ machine-readable audit + SHA256 inventory; zero datasets/paths/PII staged |
 | GitHub metadata | ⏳ topics/description prepared; `gh` update attempted — see PR notes |
-| Draft PR | ⏳ created by this milestone; CI status reported in PR |
+| Draft PR | ⏳ created by this milestone; CI status reported in PR — **historical**: that PR has long since merged (8.2.x line) |
 
 ## Known limitations carried into public docs
 

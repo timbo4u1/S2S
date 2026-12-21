@@ -1,8 +1,8 @@
 # S2S License Alignment Implementation — 8.2.5.2.2
 
-**Status:** complete pending owner review (PR open, unmerged)
-**Date:** 2026-12-21
-**Branch:** `chore/license-scope-8-2-5-2-2`
+**Status:** `COMPLETE` — PR #44 **MERGED** 2026-12-21, merge commit `20c8b3976a14a26868940308bbfeed761ca98cf7`; merge-triggered CI run `50744087053` — **8/8 jobs successful**.
+**Date:** 2026-12-21 (implementation); status updated 2026-12-21 post-merge
+**Branch:** `chore/license-scope-8-2-5-2-2` (merged)
 **Base:** `origin/main` @ `ee86b83816eb74f46196fb01f09aa6f8dda756f7` (PR #43 merge commit — verified merged 2026-12-21T05:49:52Z before branching)
 
 ## 1. Preflight
@@ -75,4 +75,6 @@ Tamper test (py3.11): modified manifest → `verify` prints FAILURES, exit 1.
 
 ## 8. Compliance
 
-No publication, no tag, no release, no workflow dispatch, no merge, no changes to BUSL terms/dates/grant, no application-code changes, no unrelated doc edits, no datasets/credentials/paths in package. Working tree preserved.
+No publication, no tag, no release, no workflow dispatch, no changes to BUSL terms/dates/grant, no application-code changes, no unrelated doc edits, no datasets/credentials/paths in package. Working tree preserved.
+
+**Post-merge update (2026-12-21):** PR #44 was reviewed and merged by the owner at `20c8b3976a14a26868940308bbfeed761ca98cf7`; merge-triggered CI run `50744087053` passed 8/8 jobs. All implementation details, artifact hashes, build results, test results, and Python-version limitations above remain accurate as executed. This document no longer represents pending work.

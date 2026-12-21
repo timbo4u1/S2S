@@ -3,6 +3,10 @@
 **Date:** post-Milestone 7A.3. **Mode:** read-only audit — no git
 state was modified. All recommendations await explicit approval.
 
+> **HISTORICAL PLAN (note added 2026-12-21):** the preservation PRs
+> proposed here were subsequently created and merged as PRs #35, #36
+> and #37. This document is retained as the planning/audit record.
+
 ---
 
 ## 1. Current Git state
