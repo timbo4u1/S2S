@@ -20,3 +20,21 @@ The public CLI consumes **adapter-produced evidence profiles**
 (`s2s.profile.v1`); it does not parse arbitrary raw robot datasets.
 See https://github.com/timbo4u1/S2S for the DROID case study,
 limitations, and adapter contract.
+
+## License
+
+`s2s-admission` is part of the S2S project and is distributed under
+the **Business Source License 1.1 (BUSL-1.1)** — a source-available
+license, not an OSI-approved open-source license. The accompanying
+[`LICENSE`](LICENSE) file contains the complete terms.
+
+- The **Additional Use Grant** permits use for research, education,
+  and non-commercial personal projects without restriction, as
+  specified in the LICENSE.
+- **Change Date:** January 1, 2028.
+- **Change License:** Apache License 2.0.
+- Third-party components and materials remain subject to their own
+  licenses; they are not covered by the S2S BUSL-1.1 grant.
+
+For alternative licensing arrangements, contact the Licensor listed
+in the LICENSE file.

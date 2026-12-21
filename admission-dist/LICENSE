@@ -3,7 +3,17 @@ Business Source License 1.1
 Parameters
 
 Licensor:             Timur Davkarayev
-Licensed Work:        S2S — SCAN2SELL Physical Motion Certification v1.3
+Licensed Work:        S2S — the SCAN2SELL Physical Motion Certification
+                      project, including its project-authored source
+                      code, the `s2s-certify` and `s2s-admission`
+                      Python distributions, project documentation,
+                      demonstrations, and project-authored synthetic
+                      evaluation data. The Licensed Work excludes
+                      third-party materials and components that are
+                      distributed with, incorporated into, or used by
+                      S2S and are governed by separate license terms.
+                      Those materials remain subject to their
+                      respective licenses.
                       The Licensed Work is (c) 2026 Timur Davkarayev
 Additional Use Grant: You may use the Licensed Work for research, education,
                       and non-commercial personal projects without restriction.
