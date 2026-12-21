@@ -10,10 +10,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -171,10 +171,10 @@ jobs:
   admission-mvp:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -225,8 +225,8 @@ jobs:
           - python-version: '3.12'
             os: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install pytest
@@ -240,8 +240,8 @@ jobs:
   packaging:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Build wheel + sdist
@@ -278,8 +278,8 @@ jobs:
   admission-dist-packaging:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Build wheel + sdist (s2s-admission)
@@ -316,3 +316,20 @@ jobs:
           assert json.load(open('/tmp/adm_i.json'))['n_episodes'] == 6
           print('installed s2s-admission e2e OK')
           PY
+      - name: Record artifact hashes (pre-transfer)
+        run: |
+          cd admission-dist/dist && sha256sum * > /tmp/pre_sha256.txt && cat /tmp/pre_sha256.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: s2s-admission-dist-ci
+          path: admission-dist/dist/*
+          retention-days: 1
+      - uses: actions/download-artifact@v8
+        with:
+          name: s2s-admission-dist-ci
+          path: /tmp/dl_artifacts
+      - name: Artifact round-trip verification
+        run: |
+          cd /tmp/dl_artifacts && sha256sum -c /tmp/pre_sha256.txt
+          twine check /tmp/dl_artifacts/*
+          echo "artifact round-trip OK: filenames + SHA-256 identical"
