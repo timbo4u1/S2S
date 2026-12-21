@@ -48,8 +48,8 @@ request for endorsement. Participation is entirely optional, and a
 negative or "no" result is a valid and useful outcome — we explicitly
 want to know where the tool fails for real engineering teams.
 
-**Honest limitations:** `s2s-admission` is an alpha release candidate
-(v0.1.0), not yet on PyPI; it consumes adapter-produced evidence
+**Honest limitations:** `s2s-admission` is alpha software (v0.1.0,
+published on PyPI 2026-12-21); it consumes adapter-produced evidence
 profiles rather than parsing raw datasets directly; it does not claim
 that admitted data improves training outcomes or robot task success;
 and it is licensed BUSL-1.1, which you may wish to review first.

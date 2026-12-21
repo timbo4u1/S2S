@@ -1,6 +1,7 @@
 # S2S Post-Merge Documentation Reconciliation — 8.2.5.2.2.1
 
-**Status:** `RECONCILIATION_COMPLETE` (documentation-only; PR open, unmerged)
+**Status:** `RECONCILIATION_COMPLETE` — PR #45 MERGED (`67fb22b277f47d065350f0d0eca18fc0d1533348`).
+> **POST-PUBLICATION NOTE (2026-12-21):** `s2s-admission==0.1.0` has since been published to PyPI (run `50785842438`). Statements below describing publication as pending/not-authorized reflect the state at reconciliation time; see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`.
 **Date:** 2026-12-21
 **Base:** `origin/main` @ `20c8b3976a14a26868940308bbfeed761ca98cf7` (PR #44 merge commit)
 

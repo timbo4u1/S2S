@@ -13,10 +13,10 @@ no dataset downloads, no repository clone required.
 
 ## Install
 
-From PyPI (once published — release candidate as of 8.2.5):
+From PyPI (**published 2026-12-21** — `s2s-admission==0.1.0`):
 
 ```bash
-pip install s2s-admission
+python -m pip install s2s-admission==0.1.0
 ```
 
 From a source checkout (PR #38 merged; `admission-dist/` on `main`):

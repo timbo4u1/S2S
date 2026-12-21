@@ -63,7 +63,8 @@ All accessed 2026-12-20:
    tooling; the invitation must emphasize independent judgment and
    honest negative results.
 5. **Artifact not on PyPI:** handoff requires checksummed wheel/sdist —
-   small friction vs `pip install`, disclosed upfront.
+   small friction vs `pip install` (resolved: package published to
+   PyPI 2026-12-21), disclosed upfront.
 6. **License hesitation:** BUSL-1.1 may deter some evaluators;
    disclosed in brief + invitation.
 
@@ -71,9 +72,12 @@ All accessed 2026-12-20:
 
 - Repo public; `admission-dist/` merged on `main`.
 - PyPI `s2s-admission`: **404 as of 2026-12-20** — release candidate.
+  **Update 2026-12-21: `s2s-admission==0.1.0` published to PyPI** —
+  see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`.
 - Until publication: checksummed wheel/sdist handoff (hashes in the
   handoff checklist); evaluators must be told `pip install
-  s2s-admission` does not yet work.
+  s2s-admission` does not yet work. *(Superseded by the PyPI
+  publication above.)*
 - Protocol docs reach evaluators via repo (once PRs merge) or direct
   attachment.
 

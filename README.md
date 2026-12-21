@@ -36,14 +36,15 @@ S2S is **not** the policy model, not the trainer, and not a universal data-quali
 | Surface | Status | What it does |
 |---|---|---|
 | `s2s-certify` / `s2s-refinery` | `pip install s2s-certify` | Physics-based diagnostics for IMU/motion-sensor windows (GOLD/SILVER/BRONZE/REJECTED tiers). |
-| `s2s-admission` | `pip install` from `admission-dist/` (`s2s-admission` on PyPI is a release candidate, not yet published) | Evidence-gated, experiment-specific dataset admission + reproducible manifests. Bundles a synthetic demo profile; supports the DROID profile internally. |
+| `s2s-admission` | `python -m pip install s2s-admission==0.1.0` (published on PyPI 2026-12-21) | Evidence-gated, experiment-specific dataset admission + reproducible manifests. Bundles a synthetic demo profile; supports the DROID profile internally. |
 | Research experiments | `experiments/` | Selection-utility and representation-learning studies. Internal research artifacts; not product guarantees. |
 
 ## Quick start — synthetic admission demo (no data required)
 
 ```bash
 git clone https://github.com/timbo4u1/S2S && cd S2S
-pip install -e ./admission-dist        # stdlib only, Python 3.9+
+python -m pip install s2s-admission==0.1.0   # PyPI; stdlib only, Python 3.9+
+# or from a source checkout: pip install -e ./admission-dist
 
 s2s-admission inspect  --profile synthetic
 s2s-admission assess   --profile synthetic
@@ -104,7 +105,7 @@ The admission MVP is a **separate distribution** in `admission-dist/` — it is
 not part of the `s2s-certify` wheel:
 
 ```bash
-pip install -e ./admission-dist   # or: python -m build inside admission-dist/
+python -m pip install s2s-admission==0.1.0   # or: pip install -e ./admission-dist for source
 s2s-admission --help              # stdlib only, Python 3.9+
 python -m s2s_admission --help    # equivalent
 ```

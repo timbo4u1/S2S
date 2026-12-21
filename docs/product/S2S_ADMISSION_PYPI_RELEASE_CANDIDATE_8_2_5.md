@@ -6,7 +6,8 @@ project-wide BUSL-1.1 Licensed Work scope is now implemented in both
 LICENSE files; current artifact hashes and publication status are in
 `S2S_PYPI_PUBLICATION_PREFLIGHT_8_2_5_2_1.md` and
 `S2S_LICENSE_ALIGNMENT_IMPLEMENTATION_8_2_5_2_2.md`. The package
-remains unpublished.
+has since been published: `s2s-admission==0.1.0` on PyPI
+2026-12-21 — see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`.
 
 Baseline: PR #38 branch `feat/public-admission-mvp` (merged; see historical note above).
 The distribution was built from the exact working tree of that branch;

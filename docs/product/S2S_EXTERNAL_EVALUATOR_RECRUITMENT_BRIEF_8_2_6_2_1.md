@@ -56,7 +56,8 @@ prospect list.
 ## 5. What S2S provides
 
 - `s2s-admission` package artifact (wheel/sdist) + SHA-256 checksums —
-  **release candidate 0.1.0**; see publication status below.
+  **`s2s-admission==0.1.0`, published on PyPI 2026-12-21**; see
+  publication status below.
 - Installation guide, evaluation protocol, report template, adapter
   integration checklist.
 - A technical contact for **blocking questions only**; all questions
@@ -76,15 +77,14 @@ adapters, dataset conversion services, or training/integration help.
 
 ## 7. Publication status (honest disclosure)
 
-| Channel | Status as of 2026-12-20 |
+| Channel | Status |
 |---|---|
 | Public repo `github.com/timbo4u1/S2S` | Public; `admission-dist/` merged on `main` |
-| PyPI `s2s-admission` | **NOT published** — name checked 2026-12-20, HTTP 404; release candidate only |
-| Handoff artifact | Versioned wheel/sdist with SHA-256 (see handoff checklist) |
+| PyPI `s2s-admission` | **PUBLISHED 2026-12-21** — `s2s-admission==0.1.0`; see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`. (404 as of 2026-12-20 at drafting.) |
+| Handoff artifact | Versioned wheel/sdist with SHA-256 (see handoff checklist); PyPI release is preferred for new handoffs |
 
-Until PyPI publication, the package is distributed as a **checksummed
-wheel/sdist handoff** — `pip install s2s-admission` from PyPI does
-**not** currently work and must not be claimed.
+`python -m pip install s2s-admission==0.1.0` now works from PyPI.
+Checksummed wheel/sdist handoff remains available as fallback.
 
 ## 8. Licensing flag
 

@@ -12,11 +12,13 @@
 #     workflow:  release-admission.yml
 #     environment: pypi
 #
-# FIRST RELEASE CHECKLIST (owner actions, outside this repo):
-#   1. Register the trusted publisher on PyPI for `s2s-admission`.
-#   2. Create the `pypi` environment with required reviewers.
-#   3. Tag e.g. `s2s-admission-v0.1.0` and run this workflow.
-# Until then this workflow is inert.
+# FIRST RELEASE — COMPLETED 2026-12-21 via `workflow_dispatch` on
+# `67fb22b277f47d065350f0d0eca18fc0d1533348` (run 50785842438, SUCCESS;
+# `pypi` deployment owner-approved). Published `s2s-admission==0.1.0`.
+# No `s2s-admission-v*` tag or GitHub Release exists for 0.1.0.
+# Future releases: bump version, tag `s2s-admission-v<X.Y.Z>`, let the
+# tag trigger run — `skip_existing: false` means re-publishing an
+# existing version fails, which is the desired guard.
 
 name: release-s2s-admission
 

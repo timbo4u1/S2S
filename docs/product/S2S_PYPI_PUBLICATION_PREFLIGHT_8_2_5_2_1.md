@@ -1,7 +1,7 @@
 # S2S `s2s-admission` PyPI Publication Preflight — 8.2.5.2.1 (refreshed 8.2.5.2.2.1)
 
-**Status:** `PREFLIGHT_REFRESHED` — license alignment and package rebuild COMPLETE; **publication NOT authorized**
-**Refreshed:** 2026-12-21 (post-merge of PRs #42, #43, #44)
+**Status:** `SUPERSEDED — PUBLISHED` — `s2s-admission==0.1.0` was published to PyPI on 2026-12-21 via `release-admission.yml` run `50785842438` (`workflow_dispatch`, source commit `67fb22b277f47d065350f0d0eca18fc0d1533348`). See `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md` for the permanent release record and independent verification.
+**Refreshed:** 2026-12-21 (post-merge of PRs #42, #43, #44); publication note added 2026-12-21
 **Source baseline:** `main` @ `20c8b3976a14a26868940308bbfeed761ca98cf7` (PR #44 merge)
 **Package:** `s2s-admission==0.1.0` from `admission-dist/`
 
@@ -16,17 +16,17 @@
 | Clean install | **PASSED** — Python 3.9.6 and 3.11.13 (wheel + sdist) |
 | Admission test suite | **18 passed** |
 | Merge-triggered CI (PR #44, run `50744087053`) | **8/8 successful** |
-| PyPI publication | **NOT YET AUTHORIZED** |
-| Release tag `s2s-admission-v*` | **NOT CREATED** |
-| `release-admission.yml` dispatch | **NOT DISPATCHED** |
-| PyPI package `s2s-admission` | **NOT PUBLISHED** — subject to fresh availability check (§1) |
+| PyPI publication | **PUBLISHED 2026-12-21** — this preflight is now historical |
+| Release tag `s2s-admission-v*` | **NOT CREATED** — first release used `workflow_dispatch` (see release record §6) |
+| `release-admission.yml` dispatch | **DISPATCHED once** — run `50785842438`, SUCCESS |
+| PyPI package `s2s-admission` | **PUBLISHED** — `0.1.0` live; verified via JSON API + download + attestations |
 
 ## 1. Name / version availability
 
 | Check | Method | Result |
 |---|---|---|
-| PyPI project `s2s-admission` | `GET https://pypi.org/pypi/s2s-admission/json` | **HTTP 404 — name available** (re-verified 2026-12-21) |
-| PyPI version 0.1.0 | same endpoint | N/A (project absent) |
+| PyPI project `s2s-admission` | `GET https://pypi.org/pypi/s2s-admission/json` | **PUBLISHED** — project live, version `0.1.0` (verified 2026-12-21 post-release) |
+| PyPI version 0.1.0 | same endpoint | **EXISTS** — wheel + sdist, digests match workflow logs |
 | TestPyPI | not checked | — |
 
 PyPI names are first-come, first-served. **A pending Trusted Publisher registration does NOT reserve the name** — another party could register `s2s-admission` before the first successful publication. Re-check immediately before tagging.
@@ -58,7 +58,7 @@ Per PyPI documentation (`https://docs.pypi.org/trusted-publishers/creating-a-pro
 - On the **first successful trusted publication**, PyPI creates the project automatically — **manual project creation or a preliminary manual upload is NOT required**.
 - A pending publisher **does not reserve the project name**; the name can be claimed by anyone before first publish.
 
-**Actual pending-publisher registration — CANNOT BE VERIFIED from this environment** (requires the owner's authenticated PyPI account). Owner must visually confirm in PyPI → Account settings → Publishing the following expected values:
+**Actual pending-publisher registration — CANNOT BE VERIFIED from this environment** (requires the owner's authenticated PyPI account). **Update 2026-12-21: the publisher proved operational** — the trusted-publishing upload succeeded and PyPI publish attestations verify against `timbo4u1/S2S` + `release-admission.yml` + env `pypi` (see release record §3). Owner must visually confirm in PyPI → Account settings → Publishing the following expected values:
 
 | Field | Expected value | Verified state |
 |---|---|---|
@@ -92,6 +92,8 @@ From PR #44 implementation (8.2.5.2.2): wheel installed in fresh venvs on Python
 
 ## 5. Remaining publication sequence (when owner authorizes)
 
+> **COMPLETED 2026-12-21:** all steps below were executed — name confirmed, pending publisher worked, `pypi` deployment approved, owner authorized, `workflow_dispatch` run `50785842438` published `0.1.0`. Retained as the historical plan.
+
 License wording approval, LICENSE alignment, README section, rebuild, and clean-install verification are **already complete** — removed from the sequence.
 
 1. Re-confirm PyPI name `s2s-admission` availability (§1).
@@ -103,6 +105,8 @@ License wording approval, LICENSE alignment, README section, rebuild, and clean-
 7. Post-publish verification: PyPI project page, release metadata, artifact hashes, clean `pip install s2s-admission==0.1.0` in a fresh venv; then update external-handoff docs' publication disclosure.
 
 ## 6. Blockers / owner actions
+
+> **RESOLVED 2026-12-21:** publication completed (run `50785842438`). Items below are the pre-publication record.
 
 - **Owner action:** verify/create PyPI pending Trusted Publisher (all six fields, §2.2) — NOT VERIFIED from here.
 - **Owner action:** verify GitHub `pypi` environment has intended approval protection — API shows none configured.

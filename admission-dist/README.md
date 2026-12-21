@@ -4,7 +4,7 @@ Evidence-gated, experiment-specific admission and reproducible
 provenance for human and robot interaction datasets.
 
 ```bash
-pip install s2s-admission
+python -m pip install s2s-admission==0.1.0
 s2s-admission inspect --profile synthetic
 s2s-admission validate r1 --profile synthetic
 ```

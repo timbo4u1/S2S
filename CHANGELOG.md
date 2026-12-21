@@ -18,7 +18,7 @@
 
 - `admission-dist/`: standalone `s2s-admission` 0.1.0 distribution
   (wheel + sdist, console script `s2s-admission`, bundled synthetic
-  profile, stdlib only). Release candidate — not yet on PyPI.
+  profile, stdlib only). Published to PyPI as `s2s-admission==0.1.0` on 2026-12-21.
 - `.github/workflows/release-admission.yml`: PyPI Trusted Publishing
   (OIDC) proposal; inert until owner configures publisher + environment.
 - `admission-dist-packaging` CI job: dist build, twine check, wheel
@@ -28,8 +28,8 @@
 
 ### Notes
 - `s2s-admission` is **not** part of the `s2s-certify` PyPI
-  distribution; install it separately from `admission-dist/` or, once
-  published, `pip install s2s-admission`.
+  distribution; install it separately via
+  `python -m pip install s2s-admission==0.1.0` or from `admission-dist/`.
 - DROID pilot artifacts are not redistributed; see
   `docs/product/DROID_ADMISSION_MVP.md` for aggregate results.
 
