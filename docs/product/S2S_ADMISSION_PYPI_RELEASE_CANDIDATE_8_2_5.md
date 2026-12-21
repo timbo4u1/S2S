@@ -1,9 +1,14 @@
 # S2S Admission — PyPI Release Candidate (Milestone 8.2.5)
 
-**Status: RELEASE CANDIDATE — not published. No PyPI upload, no GitHub
-release, no merge performed or authorized by this milestone.**
+**Status: HISTORICAL SNAPSHOT — SUPERSEDED.** This 8.2.5 audit predates
+the merge of PR #38 and the license-alignment rebuild (PR #44). The
+project-wide BUSL-1.1 Licensed Work scope is now implemented in both
+LICENSE files; current artifact hashes and publication status are in
+`S2S_PYPI_PUBLICATION_PREFLIGHT_8_2_5_2_1.md` and
+`S2S_LICENSE_ALIGNMENT_IMPLEMENTATION_8_2_5_2_2.md`. The package
+remains unpublished.
 
-Baseline: PR #38 branch `feat/public-admission-mvp` (draft, unmerged).
+Baseline: PR #38 branch `feat/public-admission-mvp` (merged; see historical note above).
 The distribution was built from the exact working tree of that branch;
 record the merge commit SHA before any future publication.
 

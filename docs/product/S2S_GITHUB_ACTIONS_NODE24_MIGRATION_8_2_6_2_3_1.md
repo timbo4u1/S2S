@@ -1,9 +1,9 @@
 # S2S GitHub Actions Node24 Migration Audit — 8.2.6.2.3.1
 
-**Status:** `MIGRATION_COMPLETE`
+**Status:** `MIGRATION_COMPLETE` — PR #42 **MERGED** (merge commit `f319917399116b1c7840cd84ea90da8c27636ff6`); merge-triggered S2S CI run `50734483263` — **success** (post-merge status updated 2026-12-21)
 **Date:** 2026-12-21
-**PR:** https://github.com/timbo4u1/S2S/pull/42 (draft, unmerged)
-**Branch:** `ci/node24-actions-migration`
+**PR:** https://github.com/timbo4u1/S2S/pull/42 (merged)
+**Branch:** `ci/node24-actions-migration` (merged)
 **Base:** `main` @ `dd6ca417d` (PR #41 merge)
 
 ## 1. Workflow action inventory
@@ -91,4 +91,4 @@ PR #42 — run `50732030371`: **8/8 green**
 
 ## 9. Operating-restriction compliance
 
-No PyPI/TestPyPI upload, no tags, no GitHub release, no commits to `main`, PR left as draft unmerged, working tree preserved, `release-admission.yml` never triggered.
+No PyPI/TestPyPI upload, no tags, no GitHub release, no direct commits to `main`, working tree preserved, `release-admission.yml` never triggered. **Post-merge update (2026-12-21):** PR #42 was merged at `f319917399116b1c7840cd84ea90da8c27636ff6`; merge-triggered CI run `50734483263` succeeded. Migration audit details above remain accurate.

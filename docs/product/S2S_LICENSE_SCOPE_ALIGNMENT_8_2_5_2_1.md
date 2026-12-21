@@ -1,6 +1,10 @@
 # S2S License Scope Alignment — 8.2.5.2.1
 
-**Status:** `LICENSE_SCOPE_READY_FOR_OWNER_APPROVAL`
+> **HISTORICAL PROPOSAL — SUPERSEDED BY MILESTONE 8.2.5.2.2 / PR #44**
+>
+> The proposed project-wide Licensed Work scope below was **implemented and merged** via PR #44 (merge commit `20c8b3976a14a26868940308bbfeed761ca98cf7`, 2026-12-21). The explicit third-party-material exclusion was implemented; both LICENSE files were aligned and verified byte-identical; the `admission-dist/README.md` License section was added; fresh wheel/sdist builds passed `twine check` and clean-install verification. See `S2S_LICENSE_ALIGNMENT_IMPLEMENTATION_8_2_5_2_2.md` for the final implementation record. The proposal text below is preserved for historical context — where it differs from the merged wording, the merged LICENSE files are authoritative.
+
+**Original status (at time of writing):** `LICENSE_SCOPE_READY_FOR_OWNER_APPROVAL` — proposal and pre-implementation audit only; no LICENSE files were modified by PR #43.
 **Date:** 2026-12-21
 **Scope:** Clarify BUSL-1.1 Licensed Work scope across the whole S2S project and prepare `s2s-admission==0.1.0` for publication. **No publication authorized or performed.**
 

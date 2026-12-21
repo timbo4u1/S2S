@@ -19,7 +19,7 @@ From PyPI (once published — release candidate as of 8.2.5):
 pip install s2s-admission
 ```
 
-From a source checkout (current state — PR #38):
+From a source checkout (PR #38 merged; `admission-dist/` on `main`):
 
 ```bash
 git clone https://github.com/timbo4u1/S2S && cd S2S
