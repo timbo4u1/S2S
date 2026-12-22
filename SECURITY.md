@@ -2,8 +2,9 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest release on `main`. The
-`s2s-admission` MVP is unreleased; report issues against `main`.
+Security fixes are applied to the latest release on `main`.
+`s2s-admission==0.1.0` is publicly released on PyPI (2026-12-21);
+report issues against `main` and note the affected version.
 
 ## Reporting a vulnerability
 

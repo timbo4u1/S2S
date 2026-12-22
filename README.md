@@ -118,6 +118,26 @@ python -m s2s_admission --help    # equivalent
 - [`docs/S2S_pipeline_guide.md`](docs/S2S_pipeline_guide.md) — sensor-diagnostics pipeline
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CHANGELOG.md`](CHANGELOG.md)
 
+## Contact and independent evaluation
+
+| Purpose | Contact route |
+|---|---|
+| Independent evaluation inquiry | timur.davkarayev@gmail.com |
+| General questions and pilot interest | [GitHub Discussions](https://github.com/timbo4u1/S2S/discussions) |
+| Bugs and reproducible technical issues | [GitHub Issues](https://github.com/timbo4u1/S2S/issues) |
+| Code, documentation and adapter contributions | Fork + Pull Request (see [CONTRIBUTING.md](CONTRIBUTING.md)) |
+| Security vulnerabilities | [Private vulnerability reporting](https://github.com/timbo4u1/S2S/security/advisories/new) |
+
+Independent evaluations follow the protocol in
+[`docs/product/S2S_EXTERNAL_ENGINEERING_EVALUATION_PROTOCOL_8_2_6.md`](docs/product/S2S_EXTERNAL_ENGINEERING_EVALUATION_PROTOCOL_8_2_6.md):
+~1–2 engineering days, a 5–20 episode slice of a dataset the evaluator
+controls, raw data stays in the evaluator's environment, and only
+sanitized profiles/requirements/manifests/reports are shared back.
+Technical support is limited to blocking questions within the agreed
+evaluation window. Evaluator identity and findings are published only
+with explicit permission. `s2s-admission` is BUSL-1.1
+source-available — review [LICENSE](LICENSE) before participating.
+
 ## Citation
 
 If you use S2S, please cite the software DOI:
