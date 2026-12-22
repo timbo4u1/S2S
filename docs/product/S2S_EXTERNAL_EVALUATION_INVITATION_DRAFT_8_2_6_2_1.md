@@ -11,7 +11,8 @@ Send via each prospect's official contact route only.
 Dear Dr./Prof. `[Last Name]` / `[Team]` team,
 
 I'm writing from the S2S project (https://github.com/timbo4u1/S2S),
-author Timur Davkarayev. We build `s2s-admission`, a small
+author Timur Davkarayev. I develop and maintain
+`s2s-admission` as part of the S2S project — a small
 **source-available tool licensed under BUSL-1.1** that answers a
 narrow question about robot interaction datasets: *given evidence
 about each episode and a specific experiment's requirements, which
@@ -28,9 +29,13 @@ demonstrations / UMI in-the-wild manipulation data / BridgeData V2 /
 RoboCasa demonstration corpus]` is directly relevant: teams
 collecting real-world interaction data increasingly need to decide,
 per experiment, which episodes are admissible under explicit
-requirements — and to prove it later. That is exactly what
-`s2s-admission` does, fail-closed: unknown evidence stays unknown
-and is never converted to a pass.
+requirements — and to prove it later. S2S preserves
+unknown and unestablished evidence explicitly and evaluates records
+against experiment-specific requirements. For version 0.1.0, users
+must run `assess` and require `assess_consistent=true` before relying
+on `validate` results. The engine cannot independently verify whether
+an adapter has faithfully represented raw source data; that remains
+an adapter-side responsibility.
 
 **What we're asking:** a small, independent technical evaluation —
 roughly 1–2 engineering days. Your team would:
