@@ -10,57 +10,77 @@ Send via each prospect's official contact route only.
 
 Dear Dr./Prof. `[Last Name]` / `[Team]` team,
 
-I'm writing from the S2S project (https://github.com/timbo4u1/S2S). We
-build `s2s-admission`, a small open-source tool that answers a narrow
-question about robot interaction datasets: *given evidence about each
-episode and a specific experiment's requirements, which episodes may be
-admitted — and which cannot be established?* It produces auditable,
-reproducible training-data manifests with SHA-256 verification.
+I'm writing from the S2S project (https://github.com/timbo4u1/S2S),
+author Timur Davkarayev. We build `s2s-admission`, a small
+**source-available tool licensed under BUSL-1.1** that answers a
+narrow question about robot interaction datasets: *given evidence
+about each episode and a specific experiment's requirements, which
+episodes may be admitted — and which cannot be established?* It
+produces auditable, reproducible training-data manifests with
+SHA-256 verification.
+
+`v0.1.0` is publicly available on PyPI
+(`python -m pip install s2s-admission==0.1.0`), standard library
+only, Python 3.9+.
 
 Your group's work on `[specific dataset/project — e.g., ALOHA/ACT
 demonstrations / UMI in-the-wild manipulation data / BridgeData V2 /
-Raiden teleop datasets]` is directly relevant: teams collecting
-real-world interaction data increasingly need to decide, per
-experiment, which episodes are admissible under explicit requirements
-— and to prove it later. That is exactly what `s2s-admission` does,
-fail-closed: unknown evidence stays unknown and is never converted to
-a pass.
+RoboCasa demonstration corpus]` is directly relevant: teams
+collecting real-world interaction data increasingly need to decide,
+per experiment, which episodes are admissible under explicit
+requirements — and to prove it later. That is exactly what
+`s2s-admission` does, fail-closed: unknown evidence stays unknown
+and is never converted to a pass.
 
 **What we're asking:** a small, independent technical evaluation —
 roughly 1–2 engineering days. Your team would:
 
-1. Install the package (Python 3.9+, standard library only) in a clean
+1. Install `s2s-admission==0.1.0` from PyPI in a clean environment.
+2. Build an adapter-produced evidence profile from 5–20 episodes of
+   a dataset **you control** — the raw data never leaves your
    environment.
-2. Build an adapter-produced evidence profile from 5–20 episodes of a
-   dataset **you control** — the raw data never leaves your environment.
 3. Run the five commands (`inspect`, `assess`, `validate`, `manifest`,
    `verify`) under two experiment-requirement documents.
 4. Report expected vs. observed admission verdicts using our written
    protocol and report template.
 
-**What we provide:** the package artifact with SHA-256 checksums, the
-full evaluation protocol, report template, and adapter checklist. One
-technical contact for blocking questions only — all assistance is
-logged.
+Only sanitized artifacts are shared back: evidence profiles,
+requirements documents, manifests and the report — never raw
+datasets, credentials, or private paths.
 
-**What this is not:** a partnership proposal, a sales engagement, or a
-request for endorsement. Participation is entirely optional, and a
-negative or "no" result is a valid and useful outcome — we explicitly
-want to know where the tool fails for real engineering teams.
+**What we provide:** installation instructions, the full evaluation
+protocol, report template, and adapter integration checklist (all in
+the public repo under `docs/product/`). One technical contact for
+blocking questions only — all assistance is logged. Your identity
+and findings will not be published without your explicit written
+permission.
 
-**Honest limitations:** `s2s-admission` is alpha software (v0.1.0,
-published on PyPI 2026-12-21); it consumes adapter-produced evidence
-profiles rather than parsing raw datasets directly; it does not claim
-that admitted data improves training outcomes or robot task success;
-and it is licensed BUSL-1.1, which you may wish to review first.
+**What this is not:** a partnership proposal, a sales engagement, or
+a request for endorsement. Participation is entirely voluntary — a
+negative or "no" result is a valid and useful outcome, and we
+explicitly want to know where the tool fails for real engineering
+teams.
+
+**Honest limitations:** `s2s-admission` is alpha software (v0.1.0);
+it consumes adapter-produced evidence profiles rather than parsing
+raw datasets directly; it does not claim that admitted data improves
+training outcomes or robot task success; and it is licensed
+**BUSL-1.1 — a source-available license, not OSI open source**,
+which you may wish to review first.
 
 If you're open to it, I'd be glad to send the protocol and handoff
 materials. Happy to answer questions either way.
 
 Best regards,
-`[Sender name]`
+Timur Davkarayev
 S2S project — https://github.com/timbo4u1/S2S
-`[Contact route]`
+Contact: timur.davkarayev@gmail.com
+
+Resources:
+- Repository: https://github.com/timbo4u1/S2S
+- Package: https://pypi.org/project/s2s-admission/
+- Installation guide: `docs/product/S2S_ADMISSION_INSTALLATION_GUIDE_8_2_5.md`
+- Evaluation protocol: `docs/product/S2S_EXTERNAL_ENGINEERING_EVALUATION_PROTOCOL_8_2_6.md`
 
 ---
 

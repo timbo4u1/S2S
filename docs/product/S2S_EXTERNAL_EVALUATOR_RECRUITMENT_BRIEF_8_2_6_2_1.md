@@ -88,10 +88,11 @@ Checksummed wheel/sdist handoff remains available as fallback.
 
 ## 8. Licensing flag
 
-The package is licensed **BUSL-1.1** (same as the repository). This is
-unusual for scientific tooling — prospective evaluators should review
-the LICENSE before installing. S2S makes no legal determination; the
-license may be revisited before publication.
+The package is licensed **BUSL-1.1** (same as the repository) — a
+source-available license, not OSI open source. `s2s-admission==0.1.0`
+has been published to PyPI under these terms; evaluators should
+review the LICENSE in the repository before beginning. S2S makes no
+legal determination, and no license change is currently promised.
 
 ## 9. Safeguards (summary — full text in protocol §7)
 

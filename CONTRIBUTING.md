@@ -47,11 +47,27 @@ CI runs the full suite plus physics-core smoke checks on every PR.
 Keep `tests/test_admission_mvp.py` green; add tests for any new
 verdict path or profile-schema change.
 
+## Contact routes
+
+| Purpose | Route |
+|---|---|
+| Independent evaluation inquiry | timur.davkarayev@gmail.com |
+| General questions / pilot interest | GitHub Discussions |
+| Bugs | GitHub Issues |
+| Contributions | Fork + PR against `main` (below) |
+| Security | Private vulnerability reporting (see SECURITY.md) |
+
 ## Pull requests
 
+- External contributors use **their own forks** and open pull requests
+  against `main`. No direct write access to `main` is offered as part
+  of evaluator participation or otherwise.
 - Branch from `main`; open PRs as draft until CI is green.
-- Keep commits focused; do not include generated datasets, logs, or
-  local machine paths.
+- Keep commits focused; do not include generated datasets, logs,
+  credentials, personal operator data, or local absolute paths.
+- Adapter examples and synthetic fixtures are welcome when they comply
+  with the ground rules above (no raw datasets, honest UNKNOWN
+  handling).
 - Update `CHANGELOG.md` for user-visible changes.
 
 ## Reporting issues
