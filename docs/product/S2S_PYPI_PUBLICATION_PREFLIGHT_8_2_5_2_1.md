@@ -46,7 +46,7 @@ PyPI names are first-come, first-served. **A pending Trusted Publisher registrat
 | Publish action | `pypa/gh-action-pypi-publish@release/v1` (Docker) | **MATCH** — untouched by Node24 migration |
 | Actions versions | Node24 line (checkout@v7, setup-python@v7, upload-artifact@v7, download-artifact@v8) | **MATCH** |
 | GitHub `pypi` environment | exists | **MATCH** — exists via API |
-| `pypi` environment protection rules | required reviewers / manual approval intended | **NOT VERIFIED / FINDING** — `gh api repos/timbo4u1/S2S/environments/pypi` returned `protection_rules: []`. **No required-reviewers rule is visible.** Owner must verify in repo Settings → Environments whether approval is configured; if absent, the publish job would run without manual approval once triggered. |
+| `pypi` environment protection rules | required reviewers / manual approval intended | **HISTORICAL API OBSERVATION → RESOLVED OPERATIONALLY** — at audit time `gh api` returned `protection_rules: []` (no reviewers visible via API). **Later evidence:** the owner configured and exercised `pypi` deployment approval — publish run `50785842438` records the owner approving the `pypi` deployment, and publish completed only after that approval (see release record §1). Current settings were not independently re-read post-publication; the operational evidence is the approval gate in the successful run. |
 | Release tag `s2s-admission-v*` | none | **MATCH** — `git ls-remote --tags` shows only certify `v1.x` tags |
 
 ### 2.2 PyPI-side Trusted Publisher (pending publisher)
@@ -58,16 +58,16 @@ Per PyPI documentation (`https://docs.pypi.org/trusted-publishers/creating-a-pro
 - On the **first successful trusted publication**, PyPI creates the project automatically — **manual project creation or a preliminary manual upload is NOT required**.
 - A pending publisher **does not reserve the project name**; the name can be claimed by anyone before first publish.
 
-**Actual pending-publisher registration — CANNOT BE VERIFIED from this environment** (requires the owner's authenticated PyPI account). **Update 2026-12-21: the publisher proved operational** — the trusted-publishing upload succeeded and PyPI publish attestations verify against `timbo4u1/S2S` + `release-admission.yml` + env `pypi` (see release record §3). Owner must visually confirm in PyPI → Account settings → Publishing the following expected values:
+**Actual pending-publisher registration — CANNOT BE VERIFIED from this environment** (requires the owner's authenticated PyPI account; no visual settings inspection was performed). **Update 2026-12-21: `OPERATIONALLY VERIFIED — successful OIDC publication and verified PEP 740 attestations`.** Trusted Publishing authenticated the workflow, both files uploaded, and `pypi-attestations verify` passes for both distributions against `timbo4u1/S2S` + `release-admission.yml` + commit `67fb22b` + `workflow_dispatch` + env `pypi` (see `S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md` §3). This confirms the registration functioned correctly; it does not constitute a manual inspection of the account-level Publishing settings page. Expected values for reference:
 
 | Field | Expected value | Verified state |
 |---|---|---|
-| PyPI project name | `s2s-admission` | **NOT VERIFIED** |
-| Publisher | GitHub | **NOT VERIFIED** |
-| Owner | `timbo4u1` | **NOT VERIFIED** |
-| Repository | `S2S` | **NOT VERIFIED** |
-| Workflow | `release-admission.yml` | **NOT VERIFIED** |
-| GitHub environment | `pypi` | **NOT VERIFIED** |
+| PyPI project name | `s2s-admission` | **OPERATIONALLY VERIFIED** (project auto-created on first trusted publish) |
+| Publisher | GitHub | **OPERATIONALLY VERIFIED** (OIDC exchange succeeded) |
+| Owner | `timbo4u1` | **OPERATIONALLY VERIFIED** (attestation identity) |
+| Repository | `S2S` | **OPERATIONALLY VERIFIED** (attestation SAN) |
+| Workflow | `release-admission.yml` | **OPERATIONALLY VERIFIED** (attestation SAN `release-admission.yml@refs/heads/main`) |
+| GitHub environment | `pypi` | **OPERATIONALLY VERIFIED** (deployment approval exercised) |
 
 If no pending publisher is registered, the owner must create one before tagging — otherwise the publish job's OIDC exchange will fail.
 
@@ -90,7 +90,7 @@ Historical artifact sets (pre-license-alignment, superseded): 8.2.5.1 audit hash
 
 From PR #44 implementation (8.2.5.2.2): wheel installed in fresh venvs on Python 3.9.6 and 3.11.13 — version 0.1.0, `s2s-admission --help`, `python -m s2s_admission`, inspect/assess/validate r1–r3/manifest/verify, tamper detection, site-packages-only resolution: **all pass**. Sdist `pip install` verified on 3.11.13. Python 3.10/3.12 covered by CI `admission-python-compat` matrix (8/8 green on PR #44 merge run `50744087053`).
 
-## 5. Remaining publication sequence (when owner authorizes)
+## 5. Historical publication sequence — completed 2026-12-21
 
 > **COMPLETED 2026-12-21:** all steps below were executed — name confirmed, pending publisher worked, `pypi` deployment approved, owner authorized, `workflow_dispatch` run `50785842438` published `0.1.0`. Retained as the historical plan.
 
@@ -104,16 +104,19 @@ License wording approval, LICENSE alignment, README section, rebuild, and clean-
 6. `release-admission.yml` triggers on the tag → build job → publish job → Trusted Publishing to PyPI.
 7. Post-publish verification: PyPI project page, release metadata, artifact hashes, clean `pip install s2s-admission==0.1.0` in a fresh venv; then update external-handoff docs' publication disclosure.
 
-## 6. Blockers / owner actions
+## 6. Historical pre-publication blockers and owner actions — resolved
 
 > **RESOLVED 2026-12-21:** publication completed (run `50785842438`). Items below are the pre-publication record.
 
-- **Owner action:** verify/create PyPI pending Trusted Publisher (all six fields, §2.2) — NOT VERIFIED from here.
-- **Owner action:** verify GitHub `pypi` environment has intended approval protection — API shows none configured.
-- **Owner action:** final publication authorization, then tag creation.
-- BUSL-1.1 license choice itself remains an owner-confirmed decision (unchanged; project-wide scope now implemented).
+- **COMPLETED:** PyPI pending publisher successfully used (first trusted publish auto-created the project; OIDC + attestations verified — §2.2).
+- **COMPLETED:** `pypi` deployment approved by owner during run `50785842438`.
+- **COMPLETED:** first publication authorized and executed via `workflow_dispatch`; `s2s-admission==0.1.0` publicly available and independently verified (release record).
+- **Note:** no `s2s-admission-v*` tag or GitHub Release was created for 0.1.0; publication authorization applied to this first release only — any future version still requires the normal release process.
+- BUSL-1.1 license choice itself remains an owner-confirmed decision (unchanged; project-wide scope implemented).
 - `s2s-certify` packaging unchanged (pyproject 1.8.0).
 
 ## 7. Compliance
 
-No PyPI/TestPyPI upload, no project creation, no tag, no release, no workflow dispatch, no Trusted Publisher or environment changes, no LICENSE/code/workflow modifications, no commits to `main`. Documentation refresh only.
+*(Original pre-publication compliance state — accurate only before run `50785842438` on 2026-12-21.)* No PyPI/TestPyPI upload, no project creation, no tag, no release, no workflow dispatch, no Trusted Publisher or environment changes, no LICENSE/code/workflow modifications, no commits to `main`. Documentation refresh only.
+
+**Post-publication note:** the publication itself was performed separately by the owner-authorized release run `50785842438` (`workflow_dispatch`, SUCCESS). No `s2s-admission-v*` tag or GitHub Release exists for 0.1.0. Permanent record: `docs/product/S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`.

@@ -75,6 +75,8 @@ Tamper test (py3.11): modified manifest → `verify` prints FAILURES, exit 1.
 
 ## 8. Compliance
 
-No publication, no tag, no release, no workflow dispatch, no changes to BUSL terms/dates/grant, no application-code changes, no unrelated doc edits, no datasets/credentials/paths in package. Working tree preserved.
+*(Compliance state at the time of license implementation, before first publication — accurate as of PR #44, 2026-12-21.)* No publication, no tag, no release, no workflow dispatch, no changes to BUSL terms/dates/grant, no application-code changes, no unrelated doc edits, no datasets/credentials/paths in package. Working tree preserved.
 
 **Post-merge update (2026-12-21):** PR #44 was reviewed and merged by the owner at `20c8b3976a14a26868940308bbfeed761ca98cf7`; merge-triggered CI run `50744087053` passed 8/8 jobs. All implementation details, artifact hashes, build results, test results, and Python-version limitations above remain accurate as executed. This document no longer represents pending work.
+
+**Post-publication update (2026-12-21):** PR #46 merged (`e1f64b82bdf33accbc23c78ac118dfe6650ce994`). `s2s-admission==0.1.0` was subsequently published to PyPI — `release-admission.yml` run `50785842438`, trigger `workflow_dispatch`, both wheel and sdist uploaded successfully, `pypi` deployment owner-approved. Independent verification (artifact hashes, PEP 740 attestations, clean installs) is recorded in `docs/product/S2S_ADMISSION_PYPI_RELEASE_RECORD_0_1_0.md`. No `s2s-admission-v*` tag or GitHub Release exists for 0.1.0.
