@@ -201,7 +201,7 @@ jobs:
           PY
 
       - name: Admission unit tests
-        run: python -m pytest tests/test_admission_mvp.py -v --tb=short
+        run: python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py -v --tb=short
 
       - name: Determinism check
         run: |
@@ -235,7 +235,7 @@ jobs:
         run: |
           (cd admission-dist && python -m s2s_admission inspect --profile synthetic -o /tmp/i.json)
           (cd admission-dist && python -m s2s_admission assess  --profile synthetic -o /tmp/a.json)
-          python -m pytest tests/test_admission_mvp.py -q
+          python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py -q
 
   packaging:
     runs-on: ubuntu-latest
@@ -309,7 +309,7 @@ jobs:
           /tmp/adm_venv/bin/s2s-admission inspect  --profile synthetic -o /tmp/adm_i.json
           /tmp/adm_venv/bin/s2s-admission assess   --profile synthetic -o /tmp/adm_a.json
           /tmp/adm_venv/bin/s2s-admission manifest r1 --profile synthetic -o /tmp/adm_m.json
-          /tmp/adm_venv/bin/s2s-admission verify /tmp/adm_m.json --profile synthetic -o /tmp/adm_v.json
+          /tmp/adm_venv/bin/s2s-admission verify /tmp/adm_m.json --profile synthetic --requirements r1 -o /tmp/adm_v.json
           python - <<'PY'
           import json
           assert json.load(open('/tmp/adm_v.json'))['all_passed']

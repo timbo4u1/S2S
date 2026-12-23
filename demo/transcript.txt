@@ -271,7 +271,8 @@ manifest: fc981466dfb1e67c…
 episodes: 6  admitted: 4  counts: {'ADMISSIBLE': 2, 'CONDITIONAL': 2, 'INADMISSIBLE': 2}
 (0.01s)
 cmp: manifests identical
-$ python -m s2s_admission verify manifest.json --profile synthetic
+$ python -m s2s_admission verify manifest.json --profile synthetic --requirements r1
+integrity: PASSED  decisions_verified: True
 verification: ALL CHECKS PASSED
 (0.01s)
  },

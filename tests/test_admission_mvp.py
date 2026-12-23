@@ -127,14 +127,14 @@ def test_blocked_never_downgraded_by_ack(profile):
 # ---------------------------------------------------------------------------
 def test_manifest_determinism(profile):
     val = core.validate_dataset(profile, str(R1))
-    m1 = core.build_manifest(val, profile)
-    m2 = core.build_manifest(val, profile)
+    m1 = core.build_manifest(profile, str(R1))
+    m2 = core.build_manifest(profile, str(R1))
     assert m1["manifest_sha256"] == m2["manifest_sha256"]
 
 
 def test_manifest_contents(profile):
     val = core.validate_dataset(profile, str(R1))
-    m = core.build_manifest(val, profile)
+    m = core.build_manifest(profile, str(R1))
     assert m["n_episodes"] == 6
     assert m["n_admitted"] == 4
     assert m["profile"]["sha256"] == profile["_profile_sha256"]
@@ -145,10 +145,10 @@ def test_manifest_contents(profile):
 
 def test_verify_passes(profile, tmp_path):
     val = core.validate_dataset(profile, str(R1))
-    m = core.build_manifest(val, profile)
+    m = core.build_manifest(profile, str(R1))
     mp = tmp_path / "man.json"
     mp.write_text(json.dumps(m))
-    rep = core.verify_manifest(str(mp), profile)
+    rep = core.verify_manifest(str(mp), profile, requirements_path=str(R1))
     assert rep["all_passed"]
     assert rep["checks"]["content_files_rehashed_ok"] == 6
     assert rep["checks"]["episode_identities_verified"] == 6
@@ -156,24 +156,24 @@ def test_verify_passes(profile, tmp_path):
 
 def test_verify_detects_tampering(profile, tmp_path):
     val = core.validate_dataset(profile, str(R1))
-    m = core.build_manifest(val, profile)
+    m = core.build_manifest(profile, str(R1))
     m["episodes"][0]["content_sha256"] = "0" * 64
     mp = tmp_path / "man.json"
     mp.write_text(json.dumps(m))
-    rep = core.verify_manifest(str(mp), profile)
+    rep = core.verify_manifest(str(mp), profile, requirements_path=str(R1))
     assert not rep["all_passed"]
 
 
 def test_verify_detects_missing_content(profile, tmp_path):
     val = core.validate_dataset(profile, str(R1))
-    m = core.build_manifest(val, profile)
+    m = core.build_manifest(profile, str(R1))
     m["episodes"][0]["content_path"] = "content/does_not_exist.bin"
     # fix self-hash so only content check fails
     m["manifest_sha256"] = core.sha256_obj(
         {k: v for k, v in m.items() if k != "manifest_sha256"})
     mp = tmp_path / "man.json"
     mp.write_text(json.dumps(m))
-    rep = core.verify_manifest(str(mp), profile)
+    rep = core.verify_manifest(str(mp), profile, requirements_path=str(R1))
     assert not rep["all_passed"]
     assert rep["checks"]["content_files_rehashed_failed"]
 

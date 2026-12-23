@@ -25,6 +25,36 @@ from pathlib import Path
 
 from . import (ADMISSION_VERSION, EVIDENCE_SCHEMA, PROFILE_VERSION,
                VERDICTS)
+from .requirements import (RequirementsError, load_requirements,
+                           validate_requirements)
+
+
+class ProfileInconsistentError(Exception):
+    """The profile's declared eligibility verdicts contradict its
+    evidence hard gates (detectable inconsistency — NOT proof of
+    adapter misrepresentation of raw source data, which the engine
+    cannot verify).
+
+    `.mismatches` / `.affected_episode_indices` are machine-readable.
+    """
+
+    def __init__(self, mismatches, dataset_id=None):
+        self.mismatches = list(mismatches)
+        self.dataset_id = dataset_id
+        self.affected_episode_indices = sorted(
+            {m["episode_index"] for m in self.mismatches})
+        summary = "; ".join(
+            f"episode {m['episode_index']}: {m['issue']}"
+            for m in self.mismatches[:5])
+        super().__init__(
+            "profile evidence/eligibility inconsistency: " + summary)
+
+    def to_dict(self):
+        return {"error": "profile_inconsistent",
+                "dataset_id": self.dataset_id,
+                "affected_episode_indices":
+                    self.affected_episode_indices,
+                "consistency_mismatches": self.mismatches}
 
 
 # ---------------------------------------------------------------------------
@@ -115,6 +145,28 @@ def inspect_profile(profile):
     }
 
 
+def _episode_consistency_issue(e):
+    """Hard-gate re-check mirroring the frozen eligibility gates:
+    INADMISSIBLE declared but evidence shows a verified pair with
+    consistent dims is suspicious; CONDITIONAL/ADMISSIBLE with an
+    unverified pair, missing dim, or failed finiteness is impossible.
+    Returns a mismatch dict or None."""
+    prov = e["evidence"]["provenance"]
+    act = e["evidence"]["action_integrity"]
+    hard_fail = (
+        not prov.get("verified_pair")
+        or act.get("dim") is None
+        or act.get("all_finite") is False
+    )
+    verdict = e["eligibility"]["verdict"]
+    if hard_fail and verdict in ("ADMISSIBLE", "CONDITIONAL"):
+        return {
+            "episode_index": e["episode_index"],
+            "declared": verdict,
+            "issue": "hard_evidence_failure_but_eligible_verdict"}
+    return None
+
+
 def assess_profile(profile):
     """Re-verify declared eligibility verdicts against evidence hard
     gates (fail-closed sanity check) and report the assessment."""
@@ -125,23 +177,9 @@ def assess_profile(profile):
     for e in profile["episodes"]:
         verdict = e["eligibility"]["verdict"]
         counts[verdict] += 1
-        # hard sanity re-checks mirroring the frozen eligibility gates:
-        # INADMISSIBLE declared but evidence shows a verified pair with
-        # consistent dims is suspicious; CONDITIONAL/ADMISSIBLE with an
-        # unverified pair is impossible.
-        prov = e["evidence"]["provenance"]
-        act = e["evidence"]["action_integrity"]
-        hard_fail = (
-            not prov.get("verified_pair")
-            or act.get("dim") is None
-            or e["evidence"].get("action_integrity", {})
-            .get("all_finite") is False
-        )
-        if hard_fail and verdict in ("ADMISSIBLE", "CONDITIONAL"):
-            mismatches.append({
-                "episode_index": e["episode_index"],
-                "declared": verdict,
-                "issue": "hard_evidence_failure_but_eligible_verdict"})
+        issue = _episode_consistency_issue(e)
+        if issue:
+            mismatches.append(issue)
         episodes.append({
             "episode_index": e["episode_index"],
             "record_id": e["record_id"],
@@ -173,7 +211,16 @@ def _ev(e):
 
 def validate_episode(episode, r, r_sha):
     """Admission decision for one profile episode under requirements R.
-    episode: one element of profile['episodes']."""
+    episode: one element of profile['episodes'].
+
+    The requirements mapping is strictly validated and the episode's
+    own evidence/eligibility consistency is enforced — a detected
+    inconsistency raises ProfileInconsistentError rather than
+    producing a decision."""
+    validate_requirements(r, require_schema=False)
+    issue = _episode_consistency_issue(episode)
+    if issue:
+        raise ProfileInconsistentError([issue])
     ev = _ev(episode)
     elig = episode["eligibility"]["verdict"]
     req = r.get("requires", {})
@@ -268,8 +315,20 @@ def validate_episode(episode, r, r_sha):
 
 
 def validate_dataset(profile, rpath):
-    r = json.loads(Path(rpath).read_text())
-    r_sha = sha256_file(rpath)
+    """Apply requirements R to every episode of a loaded profile.
+
+    Hard gates, in order:
+      1. requirements document strictly schema-validated
+         (RequirementsError on any deviation);
+      2. profile evidence/eligibility consistency enforced
+         (ProfileInconsistentError — no decisions are produced).
+    """
+    r, r_sha = load_requirements(rpath)
+    assess = assess_profile(profile)
+    if not assess["assess_consistent"]:
+        raise ProfileInconsistentError(
+            assess["consistency_mismatches"],
+            dataset_id=profile.get("dataset_id"))
     decisions = [validate_episode(e, r, r_sha)
                  for e in profile["episodes"]]
     from collections import Counter
@@ -288,7 +347,19 @@ def validate_dataset(profile, rpath):
 # ---------------------------------------------------------------------------
 # manifest
 # ---------------------------------------------------------------------------
-def build_manifest(validation, profile):
+def build_manifest(profile, requirements_path):
+    """Build a deterministic admission manifest for `profile` under
+    the requirements document at `requirements_path`.
+
+    Decisions are always generated by the trusted engine path
+    (`validate_dataset`) — caller-supplied decision files are not
+    accepted. Both the requirements-schema and profile-consistency
+    gates apply."""
+    validation = validate_dataset(profile, requirements_path)
+    return _manifest_from_validation(validation, profile)
+
+
+def _manifest_from_validation(validation, profile):
     """Deterministic manifest over the profile's episodes."""
     by_idx = {e["episode_index"]: e for e in profile["episodes"]}
     entries = []
@@ -346,10 +417,72 @@ def build_manifest(validation, profile):
 # ---------------------------------------------------------------------------
 # verify
 # ---------------------------------------------------------------------------
-def verify_manifest(manifest_path, profile=None):
-    """Independent verification: manifest self-hash, profile hash,
-    per-episode identity vs profile, optional content re-hash,
-    conditional restriction/ack preservation, count consistency."""
+def _semantic_decision_mismatches(manifest, validation):
+    """Compare manifest episode entries against freshly recomputed
+    engine decisions. Returns a list of mismatch dicts."""
+    mismatches = []
+    man_by_idx = {e["episode_index"]: e for e in manifest["episodes"]}
+    val_by_idx = {d["episode_index"]: d for d in validation["decisions"]}
+    for idx, d in sorted(val_by_idx.items()):
+        me = man_by_idx.get(idx)
+        if me is None:
+            mismatches.append({"episode_index": idx,
+                               "issue": "decision_missing_from_manifest"})
+            continue
+        bad = [k for k, ok in {
+            "record_id": me.get("record_id") == d["record_id"],
+            "stage1_verdict": me.get("eligibility_verdict")
+            == d["stage1_verdict"],
+            "admission": me.get("admission") == d["admission"],
+            "reasons": me.get("reasons") == d["reasons"],
+            "restrictions": me.get("restrictions")
+            == d["restrictions"],
+            "conditional_acknowledged":
+                me.get("conditional_acknowledged")
+                == d["conditional_acknowledged"],
+        }.items() if not ok]
+        if bad:
+            mismatches.append({"episode_index": idx,
+                               "fields": bad})
+    for idx in man_by_idx:
+        if idx not in val_by_idx:
+            mismatches.append({"episode_index": idx,
+                               "issue": "manifest_episode_not_in_"
+                                        "recomputed_decisions"})
+    if manifest.get("counts") != validation["counts"]:
+        mismatches.append({"issue": "counts_mismatch",
+                           "manifest": manifest.get("counts"),
+                           "recomputed": validation["counts"]})
+    expected_admitted = sorted(
+        idx for idx, d in val_by_idx.items()
+        if d["admission"] in ("ADMISSIBLE", "CONDITIONAL"))
+    if sorted(manifest.get("admitted_episode_indices", [])) \
+            != expected_admitted:
+        mismatches.append({"issue": "admitted_episode_indices_mismatch"})
+    return mismatches
+
+
+def verify_manifest(manifest_path, profile=None, requirements_path=None):
+    """Independent verification of an admission manifest.
+
+    Two independent result classes are reported separately:
+
+    - ``integrity``: manifest self-hash, profile hash, per-episode
+      identity vs the profile, content re-hash, conditional
+      restriction/acknowledgement preservation, count consistency.
+    - ``semantic``: every recorded admission decision is recomputed
+      by the trusted engine path from the supplied profile and the
+      exact requirements document (identified by SHA-256 +
+      experiment_id). Requires both ``profile`` and a readable
+      ``requirements_path`` (defaults to the path recorded in the
+      manifest when it still exists).
+
+    ``all_passed`` is true ONLY when integrity passes AND semantic
+    decision correctness was actually verified. Hashes are not
+    signatures; verification does not authenticate who created a
+    profile and cannot prove an adapter faithfully represented raw
+    source data.
+    """
     m = json.loads(Path(manifest_path).read_text())
     report = {"manifest_path": str(manifest_path), "checks": {}}
 
@@ -414,9 +547,53 @@ def verify_manifest(manifest_path, profile=None):
                if e["admission"] in ("ADMISSIBLE", "CONDITIONAL"))
         == sorted(m["admitted_episode_indices"]))
 
-    report["all_passed"] = all(
+    integrity_ok = all(
         v for k, v in report["checks"].items()
         if isinstance(v, bool)) and not any(
         report["checks"].get(k) for k in
         ("episode_identities_failed", "content_files_rehashed_failed"))
+    report["integrity_passed"] = integrity_ok
+
+    # -- semantic verification: recompute decisions via the engine ----
+    semantic = {"performed": False, "decisions_match": False,
+                "mismatches": []}
+    if profile is None:
+        semantic["reason"] = "profile_not_supplied"
+    else:
+        req_path = requirements_path or \
+            m.get("requirements", {}).get("path")
+        if not req_path or not Path(req_path).exists():
+            semantic["reason"] = "requirements_not_available"
+        else:
+            semantic["requirements_path"] = str(req_path)
+            try:
+                validation = validate_dataset(profile, req_path)
+            except (RequirementsError, ProfileInconsistentError,
+                    ValueError, OSError) as exc:
+                semantic["error"] = str(exc)
+                if isinstance(exc, ProfileInconsistentError):
+                    semantic["consistency_mismatches"] = \
+                        exc.mismatches
+            else:
+                semantic["performed"] = True
+                semantic["requirements_sha256"] = \
+                    validation["requirements_sha256"]
+                semantic["requirements_identity_match"] = (
+                    validation["requirements_sha256"]
+                    == m.get("requirements", {}).get("sha256")
+                    and validation["requirements_id"]
+                    == m.get("requirements", {}).get("experiment_id"))
+                semantic["mismatches"] = \
+                    _semantic_decision_mismatches(m, validation)
+                if not semantic["requirements_identity_match"]:
+                    semantic["mismatches"].append(
+                        {"issue": "requirements_identity_mismatch"})
+                semantic["decisions_match"] = not \
+                    semantic["mismatches"]
+    report["semantic"] = semantic
+    report["decisions_verified"] = bool(
+        semantic["performed"] and semantic["decisions_match"])
+
+    report["all_passed"] = bool(
+        integrity_ok and report["decisions_verified"])
     return report

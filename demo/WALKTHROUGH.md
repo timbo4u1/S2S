@@ -47,12 +47,15 @@ function of (evidence × requirements), not a single quality score.
 s2s-admission manifest r1 --profile synthetic -o manifest.json
 s2s-admission manifest r1 --profile synthetic -o manifest2.json
 cmp manifest.json manifest2.json            # deterministic
-python -m s2s_admission verify manifest.json --profile synthetic   # ALL CHECKS PASSED
+python -m s2s_admission verify manifest.json --profile synthetic --requirements r1   # ALL CHECKS PASSED
 ```
 
 `verify` re-checks the manifest self-hash, profile hash, per-record
-identities, **re-hashes all 6 content files**, and confirms conditional
-restrictions/acknowledgements survived. Tamper with any field → exit 1.
+identities, **re-hashes all 6 content files**, confirms conditional
+restrictions/acknowledgements survived, **and recomputes every
+admission decision** from the profile + requirements — `all_passed`
+requires both integrity and `decisions_verified`. Tamper with any
+field → exit 1.
 
 ## What to notice
 
