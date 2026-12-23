@@ -91,9 +91,16 @@ Reference: bundled example at
 
 ## 5. Requirements documents (`s2s.experiment_requirements.v1`)
 
+- [ ] `schema` is exactly `s2s.experiment_requirements.v1`; no unknown
+      keys at root or inside `requires` (strictly validated since
+      0.1.1 — see `S2S_ADMISSION_REQUIREMENTS_SCHEMA_8_2_6_2_4.md`).
 - [ ] `requires`: `verified_pair`, `action_dim`, `min_steps`,
       `units_required`, `frame_required`, `timestamps_required`,
-      `camera_sync_required`, `embodiment_required`, `modalities[]`.
+      `camera_sync_required`, `embodiment_required`, `modalities[]`
+      (`state_action`/`camera` only).
+- [ ] Correct JSON types: real booleans (not `"false"` strings),
+      integer `action_dim`, numeric `min_steps`,
+      `conditional_policy` ∈ {`allow_with_acknowledgement`, `reject`}.
 - [ ] `acknowledge_conditional`, `conditional_policy`,
       `forbidden_restrictions[]`.
 - [ ] Remember: requirements **tighten only**. `units_required:false`
@@ -108,10 +115,16 @@ Reference: bundled example at
 - [ ] `s2s-admission inspect --profile <profile.json>` — counts sane,
       `known_limitations` honest.
 - [ ] `s2s-admission assess --profile <profile.json>` —
-      `assess_consistent` true (or explain why not).
+      `assess_consistent` true (or explain why not). Since 0.1.1
+      `validate`/`manifest` enforce this gate themselves and refuse
+      inconsistent profiles (exit 2).
 - [ ] `validate` both requirements docs; eyeball verdicts vs intent.
-- [ ] `manifest` twice → `cmp` identical; `verify` → ALL CHECKS PASSED;
-      flip one content byte → `verify` fails exit 1.
+      Invalid requirements are rejected (exit 2) — fix the document,
+      don't work around it.
+- [ ] `manifest` twice → `cmp` identical; `verify` with
+      `--profile` + `--requirements` → ALL CHECKS PASSED (integrity
+      AND `decisions_verified`); flip one content byte → `verify`
+      fails exit 1.
 - [ ] Unknowns still UNKNOWN in every output. If any unknown became a
       PASS, stop — that's an adapter defect, fix before evaluating.
 

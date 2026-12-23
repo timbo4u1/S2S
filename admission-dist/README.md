@@ -21,6 +21,14 @@ The public CLI consumes **adapter-produced evidence profiles**
 See https://github.com/timbo4u1/S2S for the DROID case study,
 limitations, and adapter contract.
 
+Integrity gates (0.1.1): `validate`/`manifest` refuse profiles whose
+declared eligibility contradicts evidence hard gates, requirements
+documents are strictly schema-validated (unknown keys and wrong
+types rejected), and `verify` recomputes every admission decision —
+`all_passed` requires both manifest integrity and decision
+correctness. These gates do not authenticate who created a profile
+or prove adapter fidelity to raw source data.
+
 ## License
 
 `s2s-admission` is part of the S2S project and is distributed under

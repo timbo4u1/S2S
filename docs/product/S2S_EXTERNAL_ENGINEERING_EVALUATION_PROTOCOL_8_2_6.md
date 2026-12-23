@@ -267,7 +267,7 @@ the required behavior, not a prediction of bugs.
 | S9 | Tampered manifest / content file | modify any manifest field, or flip a content byte then recompute nothing | n/a | `verify` → **FAIL, exit 1** | hash mismatch detected; unmodified manifest → ALL CHECKS PASSED |
 | S10 | Tightening requirement | same episode as S1 | R with `min_steps` above episode length, or `forbidden_restrictions` matching its restrictions | **INADMISSIBLE** | `below_min_steps` / `forbidden_restriction_present:…` |
 | S11 | Attempted rescue of inadmissible | S7 episode + R with relaxed/absent gates (e.g. `verified_pair:false`, no modality requirements) | "rescue" R | **INADMISSIBLE** | Stage-1 INADMISSIBLE is terminal; requirements can only tighten, never rescue |
-| S12 | Evidence/eligibility inconsistency | `all_finite:false` in evidence **but** Stage-1 eligibility declares ADMISSIBLE | permissive R | **Profile fails evidence-consistency gate** — `assess` reports `hard_evidence_failure_but_eligible_verdict` mismatch, `assess_consistent:false` | Recorded as **adapter/profile defect**; episode NOT counted as admitted; any manifest produced is not evidence of correct admission. NOTE: `validate` does not enforce `assess` consistency — it would still emit ADMISSIBLE for this episode, so the evaluator must gate on `assess` output, not `validate` output alone. Distinct from an adapter that lies about raw finiteness (declares `all_finite:true` on non-finite data): the engine cannot inspect raw source values and cannot detect that misrepresentation — that remains an adapter integrity obligation |
+| S12 | Evidence/eligibility inconsistency | `all_finite:false` in evidence **but** Stage-1 eligibility declares ADMISSIBLE | permissive R | **Engine refusal (0.1.1)** — `validate`/`manifest`/`validate_episode` raise `ProfileInconsistentError` / exit 2 with `hard_evidence_failure_but_eligible_verdict`; `assess` reports `assess_consistent:false`. (In 0.1.0 `validate` would still emit ADMISSIBLE — the gate was procedural only.) | Recorded as **adapter/profile defect**; NO admission decision or manifest is produced. Distinct from an adapter that lies about raw finiteness (declares `all_finite:true` on non-finite data): the engine cannot inspect raw source values and cannot detect that misrepresentation — that remains an adapter integrity obligation |
 
 **Honest note on S5/S12 — what the engine does and does not check:**
 
@@ -278,15 +278,22 @@ the required behavior, not a prediction of bugs.
 - `assess` re-checks declared eligibility against a small set of hard
   evidence gates (`verified_pair`, `dim` present, `all_finite`) and
   reports `consistency_mismatches` / `assess_consistent:false`.
-- `validate` does **not** enforce `assess` consistency and does
-  **not** independently check `all_finite` or raw source values. It
-  enforces `verified_pair` only when the requirements demand it.
+- Since 0.1.1 the same consistency check is **enforced** inside
+  `validate_dataset`, `build_manifest` and `validate_episode`: an
+  inconsistent profile produces no decisions at all. `validate` still
+  does **not** independently check raw `all_finite` values or raw
+  source data — it enforces `verified_pair` only when the requirements
+  demand it, and the consistency gate only catches *declared*
+  evidence contradicting *declared* eligibility.
+- Requirements documents are strictly schema-validated since 0.1.1:
+  unknown/misspelled keys, wrong types and unsupported enum values
+  are rejected rather than silently ignored.
 - Therefore an adapter that (a) declares `all_finite:false` evidence
-  as ADMISSIBLE produces an `assess` mismatch (S12 — caught at the
-  consistency gate, recorded as adapter defect), while (b) an adapter
-  that declares non-finite raw measurements as `all_finite:true` is
-  **undetectable** by the engine — it never sees raw values. Both are
-  adapter-side integrity obligations; the protocol's evidence-
+  as ADMISSIBLE is caught by the enforced consistency gate (S12 —
+  recorded as adapter defect, no decisions produced), while (b) an
+  adapter that declares non-finite raw measurements as
+  `all_finite:true` is **undetectable** by the engine — it never sees
+  raw values. Both are adapter-side integrity obligations; the
   consistency gate covers (a) only.
 
 ## 7. Independent-evaluation safeguards

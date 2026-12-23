@@ -129,7 +129,7 @@
    "source_ref": "synthetic://s2s-demo/v1/syn-ep-005"
   }
  ],
- "manifest_sha256": "a084cf5535f9fa565a13b4b8f8ac88df8e2df9c897294317d1f658f2a42848b2",
+ "manifest_sha256": "3e3d9f0cf7d6a051ec42805e23151333900b098f2bc826c991f9d92704121e5a",
  "manifest_version": "s2s.admission_manifest.v1",
  "n_admitted": 4,
  "n_episodes": 6,
@@ -145,7 +145,7 @@
  },
  "requirements": {
   "experiment_id": "synthetic_bc_unit_agnostic_R1",
-  "path": "profiles/synthetic_profile/requirements/r1_unit_agnostic.json",
+  "path": "s2s_admission/profiles/synthetic_profile/requirements/r1_unit_agnostic.json",
   "sha256": "69ecb836168534a8f073af4c9eb4d9949ef1d3e528e65399ea8999973053d1b0"
  }
 }

@@ -50,7 +50,7 @@ s2s-admission inspect  --profile synthetic
 s2s-admission assess   --profile synthetic
 s2s-admission validate r1 --profile synthetic
 s2s-admission manifest r1 --profile synthetic -o manifest.json
-s2s-admission verify   manifest.json --profile synthetic
+s2s-admission verify   manifest.json --profile synthetic --requirements r1
 ```
 
 The bundled `synthetic` profile contains 6 fabricated episodes exercising every verdict. Swap `r1` for `r2` or `r3` to see the same evidence produce different admission outcomes — the core product claim. `bash demo/run_demo.sh` runs the whole sequence and prints a transcript.

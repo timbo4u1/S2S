@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased — `s2s-admission` 0.1.1 candidate (engine hardening)
+
+Remediates all findings of the published-artifact safety audit
+(`s2s-admission==0.1.0`, milestone 8.2.6.2.3). **Candidate only — not
+published to PyPI; 0.1.0 remains the latest release.**
+
+### Security/trustworthiness fixes
+- `validate` and `manifest` now enforce the evidence-consistency gate
+  in the engine itself: profiles with `assess_consistent=false`
+  (e.g. `all_finite:false` declared ADMISSIBLE) are refused with a
+  structured `ProfileInconsistentError` (exit 2) — no admission
+  decisions or manifests can be produced from them. Direct
+  `validate_episode` calls are gated per-episode as well.
+- Strict requirements schema validation (`s2s.experiment_requirements.v1`):
+  unknown/misspelled keys at any level, wrong types (incl. string
+  `"false"` for booleans, bools for integers), unsupported
+  `conditional_policy`/`modalities` values, and incorrect `schema`
+  identifiers are rejected with machine-readable diagnostics
+  (`RequirementsError`, CLI exit 2, no traceback).
+- `manifest --validation-file` removed: manifest decisions are always
+  engine-generated. `verify` now recomputes every admission decision
+  from the supplied profile + exact requirements document (SHA-256 +
+  experiment_id identity) and reports `integrity_passed`,
+  `decisions_verified`, and `semantic` results separately;
+  `all_passed` requires BOTH. `verify` accepts `--requirements`
+  (defaults to the path recorded in the manifest).
+
+### Compatibility changes (documented)
+- `core.build_manifest(profile, requirements_path)` replaces
+  `build_manifest(validation, profile)`; `verify_manifest` gained a
+  `requirements_path` parameter and stricter `all_passed` semantics
+  (semantic decision verification is now mandatory for success).
+- CLI `manifest` requires the requirements argument;
+  `--validation-file` no longer exists.
+
+### Tests
+- `tests/test_admission_hardening.py` (24 tests) reproduces every
+  0.1.0 audit finding: consistency bypass, requirement-key typos,
+  type confusion, policy/modality enums, schema identifier, and
+  fabricated-manifest verification.
+
 ## Unreleased — public admission MVP integration
 
 ### Added

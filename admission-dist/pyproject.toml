@@ -24,7 +24,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "s2s-admission"
-version = "0.1.0"
+version = "0.1.1"
 description = "Evidence-gated, experiment-specific admission and reproducible provenance for interaction datasets"
 readme = "README.md"
 license = "BUSL-1.1"

@@ -120,13 +120,11 @@ def cmd_validate(args):
 def cmd_manifest(args):
     t0 = time.time()
     profile = _load(args)
-    if args.validation_file:
-        val = json.loads(Path(args.validation_file).read_text())
-    else:
-        req = _resolve_requirements(args.requirements,
-                                    profile["_profile_path"])
-        val = core.validate_dataset(profile, req)
-    man = core.build_manifest(val, profile)
+    req = _resolve_requirements(args.requirements,
+                                profile["_profile_path"])
+    # decisions are always engine-generated; caller-supplied
+    # validation files are not accepted (0.1.1)
+    man = core.build_manifest(profile, req)
     human = (f"manifest: {man['manifest_sha256'][:16]}…\n"
              f"episodes: {man['n_episodes']}  "
              f"admitted: {man['n_admitted']}  "
@@ -138,9 +136,17 @@ def cmd_manifest(args):
 def cmd_verify(args):
     t0 = time.time()
     profile = _load(args) if args.profile else None
-    rep = core.verify_manifest(args.manifest, profile)
+    req = None
+    if args.requirements:
+        req = (_resolve_requirements(args.requirements,
+                                     profile["_profile_path"])
+               if profile is not None else args.requirements)
+    rep = core.verify_manifest(args.manifest, profile,
+                               requirements_path=req)
     ok = rep["all_passed"]
-    human = (f"verification: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}\n"
+    human = (f"integrity: {'PASSED' if rep['integrity_passed'] else 'FAILED'}  "
+             f"decisions_verified: {rep['decisions_verified']}\n"
+             f"verification: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}\n"
              f"({time.time()-t0:.2f}s)")
     _emit(rep, args.output, human)
     if not ok:
@@ -172,20 +178,40 @@ def main(argv=None):
     p.set_defaults(fn=cmd_validate)
 
     p = sub.add_parser("manifest", help="build admission manifest")
-    p.add_argument("requirements", nargs="?", default=None)
+    p.add_argument("requirements",
+                   help="path to requirements JSON (or r1/r2/r3 alias)")
     p.add_argument("--profile", required=True)
-    p.add_argument("--validation-file")
     p.add_argument("--output", "-o")
     p.set_defaults(fn=cmd_manifest)
 
     p = sub.add_parser("verify", help="verify manifest + sources")
     p.add_argument("manifest")
     p.add_argument("--profile")
+    p.add_argument("--requirements",
+                   help="requirements JSON used for the manifest "
+                        "(or r1/r2/r3 alias); defaults to the path "
+                        "recorded in the manifest")
     p.add_argument("--output", "-o")
     p.set_defaults(fn=cmd_verify)
 
     args = ap.parse_args(argv)
-    args.fn(args)
+    try:
+        args.fn(args)
+    except core.ProfileInconsistentError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
+    except core.RequirementsError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
+    except (ValueError, OSError) as exc:
+        # invalid profile JSON / unreadable files — user-input errors,
+        # reported cleanly without a traceback
+        print(json.dumps({"error": "invalid_input",
+                          "message": str(exc)}, indent=1,
+                         sort_keys=True), file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

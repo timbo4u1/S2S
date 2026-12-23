@@ -7,8 +7,9 @@
 │ Product surfaces                                          │
 │  s2s-certify / s2s-refinery   s2s-admission (python -m)  │
 ├─────────────────────────────────────────────────────────┤
-│ Admission engine  (s2s_admission/core.py)                │
-│  inspect → assess → validate(R) → manifest → verify      │
+│ Admission engine  (s2s_admission/core.py + requirements.py)  │
+│  inspect → assess → validate(R) → manifest → verify          │
+│  enforced gates: profile consistency + strict R schema       │
 │  verdicts: ADMISSIBLE / CONDITIONAL / INADMISSIBLE /     │
 │           BLOCKED_NOT_ESTABLISHED                        │
 ├─────────────────────────────────────────────────────────┤
@@ -50,13 +51,35 @@ states. The engine treats them as *unestablished*, which yields
    Stage-1 restrictions.
 5. Manifests are deterministic: sorted by episode index, self-hashed,
    embedding profile + requirements SHA-256.
+6. Evidence consistency is enforced, not advisory: `validate`,
+   `manifest` and per-episode `validate_episode` refuse profiles
+   where declared eligibility contradicts evidence hard gates
+   (`ProfileInconsistentError`). This detects *profile* inconsistency
+   only — the engine still cannot verify that an adapter faithfully
+   represented raw source data.
+7. Requirements documents are strictly schema-validated
+   (`s2s.experiment_requirements.v1`): unknown keys, wrong types and
+   unsupported enum values are rejected (`RequirementsError`), never
+   silently ignored.
 
 ## Verification
 
-`verify` checks: manifest self-hash, profile hash, per-record identity
-vs the profile, content-file re-hashing (when `content_path` is
-declared), conditional restriction/acknowledgement preservation, and
-admitted-list consistency. Exit code 1 on any failure.
+`verify` reports two independent result classes:
+
+- **Integrity** — manifest self-hash, profile hash, per-record
+  identity vs the profile, content-file re-hashing (when
+  `content_path` is declared), conditional restriction/
+  acknowledgement preservation, and admitted-list consistency.
+- **Semantic decision correctness** — every recorded admission
+  decision is recomputed by the engine from the supplied profile and
+  the exact requirements document (matched by SHA-256 +
+  `experiment_id`). Caller-supplied decision files are not accepted;
+  `manifest --validation-file` was removed in 0.1.1.
+
+`all_passed` is true only when BOTH classes pass; exit code 1
+otherwise. Hashes are not signatures, and verification does not
+authenticate who created a profile or prove adapter fidelity to raw
+source data.
 
 ## What is NOT in this layer
 

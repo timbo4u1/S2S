@@ -108,8 +108,9 @@ No financial savings are claimed or estimated.
   datasets.
 - `load_profile` = structural checks only; no comprehensive typed
   schema validation.
-- `assess` flags inconsistencies; `validate` does not enforce assess
-  consistency.
+- (0.1.1) `assess` consistency is now enforced inside `validate`/
+  `manifest`; requirements documents are strictly schema-validated.
+  Prior to 0.1.1 `validate` did not enforce assess consistency.
 - Engine cannot verify an adapter truthfully represents raw
   measurements.
 - Absolute paths → install-location-dependent manifest hashes.

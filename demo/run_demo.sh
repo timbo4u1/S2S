@@ -25,5 +25,5 @@ python -m s2s_admission manifest r1 --profile synthetic \
     -o "$OUT/manifest_r1_b.json"
 cmp "$OUT/manifest_r1.json" "$OUT/manifest_r1_b.json"
 python -m s2s_admission verify "$OUT/manifest_r1.json" \
-    --profile synthetic -o "$OUT/verify_r1.json"
+    --profile synthetic --requirements r1 -o "$OUT/verify_r1.json"
 echo "Demo outputs written to $OUT"

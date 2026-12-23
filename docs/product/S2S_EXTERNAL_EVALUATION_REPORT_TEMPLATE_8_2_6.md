@@ -101,7 +101,7 @@ findings, not bugs.
 | Check | Command | Result | Evidence |
 |---|---|---|---|
 | Determinism | two `manifest` runs + `cmp` | identical / differed | hashes […] |
-| Verify clean | `verify manifest --profile …` | ALL CHECKS PASSED / FAIL | exit code […] |
+| Verify clean | `verify manifest --profile … --requirements …` | ALL CHECKS PASSED / FAIL (`integrity_passed` + `decisions_verified`) | exit code […] |
 | Tamper manifest field | edit + `verify` | detected / missed | exit code […] |
 | Tamper content file | flip byte + `verify` | detected / missed | exit code […] |
 | Absolute-path note | manifest hash across two install dirs | differed (expected) / identical | […] |
