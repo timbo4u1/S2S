@@ -40,24 +40,34 @@ Reference: bundled example at
 | `n_steps` | int |
 | `content_path` | path **relative to the profile directory** to the episode's canonical bytes |
 | `content_sha256` | SHA-256 of those exact bytes — `verify` re-hashes and fails on mismatch |
-| `selection_preference.key` | optional sort key array (may be null/empty if unused) |
+| `selection_preference.key` | optional sort key — JSON array or `null`/empty if unused; the `selection_preference` object itself is required but `key` may be omitted |
 | `evidence` | `s2s.evidence_record.v1` object (below) |
 | `eligibility` | `{verdict, reasons[], restrictions[]}` — **your** Stage-1 judgment |
 
 ### Evidence record (`episodes[].evidence`)
 
 - [ ] `evidence_schema: "s2s.evidence_record.v1"`
-- [ ] `provenance`: `verified_pair` (bool), `n_steps`, source ids.
+- [ ] `provenance`: `verified_pair` (**strict bool, required**),
+      `n_steps`/`n_steps_rlds`/`n_steps_h5` (integer or `null`),
+      `dataset_record_id`, `source_package` (strings).
       **DROID-flavored keys (`rlds_*`, `h5_*`) are accepted but not
       required** — use generic names where the engine doesn't require
       the DROID ones; when in doubt mirror the synthetic profile.
-- [ ] `action_integrity`: `dim` (int), `units`, `reference_frame`,
-      `all_finite` (bool). UNKNOWN stays UNKNOWN.
-- [ ] `observation_integrity`: your checks (e.g. `all_finite`).
-- [ ] `temporal`: `rlds_timestamps` ∈ present/ABSENT-style strings,
-      `camera_sync` (e.g. VERIFIED / NOT_ASSESSED / …),
-      `images_in_bc_pipeline`.
-- [ ] `metadata.embodiment` (+ extras).
+- [ ] `action_integrity`: `all_finite` (**strict bool, required**),
+      `dim` (integer or `null`, required key), `units`,
+      `reference_frame` (strings; `"UNKNOWN"` allowed). Never guess a
+      unit or frame; never send `"false"`/`"8"` as strings — the
+      profile schema rejects type-confused values.
+- [ ] `observation_integrity`: your checks (e.g. `all_finite` —
+      strict bool when present).
+- [ ] `temporal`: `rlds_timestamps`, `camera_sync`
+      (e.g. VERIFIED / NOT_ASSESSED / …), `images_in_bc_pipeline` —
+      strings when present.
+- [ ] `metadata.embodiment` (+ extras — string when present).
+- [ ] Unknown extra keys anywhere are allowed (adapter extension
+      fields) but reported as `profile_warnings` in `inspect`/`assess`
+      output and are never interpreted as evidence. See
+      `S2S_PROFILE_SCHEMA_8_2_6_2_6.md` for the full field contract.
 
 ### Eligibility verdicts — fail-closed contract
 
@@ -72,13 +82,15 @@ Reference: bundled example at
       downstream outcomes, no test-set peeking.
 - [ ] `all_finite:false` (or unverified pair / missing dim) declared
       as ADMISSIBLE/CONDITIONAL is caught by `assess` as a
-      `consistency_mismatches` entry (`assess_consistent:false`) — but
-      `validate` does NOT enforce that consistency check and would
-      still emit an admit verdict. Gate your evaluation on `assess`
-      output; treat any mismatch as an adapter/profile defect and do
-      not count the episode as admitted. Note the engine cannot detect
-      the inverse lie (non-finite raw data declared `all_finite:true`)
-      — it never inspects raw values.
+      `consistency_mismatches` entry (`assess_consistent:false`) — and
+      since the typed-schema hardening, `validate`/`manifest` refuse
+      inconsistent profiles outright (exit 2,
+      `profile_inconsistent`). Missing or wrongly-typed hard-gate
+      evidence (`verified_pair`, `all_finite`, `dim`) is rejected even
+      earlier as `profile_invalid`. Treat any mismatch as an
+      adapter/profile defect and do not count the episode as admitted.
+      Note the engine cannot detect the inverse lie (non-finite raw
+      data declared `all_finite:true`) — it never inspects raw values.
 
 ## 4. Content files
 

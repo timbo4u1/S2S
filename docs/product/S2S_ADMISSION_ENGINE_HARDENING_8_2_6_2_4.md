@@ -1,8 +1,11 @@
 # S2S Admission Engine Hardening — 0.1.1 Candidate (Milestone 8.2.6.2.4)
 
-**Status:** candidate on branch, PR open for review. **Not published.**
-Published `s2s-admission==0.1.0` (wheel `4c1996ec…`, sdist `1d1a40be…`)
-is unchanged and remains the latest PyPI release.
+**Status:** merged to `main` via PR #50 (merge commit `fdd7458`).
+**Not published** — `s2s-admission==0.1.1` remains an unpublished
+candidate; published `s2s-admission==0.1.0` (wheel `4c1996ec…`,
+sdist `1d1a40be…`) is unchanged and remains the latest PyPI release.
+A subsequent typed profile/evidence schema hardening
+(`S2S_PROFILE_SCHEMA_8_2_6_2_6.md`) builds on this candidate.
 
 This milestone remediates every confirmed finding of the 0.1.0
 published-artifact safety audit

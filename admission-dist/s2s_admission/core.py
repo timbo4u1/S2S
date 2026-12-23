@@ -23,8 +23,10 @@ import hashlib
 import json
 from pathlib import Path
 
-from . import (ADMISSION_VERSION, EVIDENCE_SCHEMA, PROFILE_VERSION,
-               VERDICTS)
+from . import ADMISSION_VERSION, PROFILE_VERSION
+from .profile_schema import (ProfileValidationError,
+                             validate_episode_schema,
+                             validate_profile)
 from .requirements import (RequirementsError, load_requirements,
                            validate_requirements)
 
@@ -76,47 +78,17 @@ def sha256_obj(obj):
 # ---------------------------------------------------------------------------
 # profile loading + structural validation
 # ---------------------------------------------------------------------------
-REQUIRED_EPISODE_KEYS = ("episode_index", "record_id", "source_ref",
-                         "evidence", "eligibility",
-                         "selection_preference")
-REQUIRED_EVIDENCE_SECTIONS = ("provenance", "action_integrity",
-                              "observation_integrity", "temporal",
-                              "metadata")
-
-
 def load_profile(path):
-    """Load and structurally validate a s2s.profile.v1 document."""
+    """Load and validate a s2s.profile.v1 document.
+
+    Typed schema validation (`profile_schema.validate_profile`) is
+    enforced: malformed types, missing required fields and duplicate
+    episode indices raise ProfileValidationError (a ValueError) with
+    machine-readable diagnostics. Unknown extension fields are
+    preserved and reported via ``profile["_profile_warnings"]``."""
     p = Path(path)
     profile = json.loads(p.read_text())
-    errors = []
-    if profile.get("profile_version") != PROFILE_VERSION:
-        errors.append(f"profile_version must be {PROFILE_VERSION}")
-    if not profile.get("dataset_id"):
-        errors.append("dataset_id missing")
-    eps = profile.get("episodes")
-    if not isinstance(eps, list) or not eps:
-        errors.append("episodes must be a non-empty list")
-        eps = []
-    seen = set()
-    for i, e in enumerate(eps):
-        for k in REQUIRED_EPISODE_KEYS:
-            if k not in e:
-                errors.append(f"episode[{i}] missing '{k}'")
-        idx = e.get("episode_index")
-        if idx in seen:
-            errors.append(f"duplicate episode_index {idx}")
-        seen.add(idx)
-        ev = e.get("evidence", {})
-        if ev.get("evidence_schema") != EVIDENCE_SCHEMA:
-            errors.append(f"episode[{i}] evidence_schema mismatch")
-        for s in REQUIRED_EVIDENCE_SECTIONS:
-            if s not in ev:
-                errors.append(f"episode[{i}] evidence missing '{s}'")
-        elig = e.get("eligibility", {})
-        if elig.get("verdict") not in VERDICTS:
-            errors.append(f"episode[{i}] bad eligibility verdict")
-    if errors:
-        raise ValueError("invalid profile: " + "; ".join(errors))
+    validate_profile(profile)
     profile["_profile_path"] = str(p)
     profile["_profile_sha256"] = sha256_file(p)
     return profile
@@ -125,6 +97,7 @@ def load_profile(path):
 def inspect_profile(profile):
     """Human/machine summary of a loaded profile."""
     from collections import Counter
+    validate_profile(profile)
     counts = Counter(e["eligibility"]["verdict"] for e in
                      profile["episodes"])
     prov = profile["episodes"][0]["evidence"]["provenance"] \
@@ -142,6 +115,7 @@ def inspect_profile(profile):
         "modalities": profile.get("modalities", {}),
         "metadata": profile.get("metadata", {}),
         "sample_provenance": prov,
+        "profile_warnings": profile.get("_profile_warnings", []),
     }
 
 
@@ -171,6 +145,7 @@ def assess_profile(profile):
     """Re-verify declared eligibility verdicts against evidence hard
     gates (fail-closed sanity check) and report the assessment."""
     from collections import Counter
+    validate_profile(profile)
     episodes = []
     mismatches = []
     counts = Counter()
@@ -187,13 +162,14 @@ def assess_profile(profile):
             "evidence_sections_present": sorted(
                 e["evidence"].keys()),
             "selection_preference_key":
-                e["selection_preference"]["key"],
+                e["selection_preference"].get("key"),
         })
     return {
         "profile_version": PROFILE_VERSION,
         "admission_version": ADMISSION_VERSION,
         "dataset_id": profile["dataset_id"],
-        "profile_sha256": profile["_profile_sha256"],
+        "profile_sha256": profile.get("_profile_sha256"),
+        "profile_warnings": profile.get("_profile_warnings", []),
         "n_episodes": len(episodes),
         "verdict_counts": dict(counts),
         "consistency_mismatches": mismatches,
@@ -218,6 +194,7 @@ def validate_episode(episode, r, r_sha):
     inconsistency raises ProfileInconsistentError rather than
     producing a decision."""
     validate_requirements(r, require_schema=False)
+    validate_episode_schema(episode)
     issue = _episode_consistency_issue(episode)
     if issue:
         raise ProfileInconsistentError([issue])
@@ -255,33 +232,40 @@ def validate_episode(episode, r, r_sha):
     tmp = ev["temporal"]
     md = ev["metadata"]
 
-    if req.get("verified_pair") and not prov.get("verified_pair"):
+    if req.get("verified_pair") and prov.get("verified_pair") is not True:
         inadmissible("verified_pair_required")
-    if req.get("action_dim") is not None \
-            and act.get("dim") != req["action_dim"]:
-        inadmissible("action_dim_mismatch")
-    if req.get("min_steps") is not None \
-            and prov.get("n_steps", prov.get("n_steps_rlds")) \
-            is not None \
-            and prov.get("n_steps", prov.get("n_steps_rlds")) \
-            < req["min_steps"]:
-        inadmissible("below_min_steps")
-    if req.get("units_required") and act.get("units") == "UNKNOWN":
+    if req.get("action_dim") is not None:
+        if act.get("dim") is None:
+            blocked("action_dim_not_established")
+        elif act.get("dim") != req["action_dim"]:
+            inadmissible("action_dim_mismatch")
+    if req.get("min_steps") is not None:
+        n_steps = prov.get("n_steps")
+        if n_steps is None:
+            n_steps = prov.get("n_steps_rlds")
+        if n_steps is None:
+            blocked("min_steps_not_established")
+        elif n_steps < req["min_steps"]:
+            inadmissible("below_min_steps")
+    if req.get("units_required") \
+            and act.get("units") in (None, "UNKNOWN"):
         blocked("action_units_UNKNOWN_requirement_unverifiable")
     if req.get("frame_required") \
-            and act.get("reference_frame") == "UNKNOWN":
+            and act.get("reference_frame") in (None, "UNKNOWN"):
         blocked("action_reference_frame_UNKNOWN_requirement_unverifiable")
     if req.get("timestamps_required") \
-            and tmp.get("rlds_timestamps") == "ABSENT":
+            and tmp.get("rlds_timestamps") in (None, "ABSENT"):
         blocked("timestamps_absent_requirement_unverifiable")
-    if req.get("camera_sync_required") \
-            and "NOT_ASSESSED" in str(tmp.get("camera_sync")):
-        blocked("camera_sync_NOT_ASSESSED_requirement_unverifiable")
-    if req.get("embodiment_required") and md.get("embodiment") \
-            == "UNKNOWN":
+    if req.get("camera_sync_required"):
+        cam = tmp.get("camera_sync")
+        if cam is None or "NOT_ASSESSED" in str(cam):
+            blocked("camera_sync_NOT_ASSESSED_requirement_unverifiable")
+    if req.get("embodiment_required") \
+            and md.get("embodiment") in (None, "UNKNOWN"):
         blocked("embodiment_UNKNOWN_requirement_unverifiable")
     if "camera" in req.get("modalities", []) \
-            and tmp.get("images_in_bc_pipeline") == "EXCLUDED_UNSYNCED":
+            and tmp.get("images_in_bc_pipeline") \
+            in (None, "EXCLUDED_UNSYNCED"):
         blocked("camera_modality_excluded_unsynced")
     if "state_action" in req.get("modalities", []) \
             and not prov.get("verified_pair"):
@@ -320,9 +304,11 @@ def validate_dataset(profile, rpath):
     Hard gates, in order:
       1. requirements document strictly schema-validated
          (RequirementsError on any deviation);
-      2. profile evidence/eligibility consistency enforced
-         (ProfileInconsistentError — no decisions are produced).
+      2. profile schema + evidence/eligibility consistency enforced
+         (ProfileValidationError / ProfileInconsistentError — no
+         decisions are produced).
     """
+    validate_profile(profile)
     r, r_sha = load_requirements(rpath)
     assess = assess_profile(profile)
     if not assess["assess_consistent"]:
@@ -378,7 +364,7 @@ def _manifest_from_validation(validation, profile):
             "restrictions": d["restrictions"],
             "conditional_acknowledged": d["conditional_acknowledged"],
             "selection_preference_key":
-                e["selection_preference"]["key"],
+                e["selection_preference"].get("key"),
         })
     admitted = [e["episode_index"] for e in entries
                 if e["admission"] in ("ADMISSIBLE", "CONDITIONAL")]
@@ -486,11 +472,22 @@ def verify_manifest(manifest_path, profile=None, requirements_path=None):
     m = json.loads(Path(manifest_path).read_text())
     report = {"manifest_path": str(manifest_path), "checks": {}}
 
+    profile_valid = True
+    if profile is not None:
+        try:
+            validate_profile(profile)
+        except ProfileValidationError as exc:
+            profile_valid = False
+            report["checks"]["profile_schema_valid"] = False
+            report["profile_validation_error"] = exc.to_dict()
+        else:
+            report["checks"]["profile_schema_valid"] = True
+
     body = {k: v for k, v in m.items() if k != "manifest_sha256"}
     report["checks"]["manifest_sha256_valid"] = (
         sha256_obj(body) == m.get("manifest_sha256"))
 
-    if profile is not None:
+    if profile is not None and profile_valid:
         report["checks"]["profile_sha256_valid"] = (
             profile["_profile_sha256"] == m["profile"]["sha256"])
         by_idx = {e["episode_index"]: e for e in profile["episodes"]}
@@ -559,6 +556,8 @@ def verify_manifest(manifest_path, profile=None, requirements_path=None):
                 "mismatches": []}
     if profile is None:
         semantic["reason"] = "profile_not_supplied"
+    elif not profile_valid:
+        semantic["reason"] = "profile_schema_invalid"
     else:
         req_path = requirements_path or \
             m.get("requirements", {}).get("path")
@@ -568,7 +567,8 @@ def verify_manifest(manifest_path, profile=None, requirements_path=None):
             semantic["requirements_path"] = str(req_path)
             try:
                 validation = validate_dataset(profile, req_path)
-            except (RequirementsError, ProfileInconsistentError,
+            except (RequirementsError, ProfileValidationError,
+                    ProfileInconsistentError,
                     ValueError, OSError) as exc:
                 semantic["error"] = str(exc)
                 if isinstance(exc, ProfileInconsistentError):

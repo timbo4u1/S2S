@@ -13,9 +13,9 @@ no dataset downloads, no repository clone required.
 
 ## Install
 
-From PyPI (**published 2026-12-21** — `s2s-admission==0.1.0`; a
-hardened `0.1.1` candidate exists on the `main` branch pending
-release):
+From PyPI (**published 2026-12-21** — `s2s-admission==0.1.0`; the
+hardened `0.1.1` candidate is merged on `main` but **not published** —
+install it from source as shown below):
 
 ```bash
 python -m pip install s2s-admission==0.1.0
@@ -72,6 +72,14 @@ console script.
 
 ### Enforced gates (0.1.1)
 
+- **Profiles are a typed contract.** Every entry point validates
+  `s2s.profile.v1` structure and field types before any assessment
+  (`profile_schema.validate_profile`): wrong JSON types, missing
+  required fields, duplicate episode indices and unpaired
+  content path/hash are rejected with a structured `profile_invalid`
+  error (exit 2, no traceback). Unknown extension keys are allowed
+  and reported as `profile_warnings`, never interpreted as evidence.
+  See `docs/product/S2S_PROFILE_SCHEMA_8_2_6_2_6.md`.
 - **Profile consistency is enforced, not advisory.** `validate`,
   `manifest` and `validate_episode` refuse a profile whose declared
   eligibility contradicts evidence hard gates (e.g. `all_finite:false`

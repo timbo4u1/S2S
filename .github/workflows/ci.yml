@@ -201,7 +201,7 @@ jobs:
           PY
 
       - name: Admission unit tests
-        run: python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py -v --tb=short
+        run: python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py tests/test_profile_schema.py -v --tb=short
 
       - name: Determinism check
         run: |
@@ -235,7 +235,7 @@ jobs:
         run: |
           (cd admission-dist && python -m s2s_admission inspect --profile synthetic -o /tmp/i.json)
           (cd admission-dist && python -m s2s_admission assess  --profile synthetic -o /tmp/a.json)
-          python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py -q
+          python -m pytest tests/test_admission_mvp.py tests/test_admission_hardening.py tests/test_profile_schema.py -q
 
   packaging:
     runs-on: ubuntu-latest

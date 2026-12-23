@@ -41,6 +41,32 @@ published to PyPI; 0.1.0 remains the latest release.**
   type confusion, policy/modality enums, schema identifier, and
   fabricated-manifest verification.
 
+### Profile/evidence typed schema (post-merge hardening, closes re-audit R1/R2)
+- New `s2s_admission/profile_schema.py`: `s2s.profile.v1` is now a
+  validated input contract on every entry point (`load_profile`,
+  `inspect`, `assess`, `validate_dataset`, `validate_episode`,
+  `build_manifest`, `verify`). Wrong JSON types, missing required
+  fields, duplicate episode indices, string `"false"` booleans,
+  string dimensions, non-list `reasons`/`restrictions`, and unpaired
+  content path/hash are rejected with structured `profile_invalid`
+  diagnostics (exit 2, no traceback).
+- Consistency gate can no longer be evaded by omitting or
+  type-confusing hard-gate evidence (`verified_pair`, `all_finite`,
+  `dim` are required strict types).
+- Requirements referencing absent/unestablished evidence now yield
+  `BLOCKED_NOT_ESTABLISHED` instead of silently passing
+  (`min_steps`, `units_required`, `frame_required`,
+  `timestamps_required`, `camera_sync_required`,
+  `embodiment_required`, `modalities:["camera"]`).
+- `selection_preference.key` is optional (absent/`null`/empty
+  supported); missing key no longer raises `KeyError`.
+- Unknown extension fields are allowed, collected as
+  `profile_warnings`, and never interpreted as evidence — see
+  `docs/product/S2S_PROFILE_SCHEMA_8_2_6_2_6.md`.
+- `tests/test_profile_schema.py` (32 tests) replays all 41
+  profile-schema gap-register fixtures and every consistency-gate
+  evasion case; bundled-profile golden outcomes unchanged.
+
 ## Unreleased — public admission MVP integration
 
 ### Added

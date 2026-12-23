@@ -197,6 +197,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         args.fn(args)
+    except core.ProfileValidationError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
     except core.ProfileInconsistentError as exc:
         print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
               file=sys.stderr)

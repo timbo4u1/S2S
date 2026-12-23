@@ -45,6 +45,7 @@ S2S is **not** the policy model, not the trainer, and not a universal data-quali
 git clone https://github.com/timbo4u1/S2S && cd S2S
 python -m pip install s2s-admission==0.1.0   # PyPI; stdlib only, Python 3.9+
 # or from a source checkout: pip install -e ./admission-dist
+#   (source = 0.1.1 hardening candidate, merged but NOT on PyPI)
 
 s2s-admission inspect  --profile synthetic
 s2s-admission assess   --profile synthetic
