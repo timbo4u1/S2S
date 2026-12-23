@@ -45,13 +45,18 @@ All keys optional; absent keys impose no requirement.
 |---|---|---|
 | `verified_pair` | boolean | Episode must have `provenance.verified_pair=true`, else INADMISSIBLE |
 | `action_dim` | integer (not boolean) | `action_integrity.dim` must equal it, else INADMISSIBLE |
-| `min_steps` | number (not boolean) | `provenance.n_steps` must be ≥ it, else INADMISSIBLE |
-| `units_required` | boolean | `units="UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
-| `frame_required` | boolean | `reference_frame="UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
-| `timestamps_required` | boolean | `rlds_timestamps="ABSENT"` → BLOCKED_NOT_ESTABLISHED |
-| `camera_sync_required` | boolean | `camera_sync` containing `NOT_ASSESSED` → BLOCKED_NOT_ESTABLISHED |
-| `embodiment_required` | boolean | `metadata.embodiment="UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
-| `modalities` | array of strings | Each entry must be `state_action` or `camera` (the only engine-evaluated modalities). `camera` + `images_in_bc_pipeline="EXCLUDED_UNSYNCED"` → BLOCKED; `state_action` requires a verified pair |
+| `min_steps` | number (not boolean) | `provenance.n_steps` (fallback `n_steps_rlds`) must be ≥ it, else INADMISSIBLE; absent/null → BLOCKED_NOT_ESTABLISHED |
+| `units_required` | boolean | `units` absent/`"UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
+| `frame_required` | boolean | `reference_frame` absent/`"UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
+| `timestamps_required` | boolean | `rlds_timestamps` absent/`"ABSENT"` → BLOCKED_NOT_ESTABLISHED |
+| `camera_sync_required` | boolean | `camera_sync` absent/containing `NOT_ASSESSED` → BLOCKED_NOT_ESTABLISHED |
+| `embodiment_required` | boolean | `metadata.embodiment` absent/`"UNKNOWN"` → BLOCKED_NOT_ESTABLISHED |
+| `modalities` | array of strings | Each entry must be `state_action` or `camera` (the only engine-evaluated modalities). `camera` + `images_in_bc_pipeline` absent/`"EXCLUDED_UNSYNCED"` → BLOCKED; `state_action` requires a verified pair |
+
+Absent or unestablished evidence values never silently satisfy a
+requirement — they yield `BLOCKED_NOT_ESTABLISHED` (see
+`S2S_PROFILE_SCHEMA_8_2_6_2_6.md` for the profile/evidence field
+contract these requirements evaluate against).
 
 ## Type strictness (0.1.1)
 
@@ -91,3 +96,8 @@ All keys optional; absent keys impose no requirement.
 - Turn UNKNOWN/NOT_ASSESSED evidence into PASS — unverifiable
   requirements yield BLOCKED_NOT_ESTABLISHED.
 - Authenticate the profile or prove adapter fidelity to raw data.
+
+`verify --requirements <path>` overrides the requirements path
+recorded in the manifest; semantic identity stays bound by the
+requirements SHA-256 + `experiment_id` (the recorded path is a
+locator, not proof of origin).

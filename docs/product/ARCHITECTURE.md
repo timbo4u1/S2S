@@ -7,9 +7,11 @@
 │ Product surfaces                                          │
 │  s2s-certify / s2s-refinery   s2s-admission (python -m)  │
 ├─────────────────────────────────────────────────────────┤
-│ Admission engine  (s2s_admission/core.py + requirements.py)  │
-│  inspect → assess → validate(R) → manifest → verify          │
-│  enforced gates: profile consistency + strict R schema       │
+│ Admission engine  (s2s_admission/core.py + requirements.py    │
+│                    + profile_schema.py)                        │
+│  inspect → assess → validate(R) → manifest → verify            │
+│  enforced gates: typed profile schema → profile consistency    │
+│  → strict R schema → semantic decision recomputation           │
 │  verdicts: ADMISSIBLE / CONDITIONAL / INADMISSIBLE /     │
 │           BLOCKED_NOT_ESTABLISHED                        │
 ├─────────────────────────────────────────────────────────┤
@@ -51,13 +53,21 @@ states. The engine treats them as *unestablished*, which yields
    Stage-1 restrictions.
 5. Manifests are deterministic: sorted by episode index, self-hashed,
    embedding profile + requirements SHA-256.
-6. Evidence consistency is enforced, not advisory: `validate`,
+6. Profile input is a typed contract: `profile_schema.validate_profile`
+   runs before any assessment on every entry point (`load_profile`,
+   `inspect`, `assess`, `validate_dataset`, `validate_episode`,
+   `build_manifest`, `verify`) and rejects malformed types, missing
+   required fields and duplicate indices (`ProfileValidationError`,
+   exit 2). Unknown extension keys are preserved as warnings, never
+   interpreted as evidence. See
+   `S2S_PROFILE_SCHEMA_8_2_6_2_6.md`.
+7. Evidence consistency is enforced, not advisory: `validate`,
    `manifest` and per-episode `validate_episode` refuse profiles
    where declared eligibility contradicts evidence hard gates
    (`ProfileInconsistentError`). This detects *profile* inconsistency
    only — the engine still cannot verify that an adapter faithfully
    represented raw source data.
-7. Requirements documents are strictly schema-validated
+8. Requirements documents are strictly schema-validated
    (`s2s.experiment_requirements.v1`): unknown keys, wrong types and
    unsupported enum values are rejected (`RequirementsError`), never
    silently ignored.
