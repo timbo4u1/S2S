@@ -227,6 +227,22 @@ def test_c5_duplicate_global_index_across_shards(tmp_path):
     assert any(p["code"] == "duplicate_global_index_values"
                for p in report["structural_consistency"]
                ["dataset_problems"])
+    # the mismatch report must identify shard, shard-local row,
+    # expected global index, actual index value and episode
+    pos_problems = [p for e in report["episodes"]
+                    for p in e["integrity_problems"]
+                    if p["code"] == "global_index_position_mismatch"]
+    assert pos_problems, "expected global_index_position_mismatch"
+    p = pos_problems[0]
+    assert p["rows"] >= 1
+    m = p["mismatches"][0]
+    for key in ("shard", "shard_row", "expected_global_index",
+                "actual_index", "episode_index"):
+        assert key in m, key
+    assert m["shard"].startswith("data/chunk-") \
+        and m["shard"].endswith(".parquet")
+    assert isinstance(m["shard_row"], int)
+    assert m["actual_index"] != m["expected_global_index"]
 
 
 def test_c6_missing_index_column_explicit(tmp_path):

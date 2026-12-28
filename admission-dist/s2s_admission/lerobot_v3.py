@@ -389,6 +389,7 @@ def _scan_episode(pq, root, info, ep, segments=None):
     ep_invalid_rows = 0
     ep_mismatch_rows = 0
     idx_pos_mismatch_rows = 0
+    idx_pos_mismatches = []
     ts_prev = None
     ts_monotonic = True
     ts_seen = False
@@ -431,6 +432,18 @@ def _scan_episode(pq, root, info, ep, segments=None):
                 giv, gist = _scope_int_status(gi)
                 if gist == "ok" and giv != g:
                     idx_pos_mismatch_rows += 1
+                    if len(idx_pos_mismatches) < 50:
+                        seg = next(
+                            (s for s in ep_segments
+                             if s["start"] <= g < s["end"]), None)
+                        idx_pos_mismatches.append({
+                            "shard": seg["rel"] if seg else None,
+                            "shard_row": (g - seg["start"])
+                            if seg else None,
+                            "expected_global_index": g,
+                            "actual_index": giv,
+                            "episode_index": ep["episode_index"],
+                        })
             ts = row.get("timestamp")
             if ts is not None:
                 ts_seen = True
@@ -565,9 +578,14 @@ def _scan_episode(pq, root, info, ep, segments=None):
         problems.append({
             "code": "global_index_position_mismatch",
             "rows": idx_pos_mismatch_rows,
+            "mismatches": idx_pos_mismatches,
+            "mismatches_truncated": max(
+                0, idx_pos_mismatch_rows - len(idx_pos_mismatches)),
             "detail": "index column value differs from the row's "
                       "computed global position across ordered data "
-                      "shards"})
+                      "shards; each entry gives shard, row position "
+                      "within the shard, expected global index, "
+                      "actual index value and episode_index"})
 
     dim_ok = True
     dim = None
