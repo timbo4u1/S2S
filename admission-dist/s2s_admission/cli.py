@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 
 from . import core
+from . import signal_diagnostics
 
 
 def _resolve_profile(spec):
@@ -120,13 +121,11 @@ def cmd_validate(args):
 def cmd_manifest(args):
     t0 = time.time()
     profile = _load(args)
-    if args.validation_file:
-        val = json.loads(Path(args.validation_file).read_text())
-    else:
-        req = _resolve_requirements(args.requirements,
-                                    profile["_profile_path"])
-        val = core.validate_dataset(profile, req)
-    man = core.build_manifest(val, profile)
+    req = _resolve_requirements(args.requirements,
+                                profile["_profile_path"])
+    # decisions are always engine-generated; caller-supplied
+    # validation files are not accepted (0.1.1)
+    man = core.build_manifest(profile, req)
     human = (f"manifest: {man['manifest_sha256'][:16]}…\n"
              f"episodes: {man['n_episodes']}  "
              f"admitted: {man['n_admitted']}  "
@@ -138,13 +137,56 @@ def cmd_manifest(args):
 def cmd_verify(args):
     t0 = time.time()
     profile = _load(args) if args.profile else None
-    rep = core.verify_manifest(args.manifest, profile)
+    req = None
+    if args.requirements:
+        req = (_resolve_requirements(args.requirements,
+                                     profile["_profile_path"])
+               if profile is not None else args.requirements)
+    rep = core.verify_manifest(args.manifest, profile,
+                               requirements_path=req)
     ok = rep["all_passed"]
-    human = (f"verification: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}\n"
+    human = (f"integrity: {'PASSED' if rep['integrity_passed'] else 'FAILED'}  "
+             f"decisions_verified: {rep['decisions_verified']}\n"
+             f"verification: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}\n"
              f"({time.time()-t0:.2f}s)")
     _emit(rep, args.output, human)
     if not ok:
         sys.exit(1)
+
+
+def cmd_diagnose(args):
+    """Optional signal-informativeness diagnostics (s2s.signal_diagnostics.v1).
+
+    Read-only scan of numeric channels in a LeRobot v3 dataset root.
+    Produces classifications of signal *shape* only — never admission
+    verdicts and never modifies existing admission outcomes.
+    """
+    try:
+        cfg = None
+        if args.config:
+            cfg = json.loads(Path(args.config).read_text())
+        features = args.features.split(",") if args.features else None
+        t0 = time.time()
+        rep = signal_diagnostics.diagnose_lerobot_v3(
+            args.dataset_root, config=cfg, features=features,
+            batch_size=args.batch_size, max_rows=args.max_rows)
+    except signal_diagnostics.DiagnosticConfigError as exc:
+        print(json.dumps(exc.to_dict(), sort_keys=True))
+        sys.exit(2)
+    except signal_diagnostics.DiagnosticParameterError as exc:
+        print(json.dumps(exc.to_dict(), sort_keys=True))
+        sys.exit(2)
+    except signal_diagnostics.OptionalDependencyRequired as exc:
+        print(json.dumps(exc.to_dict(), sort_keys=True))
+        sys.exit(2)
+    rep["runtime_s"] = round(time.time() - t0, 2)
+    n_const = sum(1 for c in rep["channels"]
+                  if c["classification"] == "CONSTANT")
+    _emit(rep, args.output,
+          human=(f"diagnostics {signal_diagnostics.DIAGNOSTIC_VERSION} "
+                 f"coverage={rep['coverage']} rows={rep['rows_scanned']} "
+                 f"channels={len(rep['channels'])} constant={n_const} "
+                 f"({rep['runtime_s']}s)"))
 
 
 def main(argv=None):
@@ -172,20 +214,61 @@ def main(argv=None):
     p.set_defaults(fn=cmd_validate)
 
     p = sub.add_parser("manifest", help="build admission manifest")
-    p.add_argument("requirements", nargs="?", default=None)
+    p.add_argument("requirements",
+                   help="path to requirements JSON (or r1/r2/r3 alias)")
     p.add_argument("--profile", required=True)
-    p.add_argument("--validation-file")
     p.add_argument("--output", "-o")
     p.set_defaults(fn=cmd_manifest)
 
     p = sub.add_parser("verify", help="verify manifest + sources")
     p.add_argument("manifest")
     p.add_argument("--profile")
+    p.add_argument("--requirements",
+                   help="requirements JSON used for the manifest "
+                        "(or r1/r2/r3 alias); defaults to the path "
+                        "recorded in the manifest")
     p.add_argument("--output", "-o")
     p.set_defaults(fn=cmd_verify)
 
+    p = sub.add_parser(
+        "diagnose",
+        help="optional signal-shape diagnostics (NOT admission verdicts)")
+    p.add_argument("--dataset-root", required=True,
+                   help="local LeRobot v3 dataset directory")
+    p.add_argument("--config",
+                   help="diagnostics config JSON "
+                        "(s2s.signal_diagnostics_config.v1)")
+    p.add_argument("--features",
+                   help="comma-separated feature names to scan "
+                        "(default: all non-video numeric features)")
+    p.add_argument("--batch-size", type=int, default=8192)
+    p.add_argument("--max-rows", type=int, default=None,
+                   help="cap rows scanned (coverage becomes SAMPLED)")
+    p.add_argument("--output", "-o")
+    p.set_defaults(fn=cmd_diagnose)
+
     args = ap.parse_args(argv)
-    args.fn(args)
+    try:
+        args.fn(args)
+    except core.ProfileValidationError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
+    except core.ProfileInconsistentError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
+    except core.RequirementsError as exc:
+        print(json.dumps(exc.to_dict(), indent=1, sort_keys=True),
+              file=sys.stderr)
+        sys.exit(2)
+    except (ValueError, OSError) as exc:
+        # invalid profile JSON / unreadable files — user-input errors,
+        # reported cleanly without a traceback
+        print(json.dumps({"error": "invalid_input",
+                          "message": str(exc)}, indent=1,
+                         sort_keys=True), file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

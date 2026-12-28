@@ -23,8 +23,40 @@ import hashlib
 import json
 from pathlib import Path
 
-from . import (ADMISSION_VERSION, EVIDENCE_SCHEMA, PROFILE_VERSION,
-               VERDICTS)
+from . import ADMISSION_VERSION, PROFILE_VERSION
+from .profile_schema import (ProfileValidationError,
+                             validate_episode_schema,
+                             validate_profile)
+from .requirements import (RequirementsError, load_requirements,
+                           validate_requirements)
+
+
+class ProfileInconsistentError(Exception):
+    """The profile's declared eligibility verdicts contradict its
+    evidence hard gates (detectable inconsistency — NOT proof of
+    adapter misrepresentation of raw source data, which the engine
+    cannot verify).
+
+    `.mismatches` / `.affected_episode_indices` are machine-readable.
+    """
+
+    def __init__(self, mismatches, dataset_id=None):
+        self.mismatches = list(mismatches)
+        self.dataset_id = dataset_id
+        self.affected_episode_indices = sorted(
+            {m["episode_index"] for m in self.mismatches})
+        summary = "; ".join(
+            f"episode {m['episode_index']}: {m['issue']}"
+            for m in self.mismatches[:5])
+        super().__init__(
+            "profile evidence/eligibility inconsistency: " + summary)
+
+    def to_dict(self):
+        return {"error": "profile_inconsistent",
+                "dataset_id": self.dataset_id,
+                "affected_episode_indices":
+                    self.affected_episode_indices,
+                "consistency_mismatches": self.mismatches}
 
 
 # ---------------------------------------------------------------------------
@@ -43,50 +75,64 @@ def sha256_obj(obj):
         obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def _resolve_content_path(profile_dir, content_path):
+    """Resolve an episode ``content_path`` against the profile
+    directory, enforcing containment.
+
+    Returns the canonical resolved Path. Raises ValueError with a
+    machine-readable reason:
+      content_path_empty / content_path_absolute /
+      content_outside_profile_dir
+    Symlinks are followed; a symlink whose target escapes the
+    (resolved) profile directory is rejected. ``..`` segments that
+    stay inside are permitted."""
+    if not content_path:
+        raise ValueError("content_path_empty")
+    p = Path(content_path)
+    if p.is_absolute():
+        raise ValueError("content_path_absolute")
+    base = Path(profile_dir).resolve()
+    fp = (base / p).resolve()
+    try:
+        fp.relative_to(base)
+    except ValueError:
+        raise ValueError("content_outside_profile_dir")
+    return fp
+
+
 # ---------------------------------------------------------------------------
 # profile loading + structural validation
 # ---------------------------------------------------------------------------
-REQUIRED_EPISODE_KEYS = ("episode_index", "record_id", "source_ref",
-                         "evidence", "eligibility",
-                         "selection_preference")
-REQUIRED_EVIDENCE_SECTIONS = ("provenance", "action_integrity",
-                              "observation_integrity", "temporal",
-                              "metadata")
-
-
 def load_profile(path):
-    """Load and structurally validate a s2s.profile.v1 document."""
+    """Load and validate a s2s.profile.v1 document.
+
+    Typed schema validation (`profile_schema.validate_profile`) is
+    enforced: malformed types, missing required fields and duplicate
+    episode indices raise ProfileValidationError (a ValueError) with
+    machine-readable diagnostics. Unknown extension fields are
+    preserved and reported via ``profile["_profile_warnings"]``."""
     p = Path(path)
     profile = json.loads(p.read_text())
-    errors = []
-    if profile.get("profile_version") != PROFILE_VERSION:
-        errors.append(f"profile_version must be {PROFILE_VERSION}")
-    if not profile.get("dataset_id"):
-        errors.append("dataset_id missing")
-    eps = profile.get("episodes")
-    if not isinstance(eps, list) or not eps:
-        errors.append("episodes must be a non-empty list")
-        eps = []
-    seen = set()
-    for i, e in enumerate(eps):
-        for k in REQUIRED_EPISODE_KEYS:
-            if k not in e:
-                errors.append(f"episode[{i}] missing '{k}'")
-        idx = e.get("episode_index")
-        if idx in seen:
-            errors.append(f"duplicate episode_index {idx}")
-        seen.add(idx)
-        ev = e.get("evidence", {})
-        if ev.get("evidence_schema") != EVIDENCE_SCHEMA:
-            errors.append(f"episode[{i}] evidence_schema mismatch")
-        for s in REQUIRED_EVIDENCE_SECTIONS:
-            if s not in ev:
-                errors.append(f"episode[{i}] evidence missing '{s}'")
-        elig = e.get("eligibility", {})
-        if elig.get("verdict") not in VERDICTS:
-            errors.append(f"episode[{i}] bad eligibility verdict")
-    if errors:
-        raise ValueError("invalid profile: " + "; ".join(errors))
+    validate_profile(profile)
+    # content-path containment: every declared content_path must
+    # resolve inside the profile directory (rejects absolute paths,
+    # .. escapes and symlink escapes at load time)
+    content_errors = []
+    for i, e in enumerate(profile.get("episodes") or []):
+        cp = e.get("content_path") if isinstance(e, dict) else None
+        if cp is None:
+            continue
+        try:
+            _resolve_content_path(p.parent, cp)
+        except ValueError as exc:
+            content_errors.append({
+                "path": f"$.episodes[{i}].content_path",
+                "expected": "relative path inside the profile "
+                            "directory",
+                "actual": cp, "code": "invalid_value",
+                "message": str(exc)})
+    if content_errors:
+        raise ProfileValidationError(content_errors)
     profile["_profile_path"] = str(p)
     profile["_profile_sha256"] = sha256_file(p)
     return profile
@@ -95,6 +141,7 @@ def load_profile(path):
 def inspect_profile(profile):
     """Human/machine summary of a loaded profile."""
     from collections import Counter
+    validate_profile(profile)
     counts = Counter(e["eligibility"]["verdict"] for e in
                      profile["episodes"])
     prov = profile["episodes"][0]["evidence"]["provenance"] \
@@ -112,36 +159,46 @@ def inspect_profile(profile):
         "modalities": profile.get("modalities", {}),
         "metadata": profile.get("metadata", {}),
         "sample_provenance": prov,
+        "profile_warnings": profile.get("_profile_warnings", []),
     }
+
+
+def _episode_consistency_issue(e):
+    """Hard-gate re-check mirroring the frozen eligibility gates:
+    INADMISSIBLE declared but evidence shows a verified pair with
+    consistent dims is suspicious; CONDITIONAL/ADMISSIBLE with an
+    unverified pair, missing dim, or failed finiteness is impossible.
+    Returns a mismatch dict or None."""
+    prov = e["evidence"]["provenance"]
+    act = e["evidence"]["action_integrity"]
+    hard_fail = (
+        not prov.get("verified_pair")
+        or act.get("dim") is None
+        or act.get("all_finite") is False
+    )
+    verdict = e["eligibility"]["verdict"]
+    if hard_fail and verdict in ("ADMISSIBLE", "CONDITIONAL"):
+        return {
+            "episode_index": e["episode_index"],
+            "declared": verdict,
+            "issue": "hard_evidence_failure_but_eligible_verdict"}
+    return None
 
 
 def assess_profile(profile):
     """Re-verify declared eligibility verdicts against evidence hard
     gates (fail-closed sanity check) and report the assessment."""
     from collections import Counter
+    validate_profile(profile)
     episodes = []
     mismatches = []
     counts = Counter()
     for e in profile["episodes"]:
         verdict = e["eligibility"]["verdict"]
         counts[verdict] += 1
-        # hard sanity re-checks mirroring the frozen eligibility gates:
-        # INADMISSIBLE declared but evidence shows a verified pair with
-        # consistent dims is suspicious; CONDITIONAL/ADMISSIBLE with an
-        # unverified pair is impossible.
-        prov = e["evidence"]["provenance"]
-        act = e["evidence"]["action_integrity"]
-        hard_fail = (
-            not prov.get("verified_pair")
-            or act.get("dim") is None
-            or e["evidence"].get("action_integrity", {})
-            .get("all_finite") is False
-        )
-        if hard_fail and verdict in ("ADMISSIBLE", "CONDITIONAL"):
-            mismatches.append({
-                "episode_index": e["episode_index"],
-                "declared": verdict,
-                "issue": "hard_evidence_failure_but_eligible_verdict"})
+        issue = _episode_consistency_issue(e)
+        if issue:
+            mismatches.append(issue)
         episodes.append({
             "episode_index": e["episode_index"],
             "record_id": e["record_id"],
@@ -149,13 +206,14 @@ def assess_profile(profile):
             "evidence_sections_present": sorted(
                 e["evidence"].keys()),
             "selection_preference_key":
-                e["selection_preference"]["key"],
+                e["selection_preference"].get("key"),
         })
     return {
         "profile_version": PROFILE_VERSION,
         "admission_version": ADMISSION_VERSION,
         "dataset_id": profile["dataset_id"],
-        "profile_sha256": profile["_profile_sha256"],
+        "profile_sha256": profile.get("_profile_sha256"),
+        "profile_warnings": profile.get("_profile_warnings", []),
         "n_episodes": len(episodes),
         "verdict_counts": dict(counts),
         "consistency_mismatches": mismatches,
@@ -171,9 +229,56 @@ def _ev(e):
     return e["evidence"]
 
 
+# ---------------------------------------------------------------------------
+# established-state semantics (0.1.1 blocker fix TS-1)
+# ---------------------------------------------------------------------------
+# Sentinels that never establish a property. Compared on the stripped,
+# upper-cased value; "" (blank) is always unestablished.
+_UNESTABLISHED_TOKENS = frozenset({
+    "", "UNKNOWN", "ABSENT", "NOT_ASSESSED", "UNASSESSED", "N/A", "NA",
+    "NONE", "NULL", "UNSPECIFIED", "UNVERIFIED", "PENDING", "TBD",
+})
+
+# Categorical fields: only these tokens count as established. Anything
+# else — including unrecognized strings — is BLOCKED, never assumed.
+_ESTABLISHED_CAMERA_SYNC = frozenset({
+    "VERIFIED", "SYNCED", "VERIFIED_SYNC", "HARDWARE_SYNC"})
+_ESTABLISHED_TIMESTAMPS = frozenset({
+    "PRESENT", "VERIFIED", "AVAILABLE"})
+_ESTABLISHED_PIPELINE = frozenset({
+    "INCLUDED", "PRESENT", "IN_PIPELINE", "VERIFIED"})
+
+
+def _established(value, allowed=None):
+    """True iff `value` is an established evidence state.
+
+    Blank strings, documented unknown/unestablished sentinels and
+    (for categorical fields) any token outside `allowed` are NOT
+    established. `allowed=None` means free-text: any non-empty,
+    non-sentinel string establishes the property."""
+    if not isinstance(value, str):
+        return False
+    v = value.strip().upper()
+    if v in _UNESTABLISHED_TOKENS:
+        return False
+    if allowed is not None and v not in allowed:
+        return False
+    return True
+
+
 def validate_episode(episode, r, r_sha):
     """Admission decision for one profile episode under requirements R.
-    episode: one element of profile['episodes']."""
+    episode: one element of profile['episodes'].
+
+    The requirements mapping is strictly validated and the episode's
+    own evidence/eligibility consistency is enforced — a detected
+    inconsistency raises ProfileInconsistentError rather than
+    producing a decision."""
+    validate_requirements(r, require_schema=False)
+    validate_episode_schema(episode)
+    issue = _episode_consistency_issue(episode)
+    if issue:
+        raise ProfileInconsistentError([issue])
     ev = _ev(episode)
     elig = episode["eligibility"]["verdict"]
     req = r.get("requires", {})
@@ -208,33 +313,42 @@ def validate_episode(episode, r, r_sha):
     tmp = ev["temporal"]
     md = ev["metadata"]
 
-    if req.get("verified_pair") and not prov.get("verified_pair"):
+    if req.get("verified_pair") and prov.get("verified_pair") is not True:
         inadmissible("verified_pair_required")
-    if req.get("action_dim") is not None \
-            and act.get("dim") != req["action_dim"]:
-        inadmissible("action_dim_mismatch")
-    if req.get("min_steps") is not None \
-            and prov.get("n_steps", prov.get("n_steps_rlds")) \
-            is not None \
-            and prov.get("n_steps", prov.get("n_steps_rlds")) \
-            < req["min_steps"]:
-        inadmissible("below_min_steps")
-    if req.get("units_required") and act.get("units") == "UNKNOWN":
+    if req.get("action_dim") is not None:
+        if act.get("dim") is None:
+            blocked("action_dim_not_established")
+        elif act.get("dim") != req["action_dim"]:
+            inadmissible("action_dim_mismatch")
+    if req.get("min_steps") is not None:
+        n_steps = prov.get("n_steps")
+        if n_steps is None:
+            n_steps = prov.get("n_steps_rlds")
+        if n_steps is None:
+            blocked("min_steps_not_established")
+        elif n_steps < req["min_steps"]:
+            inadmissible("below_min_steps")
+    if req.get("units_required") \
+            and not _established(act.get("units")):
         blocked("action_units_UNKNOWN_requirement_unverifiable")
     if req.get("frame_required") \
-            and act.get("reference_frame") == "UNKNOWN":
+            and not _established(act.get("reference_frame")):
         blocked("action_reference_frame_UNKNOWN_requirement_unverifiable")
     if req.get("timestamps_required") \
-            and tmp.get("rlds_timestamps") == "ABSENT":
+            and not _established(tmp.get("rlds_timestamps"),
+                                _ESTABLISHED_TIMESTAMPS):
         blocked("timestamps_absent_requirement_unverifiable")
-    if req.get("camera_sync_required") \
-            and "NOT_ASSESSED" in str(tmp.get("camera_sync")):
-        blocked("camera_sync_NOT_ASSESSED_requirement_unverifiable")
-    if req.get("embodiment_required") and md.get("embodiment") \
-            == "UNKNOWN":
+    if req.get("camera_sync_required"):
+        cam = tmp.get("camera_sync")
+        if not _established(cam, _ESTABLISHED_CAMERA_SYNC) \
+                or "NOT_ASSESSED" in str(cam).upper():
+            blocked("camera_sync_NOT_ASSESSED_requirement_unverifiable")
+    if req.get("embodiment_required") \
+            and not _established(md.get("embodiment")):
         blocked("embodiment_UNKNOWN_requirement_unverifiable")
     if "camera" in req.get("modalities", []) \
-            and tmp.get("images_in_bc_pipeline") == "EXCLUDED_UNSYNCED":
+            and not _established(tmp.get("images_in_bc_pipeline"),
+                                 _ESTABLISHED_PIPELINE):
         blocked("camera_modality_excluded_unsynced")
     if "state_action" in req.get("modalities", []) \
             and not prov.get("verified_pair"):
@@ -268,8 +382,22 @@ def validate_episode(episode, r, r_sha):
 
 
 def validate_dataset(profile, rpath):
-    r = json.loads(Path(rpath).read_text())
-    r_sha = sha256_file(rpath)
+    """Apply requirements R to every episode of a loaded profile.
+
+    Hard gates, in order:
+      1. requirements document strictly schema-validated
+         (RequirementsError on any deviation);
+      2. profile schema + evidence/eligibility consistency enforced
+         (ProfileValidationError / ProfileInconsistentError — no
+         decisions are produced).
+    """
+    validate_profile(profile)
+    r, r_sha = load_requirements(rpath)
+    assess = assess_profile(profile)
+    if not assess["assess_consistent"]:
+        raise ProfileInconsistentError(
+            assess["consistency_mismatches"],
+            dataset_id=profile.get("dataset_id"))
     decisions = [validate_episode(e, r, r_sha)
                  for e in profile["episodes"]]
     from collections import Counter
@@ -288,7 +416,19 @@ def validate_dataset(profile, rpath):
 # ---------------------------------------------------------------------------
 # manifest
 # ---------------------------------------------------------------------------
-def build_manifest(validation, profile):
+def build_manifest(profile, requirements_path):
+    """Build a deterministic admission manifest for `profile` under
+    the requirements document at `requirements_path`.
+
+    Decisions are always generated by the trusted engine path
+    (`validate_dataset`) — caller-supplied decision files are not
+    accepted. Both the requirements-schema and profile-consistency
+    gates apply."""
+    validation = validate_dataset(profile, requirements_path)
+    return _manifest_from_validation(validation, profile)
+
+
+def _manifest_from_validation(validation, profile):
     """Deterministic manifest over the profile's episodes."""
     by_idx = {e["episode_index"]: e for e in profile["episodes"]}
     entries = []
@@ -307,7 +447,7 @@ def build_manifest(validation, profile):
             "restrictions": d["restrictions"],
             "conditional_acknowledged": d["conditional_acknowledged"],
             "selection_preference_key":
-                e["selection_preference"]["key"],
+                e["selection_preference"].get("key"),
         })
     admitted = [e["episode_index"] for e in entries
                 if e["admission"] in ("ADMISSIBLE", "CONDITIONAL")]
@@ -346,18 +486,91 @@ def build_manifest(validation, profile):
 # ---------------------------------------------------------------------------
 # verify
 # ---------------------------------------------------------------------------
-def verify_manifest(manifest_path, profile=None):
-    """Independent verification: manifest self-hash, profile hash,
-    per-episode identity vs profile, optional content re-hash,
-    conditional restriction/ack preservation, count consistency."""
+def _semantic_decision_mismatches(manifest, validation):
+    """Compare manifest episode entries against freshly recomputed
+    engine decisions. Returns a list of mismatch dicts."""
+    mismatches = []
+    man_by_idx = {e["episode_index"]: e for e in manifest["episodes"]}
+    val_by_idx = {d["episode_index"]: d for d in validation["decisions"]}
+    for idx, d in sorted(val_by_idx.items()):
+        me = man_by_idx.get(idx)
+        if me is None:
+            mismatches.append({"episode_index": idx,
+                               "issue": "decision_missing_from_manifest"})
+            continue
+        bad = [k for k, ok in {
+            "record_id": me.get("record_id") == d["record_id"],
+            "stage1_verdict": me.get("eligibility_verdict")
+            == d["stage1_verdict"],
+            "admission": me.get("admission") == d["admission"],
+            "reasons": me.get("reasons") == d["reasons"],
+            "restrictions": me.get("restrictions")
+            == d["restrictions"],
+            "conditional_acknowledged":
+                me.get("conditional_acknowledged")
+                == d["conditional_acknowledged"],
+        }.items() if not ok]
+        if bad:
+            mismatches.append({"episode_index": idx,
+                               "fields": bad})
+    for idx in man_by_idx:
+        if idx not in val_by_idx:
+            mismatches.append({"episode_index": idx,
+                               "issue": "manifest_episode_not_in_"
+                                        "recomputed_decisions"})
+    if manifest.get("counts") != validation["counts"]:
+        mismatches.append({"issue": "counts_mismatch",
+                           "manifest": manifest.get("counts"),
+                           "recomputed": validation["counts"]})
+    expected_admitted = sorted(
+        idx for idx, d in val_by_idx.items()
+        if d["admission"] in ("ADMISSIBLE", "CONDITIONAL"))
+    if sorted(manifest.get("admitted_episode_indices", [])) \
+            != expected_admitted:
+        mismatches.append({"issue": "admitted_episode_indices_mismatch"})
+    return mismatches
+
+
+def verify_manifest(manifest_path, profile=None, requirements_path=None):
+    """Independent verification of an admission manifest.
+
+    Two independent result classes are reported separately:
+
+    - ``integrity``: manifest self-hash, profile hash, per-episode
+      identity vs the profile, content re-hash, conditional
+      restriction/acknowledgement preservation, count consistency.
+    - ``semantic``: every recorded admission decision is recomputed
+      by the trusted engine path from the supplied profile and the
+      exact requirements document (identified by SHA-256 +
+      experiment_id). Requires both ``profile`` and a readable
+      ``requirements_path`` (defaults to the path recorded in the
+      manifest when it still exists).
+
+    ``all_passed`` is true ONLY when integrity passes AND semantic
+    decision correctness was actually verified. Hashes are not
+    signatures; verification does not authenticate who created a
+    profile and cannot prove an adapter faithfully represented raw
+    source data.
+    """
     m = json.loads(Path(manifest_path).read_text())
     report = {"manifest_path": str(manifest_path), "checks": {}}
+
+    profile_valid = True
+    if profile is not None:
+        try:
+            validate_profile(profile)
+        except ProfileValidationError as exc:
+            profile_valid = False
+            report["checks"]["profile_schema_valid"] = False
+            report["profile_validation_error"] = exc.to_dict()
+        else:
+            report["checks"]["profile_schema_valid"] = True
 
     body = {k: v for k, v in m.items() if k != "manifest_sha256"}
     report["checks"]["manifest_sha256_valid"] = (
         sha256_obj(body) == m.get("manifest_sha256"))
 
-    if profile is not None:
+    if profile is not None and profile_valid:
         report["checks"]["profile_sha256_valid"] = (
             profile["_profile_sha256"] == m["profile"]["sha256"])
         by_idx = {e["episode_index"]: e for e in profile["episodes"]}
@@ -377,17 +590,29 @@ def verify_manifest(manifest_path, profile=None):
         report["checks"]["episode_identities_failed"] = id_bad
 
         # content re-hash: episodes may declare content_path relative
-        # to the profile directory
+        # to the profile directory. Every declared path must resolve
+        # inside the (resolved) profile directory — absolute paths,
+        # .. escapes, escaping symlinks, empty paths, missing files
+        # and non-regular files all fail.
         pdir = Path(profile["_profile_path"]).parent
         ok_n, bad = 0, []
         for e in m["episodes"]:
             cp = e.get("content_path")
-            if not cp:
+            if cp is None:
                 continue
-            fp = pdir / cp
+            try:
+                fp = _resolve_content_path(pdir, cp)
+            except ValueError as exc:
+                bad.append({"episode_index": e["episode_index"],
+                            "reason": str(exc)})
+                continue
             if not fp.exists():
                 bad.append({"episode_index": e["episode_index"],
                             "reason": "content_missing"})
+                continue
+            if not fp.is_file():
+                bad.append({"episode_index": e["episode_index"],
+                            "reason": "content_not_regular_file"})
                 continue
             if sha256_file(fp) == e.get("content_sha256"):
                 ok_n += 1
@@ -414,9 +639,56 @@ def verify_manifest(manifest_path, profile=None):
                if e["admission"] in ("ADMISSIBLE", "CONDITIONAL"))
         == sorted(m["admitted_episode_indices"]))
 
-    report["all_passed"] = all(
+    integrity_ok = all(
         v for k, v in report["checks"].items()
         if isinstance(v, bool)) and not any(
         report["checks"].get(k) for k in
         ("episode_identities_failed", "content_files_rehashed_failed"))
+    report["integrity_passed"] = integrity_ok
+
+    # -- semantic verification: recompute decisions via the engine ----
+    semantic = {"performed": False, "decisions_match": False,
+                "mismatches": []}
+    if profile is None:
+        semantic["reason"] = "profile_not_supplied"
+    elif not profile_valid:
+        semantic["reason"] = "profile_schema_invalid"
+    else:
+        req_path = requirements_path or \
+            m.get("requirements", {}).get("path")
+        if not req_path or not Path(req_path).exists():
+            semantic["reason"] = "requirements_not_available"
+        else:
+            semantic["requirements_path"] = str(req_path)
+            try:
+                validation = validate_dataset(profile, req_path)
+            except (RequirementsError, ProfileValidationError,
+                    ProfileInconsistentError,
+                    ValueError, OSError) as exc:
+                semantic["error"] = str(exc)
+                if isinstance(exc, ProfileInconsistentError):
+                    semantic["consistency_mismatches"] = \
+                        exc.mismatches
+            else:
+                semantic["performed"] = True
+                semantic["requirements_sha256"] = \
+                    validation["requirements_sha256"]
+                semantic["requirements_identity_match"] = (
+                    validation["requirements_sha256"]
+                    == m.get("requirements", {}).get("sha256")
+                    and validation["requirements_id"]
+                    == m.get("requirements", {}).get("experiment_id"))
+                semantic["mismatches"] = \
+                    _semantic_decision_mismatches(m, validation)
+                if not semantic["requirements_identity_match"]:
+                    semantic["mismatches"].append(
+                        {"issue": "requirements_identity_mismatch"})
+                semantic["decisions_match"] = not \
+                    semantic["mismatches"]
+    report["semantic"] = semantic
+    report["decisions_verified"] = bool(
+        semantic["performed"] and semantic["decisions_match"])
+
+    report["all_passed"] = bool(
+        integrity_ok and report["decisions_verified"])
     return report

@@ -24,7 +24,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "s2s-admission"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-gated, experiment-specific admission and reproducible provenance for interaction datasets"
 readme = "README.md"
 license = "BUSL-1.1"
@@ -54,6 +54,7 @@ dependencies = []   # stdlib only — verified
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+lerobot = ["pyarrow>=14"]
 
 [project.urls]
 Homepage = "https://github.com/timbo4u1/S2S"
@@ -62,6 +63,7 @@ Documentation = "https://timbo4u1.github.io/S2S/docs/index.md"
 
 [project.scripts]
 s2s-admission = "s2s_admission.cli:main"
+s2s-admission-lerobot = "s2s_admission.lerobot_cli:main"
 
 [tool.setuptools.packages.find]
 include = ["s2s_admission*"]
