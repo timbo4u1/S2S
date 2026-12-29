@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+<rect width="760" height="400" fill="white"/>
+<text x="380.0" y="24" text-anchor="middle" font-size="15" font-family="sans-serif">PushT shift-severity sweep: detection recall vs |shift| (non-circular, frozen 15.63 px threshold)</text>
+<text x="380.0" y="388" text-anchor="middle" font-size="12" font-family="sans-serif">shift magnitude (frames)</text>
+<text x="16" y="200.0" text-anchor="middle" font-size="12" font-family="sans-serif" transform="rotate(-90 16 200.0)">recall (corrupted episodes)</text>
+<line x1="137.0" y1="350.0" x2="271.0" y2="350.0" stroke="#2e8b57" stroke-width="2.5"/>
+<line x1="271.0" y1="350.0" x2="405.0" y2="53.7" stroke="#2e8b57" stroke-width="2.5"/>
+<line x1="405.0" y1="53.7" x2="539.0" y2="50.0" stroke="#2e8b57" stroke-width="2.5"/>
+<line x1="539.0" y1="50.0" x2="673.0" y2="50.0" stroke="#2e8b57" stroke-width="2.5"/>
+<circle cx="137.0" cy="350.0" r="5" fill="#2e8b57"/>
+<text x="137.0" y="341.0" text-anchor="middle" font-size="11" fill="#2e8b57">0.00</text>
+<circle cx="271.0" cy="350.0" r="5" fill="#2e8b57"/>
+<text x="271.0" y="341.0" text-anchor="middle" font-size="11" fill="#2e8b57">0.00</text>
+<circle cx="405.0" cy="53.7" r="5" fill="#2e8b57"/>
+<text x="405.0" y="44.7" text-anchor="middle" font-size="11" fill="#2e8b57">0.99</text>
+<circle cx="539.0" cy="50.0" r="5" fill="#2e8b57"/>
+<text x="539.0" y="41.0" text-anchor="middle" font-size="11" fill="#2e8b57">1.00</text>
+<circle cx="673.0" cy="50.0" r="5" fill="#2e8b57"/>
+<text x="673.0" y="41.0" text-anchor="middle" font-size="11" fill="#2e8b57">1.00</text>
+<line x1="137.0" y1="350.0" x2="271.0" y2="192.7" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="7,4"/>
+<line x1="271.0" y1="192.7" x2="405.0" y2="50.0" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="7,4"/>
+<line x1="405.0" y1="50.0" x2="539.0" y2="50.0" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="7,4"/>
+<line x1="539.0" y1="50.0" x2="673.0" y2="50.0" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="7,4"/>
+<circle cx="137.0" cy="350.0" r="5" fill="#b5651d"/>
+<text x="137.0" y="341.0" text-anchor="middle" font-size="11" fill="#b5651d">0.00</text>
+<circle cx="271.0" cy="192.7" r="5" fill="#b5651d"/>
+<text x="271.0" y="183.7" text-anchor="middle" font-size="11" fill="#b5651d">0.52</text>
+<circle cx="405.0" cy="50.0" r="5" fill="#b5651d"/>
+<text x="405.0" y="41.0" text-anchor="middle" font-size="11" fill="#b5651d">1.00</text>
+<circle cx="539.0" cy="50.0" r="5" fill="#b5651d"/>
+<text x="539.0" y="41.0" text-anchor="middle" font-size="11" fill="#b5651d">1.00</text>
+<circle cx="673.0" cy="50.0" r="5" fill="#b5651d"/>
+<text x="673.0" y="41.0" text-anchor="middle" font-size="11" fill="#b5651d">1.00</text>
+<line x1="70" y1="350.0" x2="740" y2="350.0" stroke="#ddd"/>
+<text x="64" y="354.0" text-anchor="end" font-size="10">0.00</text>
+<line x1="70" y1="275.0" x2="740" y2="275.0" stroke="#ddd"/>
+<text x="64" y="279.0" text-anchor="end" font-size="10">0.25</text>
+<line x1="70" y1="200.0" x2="740" y2="200.0" stroke="#ddd"/>
+<text x="64" y="204.0" text-anchor="end" font-size="10">0.50</text>
+<line x1="70" y1="125.0" x2="740" y2="125.0" stroke="#ddd"/>
+<text x="64" y="129.0" text-anchor="end" font-size="10">0.75</text>
+<line x1="70" y1="50.0" x2="740" y2="50.0" stroke="#ddd"/>
+<text x="64" y="54.0" text-anchor="end" font-size="10">1.00</text>
+<text x="137.0" y="368" text-anchor="middle" font-size="11">1</text>
+<text x="271.0" y="368" text-anchor="middle" font-size="11">3</text>
+<text x="405.0" y="368" text-anchor="middle" font-size="11">5</text>
+<text x="539.0" y="368" text-anchor="middle" font-size="11">8</text>
+<text x="673.0" y="368" text-anchor="middle" font-size="11">15</text>
+<line x1="552.4" y1="80" x2="612.4" y2="80" stroke="#2e8b57" stroke-width="2.5"/>
+<text x="618.4" y="84" font-size="11">positive shift</text>
+<line x1="552.4" y1="100" x2="612.4" y2="100" stroke="#b5651d" stroke-width="2.5" stroke-dasharray="7,4"/>
+<text x="618.4" y="104" font-size="11">negative shift</text>
+</svg>
