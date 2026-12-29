@@ -1,0 +1,18 @@
+# Pinned dependencies used for the recorded experiments.
+# Two environments were used; install the set matching your stage.
+#
+# --- analysis / diagnostics environment (python 3.11) ---
+numpy==2.4.6
+pyarrow==27.0.0
+s2s-admission==0.2.0rc1   # wheel sha256 eea52ac32d0814917ddf116c1e7baab809e095d4944eb7d1761b024e3eb3f4f3 (see LICENCE review before redistributing)
+#
+# --- training / simulator environment (python 3.11) ---
+torch==2.7.1
+numpy==2.4.6
+pyarrow==27.0.0
+gymnasium==1.4.0
+gym-pusht==0.1.8
+pygame==2.6.1
+pymunk==6.11.1
+shapely==2.2.0
+opencv-python==4.14.0.94
